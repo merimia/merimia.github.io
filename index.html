@@ -1,337 +1,318 @@
 <!DOCTYPE html>
-<html lang="fr" data-theme="light">
+<html lang="fr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ayat Merimi — Développement &amp; Cybersécurité</title>
-<meta name="description" content="Portfolio d'Ayat Merimi, élève ingénieure cybersécurité. Développement full stack, sécurité applicative, vision par ordinateur, infrastructure.">
-<meta name="author" content="Ayat Merimi">
-<link rel="canonical" href="https://merimia.github.io/">
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://merimia.github.io/">
-<meta property="og:title" content="Ayat Merimi — Développement & Cybersécurité">
-<meta property="og:description" content="Je construis des systèmes complets — puis j'essaie de les casser.">
-<meta property="og:image" content="https://merimia.github.io/assets/img/og.png">
-<meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%23faf9f7'/><text y='72' x='50' text-anchor='middle' font-size='58' font-family='monospace' fill='%23ff5fa2'>&#8250;</text></svg>">
+<title>Ayat Merimi — Portfolio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/main.css">
-<link rel="stylesheet" href="assets/css/fx.css">
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "Person",
-  "name": "Ayat Merimi",
-  "url": "https://merimia.github.io/",
-  "email": "ayamerimi2016@gmail.com",
-  "jobTitle": "Élève ingénieure en cybersécurité",
-  "alumniOf": [
-    { "@type": "CollegeOrUniversity", "name": "Université de Lorraine — BUT Informatique" },
-    { "@type": "CollegeOrUniversity", "name": "CNAM Saint-Dié-des-Vosges" }
-  ],
-  "knowsAbout": ["Sécurité applicative", "Vision par ordinateur", "Développement full stack", "Réseaux et systèmes"],
-  "sameAs": ["https://github.com/merimia", "https://linkedin.com/in/ayat-merimi"]
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;1,400&family=Luxurious+Script&family=Source+Sans+3:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body[data-pal="1"]{--bg:#f8f0ea;--soft:#fffaf6;--panel:#f4ccd5;--pt:#3a2b27;--t:#3a2b27;--m:#7b6a64;--d:#8c5a5f;--bt:#fff;--ln:rgba(58,43,39,.16);--veil:rgba(248,240,234,.62)}
+/* mode sombre : bordeaux profond, texte crème */
+body[data-pal="3"]{--bg:#3d0c17;--soft:#4d1220;--panel:#611a2a;--pt:#f3e6d6;--t:#f3e6d6;--m:#c9b2a2;--d:#e9cdb4;--bt:#3d0c17;--ln:rgba(243,230,214,.2);--veil:rgba(61,12,23,.6)}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{background:var(--bg);color:var(--t);font-family:'Source Sans 3',sans-serif;font-size:17px;line-height:1.7;-webkit-font-smoothing:antialiased;transition:background .6s,color .6s;overflow-x:hidden}
+img{display:block;max-width:100%}a{color:inherit;text-decoration:none}
+h1,h2,h3{font-family:'Libre Baskerville',serif;font-weight:400;line-height:1.18;color:var(--t)}
+.script{font-family:'Luxurious Script',cursive;color:var(--d);font-size:2.8rem;line-height:1;display:block}
+.lab{font-size:.74rem;letter-spacing:.24em;text-transform:uppercase;color:var(--m)}
+.name{font-family:'Libre Baskerville',serif;font-size:clamp(2.4rem,4.8vw,3.9rem);line-height:1.08}
+.name span{display:block}.name span:last-child{font-style:italic;padding-left:.8em;color:var(--d)}
+.btn{display:inline-block;font-size:.76rem;letter-spacing:.16em;text-transform:uppercase;padding:12px 24px;border-radius:40px;background:var(--d);color:var(--bt);border:1px solid var(--d);transition:transform .35s}
+.btn.o{background:none;color:var(--t);border-color:color-mix(in srgb,var(--t) 40%,transparent)}.btn:hover{transform:translateY(-3px)}
+.chip{display:inline-block;font-size:.72rem;letter-spacing:.1em;border:1px solid var(--ln);border-radius:30px;padding:2px 11px;color:var(--m);margin:0 4px 6px 0}
+
+/* barre de navigation */
+#bar{position:fixed;top:0;left:0;height:2px;width:0;background:var(--d);z-index:90}
+header{position:fixed;top:0;left:0;right:0;z-index:80;display:flex;justify-content:space-between;align-items:center;padding:14px 4vw;transition:background .4s,transform .5s,backdrop-filter .4s}
+header.hide{transform:translateY(-100%)}
+header.on nav{opacity:1;pointer-events:auto}
+header.on{background:color-mix(in srgb,var(--bg) 84%,transparent);backdrop-filter:blur(12px)}
+header .logo{font:400 2.1rem/1 'Luxurious Script';color:var(--d)}
+header nav{opacity:0;pointer-events:none;transition:opacity .4s;display:flex;gap:26px;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase}
+header nav a{padding-bottom:3px;border-bottom:1px solid transparent;color:var(--m);transition:color .3s,border-color .3s}
+header nav a:hover,header nav a.act{color:var(--t);border-color:var(--d)}
+#bg{display:none;width:40px;height:34px;margin-left:auto;margin-right:10px;background:none;border:1px solid var(--ln);border-radius:30px;cursor:pointer;position:relative;transition:border-color .3s}
+#bg:hover{border-color:var(--d)}
+#bg i{position:absolute;left:12px;right:12px;height:1.5px;background:var(--d);border-radius:2px;transition:transform .35s,top .35s}
+#bg i:nth-child(1){top:12px}#bg i:nth-child(2){top:20px}
+header.open #bg i:nth-child(1){top:16px;transform:rotate(45deg)}header.open #bg i:nth-child(2){top:16px;transform:rotate(-45deg)}
+#mode{display:flex;align-items:center;gap:8px;background:none;border:1px solid var(--ln);border-radius:30px;padding:5px 12px 5px 8px;cursor:pointer;color:var(--t);font:500 .66rem 'Source Sans 3',sans-serif;letter-spacing:.18em;text-transform:uppercase;transition:border-color .3s,background .3s}
+#mode:hover{border-color:var(--d)}
+#mode svg{width:18px;height:18px;fill:none;stroke:var(--d);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+#mode .sun{display:none}
+body[data-pal="3"] #mode .sun{display:block}body[data-pal="3"] #mode .moon{display:none}
+
+/* 1 · index */
+#top{display:grid;grid-template-columns:1fr 1fr;height:100vh;height:100svh;min-height:520px}
+#top .intro p{font:italic 400 clamp(1.05rem,1.6vw,1.3rem)/1.5 'Libre Baskerville',serif;color:var(--t);max-width:26ch;margin-bottom:22px}
+#top .intro .btn{display:inline-flex;gap:10px;align-items:center}
+#top .r img{padding:96px 110px 64px!important}
+#top .l{padding:110px 5vw 46px;display:flex;flex-direction:column;justify-content:space-between;gap:40px}
+#top .idx a{display:flex;align-items:baseline;gap:18px;padding:16px 0;border-top:1px solid var(--ln);font:400 clamp(1.7rem,3.2vw,2.6rem)/1.1 'Libre Baskerville',serif;transition:padding .45s,color .3s}
+#top .idx a:last-child{border-bottom:1px solid var(--ln)}
+#top .idx small{font:400 .8rem 'Source Sans 3';letter-spacing:.16em;color:var(--m);width:28px}
+#top .idx em{margin-left:auto;font:400 .76rem 'Source Sans 3';letter-spacing:.16em;text-transform:uppercase;color:var(--m);font-style:normal}
+#top .idx a:hover,#top .idx a.on{padding-left:18px;color:var(--d)}
+#top .r{position:relative;background:var(--panel);overflow:hidden}
+#top .r img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:120px 110px 96px;opacity:0;transition:opacity .6s}
+#top .r img.on{opacity:1}
+#top .r .cap{position:absolute;left:36px;bottom:24px;z-index:3;color:var(--pt);font:italic 400 1rem 'Libre Baskerville'}
+
+/* chapitres lookbook */
+.chap{position:relative;min-height:100vh;display:flex;align-items:center;overflow:hidden;padding:90px 5vw}
+.chap .bgb{position:absolute;inset:-60px;background-size:cover;background-position:center;filter:blur(46px) saturate(1.1);transform:scale(1.1)}
+.chap::after{content:"";position:absolute;inset:0;background:var(--veil)}
+.chap>.in{position:relative;z-index:2;width:100%;max-width:1020px;margin:0 auto;display:grid;gap:clamp(30px,5vw,70px);align-items:center}
+.chap .num{position:absolute;left:3vw;bottom:3vh;z-index:2;font:300 clamp(5rem,12vw,10rem)/1 'Libre Baskerville';color:var(--d);opacity:.18}
+.c-l{grid-template-columns:auto 1fr}.c-r{grid-template-columns:1fr auto}
+.photo{border-radius:14px;overflow:hidden;box-shadow:0 30px 60px -30px rgba(40,20,20,.55);background:var(--soft)}
+.photo img{height:min(54vh,500px);width:auto;max-width:100%}
+.in.moi-in{display:block;position:relative;max-width:1020px}
+.photo.wide img{width:100%;height:auto;max-height:none}
+.card.over{position:absolute;left:2.5%;bottom:-34px;width:min(400px,38%);padding:clamp(18px,2vw,28px)}
+.card.over h2{font-size:clamp(1.15rem,1.8vw,1.45rem)}
+.card.over p{font-size:.88rem;line-height:1.55}
+.card.over .list span{font-size:.98rem}.card.over .list div{padding:8px 0}.card.over .script{font-size:2.2rem}
+#pet{position:fixed;left:0;top:0;z-index:70;pointer-events:none;width:48px;will-change:transform}
+#pet svg{width:48px;height:auto;overflow:visible;filter:drop-shadow(0 8px 10px rgba(80,40,40,.22));animation:breathe 4.6s ease-in-out infinite}
+#pet .cl{fill:var(--soft);stroke:var(--d);stroke-width:1.2;stroke-linejoin:round}
+body[data-pal="3"] #pet .cl{fill:#f3e6d6;stroke:#e9cdb4}
+body[data-pal="3"] #pet .ch{fill:#e9b8b8}
+#pet .sp{fill:var(--d);animation:tw 2.8s ease-in-out infinite;transform-origin:52px 8px}
+#pet .ch{fill:var(--panel);opacity:.75}
+#pet small{position:absolute;left:54px;top:8px;white-space:nowrap;font-size:.6rem;letter-spacing:.22em;text-transform:uppercase;color:var(--t);background:var(--soft);border:1px solid var(--ln);border-radius:20px;padding:3px 10px;opacity:0;transition:opacity .5s}
+#pet small.on{opacity:1}
+@keyframes breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
+@keyframes tw{0%,100%{transform:scale(.6) rotate(0);opacity:.5}50%{transform:scale(1.1) rotate(45deg);opacity:1}}
+.card{background:color-mix(in srgb,var(--soft) 88%,transparent);backdrop-filter:blur(10px);border-radius:22px;padding:clamp(26px,3.4vw,46px);max-width:560px}
+.c-r .card{justify-self:start}.c-l .card{justify-self:start}
+.card h2{font-size:clamp(1.6rem,2.8vw,2.3rem);margin:6px 0 14px}
+.card p{color:var(--m);margin-bottom:12px}
+.list div{display:flex;gap:16px;align-items:baseline;padding:12px 0;border-bottom:1px solid var(--ln)}
+.list b{font:400 .95rem 'Libre Baskerville';color:var(--d);width:30px}.list span{font:400 1.12rem 'Libre Baskerville'}.list em{margin-left:auto;font:400 .8rem 'Source Sans 3';font-style:normal;color:var(--m);text-align:right}
+a.row{display:flex;gap:16px;align-items:baseline;padding:14px 0;border-bottom:1px solid var(--ln);transition:padding .4s,color .3s}
+a.row:hover{padding-left:14px;color:var(--d)}a.row b{font:400 .95rem 'Libre Baskerville';color:var(--d);width:30px}a.row span{font:400 1.2rem 'Libre Baskerville'}a.row em{margin-left:auto;font:400 .8rem 'Source Sans 3';font-style:normal;color:var(--m)}
+
+/* dehors : 3 photos entières */
+.trio{display:flex;gap:clamp(12px,2vw,26px);align-items:flex-start;justify-content:center;flex-wrap:wrap}
+.trio figure img{height:min(40vh,360px);width:auto;border-radius:12px;box-shadow:0 26px 50px -28px rgba(40,20,20,.55)}
+.trio figcaption{margin-top:10px;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--m)}
+.head{text-align:center;margin-bottom:34px}
+.head h2{font-size:clamp(1.7rem,3vw,2.4rem)}
+.books{display:flex;gap:14px;align-items:flex-end;margin:6px 0 18px}
+.books img{height:130px;width:auto;border-radius:2px 4px 4px 2px;box-shadow:2px 6px 14px rgba(0,0,0,.28)}
+.books img.now{height:170px;outline:2px solid var(--d);outline-offset:3px}
+
+/* parcours */
+.tl div{display:grid;grid-template-columns:150px 1fr;gap:18px;padding:16px 0;border-bottom:1px solid var(--ln)}
+.tl .d{font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;color:var(--m);padding-top:4px}
+.tl h3{font-size:1.05rem}.tl p{font-size:.9rem;color:var(--m);margin:2px 0 0}
+.tl img{width:min(100%,360px);border-radius:10px;margin-top:10px}
+
+#contact{padding:100px 5vw 40px;text-align:center}
+#contact h2{font-size:clamp(1.8rem,3.2vw,2.6rem);margin:6px 0 20px}
+#contact .btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:24px}
+footer{padding:30px 5vw 40px;border-top:1px solid var(--ln);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:.78rem;color:var(--m)}
+
+/* lookbook : grandes photos pleine largeur, texte court par-dessus, un bouton */
+.lb{position:relative;height:100vh;height:100svh;min-height:440px;background:var(--panel);display:grid;place-items:center;overflow:hidden}
+.lb>img,.lb>video{height:100%;width:100%;object-fit:contain;display:block}
+.lb::after{content:"";position:absolute;inset:auto 0 0 0;height:55%;background:linear-gradient(180deg,transparent,rgba(28,10,14,.52));pointer-events:none}
+.lb.flat::after{display:none}
+.lb .num{position:absolute;right:4vw;top:11vh;z-index:3;font:300 clamp(3rem,8vw,6.5rem)/1 'Libre Baskerville',serif;color:#fff;opacity:.35}
+#parcours .num{top:auto;bottom:6vh;opacity:.28}
+.lb .cap{position:absolute;left:5vw;bottom:7vh;z-index:3;max-width:min(520px,80vw);color:#fff}
+.lb .cap .lab{display:block;font-size:.72rem;letter-spacing:.26em;text-transform:uppercase;opacity:.85;margin-bottom:10px;color:#fff}
+.lb .cap h2{font-size:clamp(1.9rem,3.8vw,3rem);line-height:1.1;color:#fff;margin-bottom:12px}
+.lb .cap p{font-size:1rem;line-height:1.55;color:rgba(255,255,255,.88);max-width:34ch;margin-bottom:20px}
+.lb .btn{background:var(--soft);color:var(--t);border-color:var(--soft);display:inline-flex;gap:10px;align-items:center}
+.lb .btn i{font-style:normal;transition:transform .4s}.lb .btn:hover i{transform:translateX(5px)}
+.lb.flat{background:var(--soft)}
+.lb.vert{background:var(--panel)}
+.lb.vert>img{width:auto;max-width:42vw;height:calc(100svh - 110px);object-fit:contain;margin-top:60px;justify-self:end;margin-right:9vw;border-radius:12px;box-shadow:0 30px 60px -30px rgba(40,20,20,.55)}
+.lb.vert .num{color:var(--pt);opacity:.25}
+.lb.vert .cap,.lb.vert .cap h2,.lb.vert .cap .lab{color:var(--pt)}.lb.vert .cap p{color:var(--pt);opacity:.85}
+.lb.vert .btn{background:var(--d);color:var(--bt);border-color:var(--d)}
+.lb.fill>img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(30px) brightness(.8);transform:scale(1.15)}.lb.fill>img.main{position:relative;z-index:1;height:100%;width:auto;max-width:100%}
+.lb.flat .num{color:var(--d)}
+.lb.flat .cap,.lb.flat .cap h2,.lb.flat .cap .lab{color:var(--t)}
+.lb.flat .cap p{color:var(--m)}
+.lb.flat .btn{background:var(--d);color:var(--bt);border-color:var(--d)}
+.books5{position:absolute;right:4vw;top:50%;transform:translateY(-52%);display:flex;gap:clamp(8px,1.6vw,22px);align-items:flex-end}
+.books5 img{height:min(26vh,230px);width:auto;border-radius:2px 5px 5px 2px;box-shadow:3px 10px 22px rgba(0,0,0,.28)}
+.books5 img:last-child{height:min(33vh,290px);outline:2px solid var(--d);outline-offset:4px}
+@media(max-width:900px){.lb{height:auto;min-height:0;display:block}.lb>img{width:100%;height:auto}.lb .cap{position:relative;left:auto;bottom:auto;padding:22px 20px 34px;color:var(--t)}.lb .cap h2,.lb .cap .lab{color:var(--t)}.lb .cap p{color:var(--m)}.lb::after,.lb .num{display:none}.lb .btn{background:var(--d);color:var(--bt);border-color:var(--d)}.books5{position:static;transform:none;padding:24px 20px 0;flex-wrap:wrap}.books5 img,.books5 img:last-child{height:130px}}
+/* fonds unis (plus de dégradés flous) */
+.chap .bgb{display:none}
+.chap::after{display:none}
+#moi,#dehors{background:var(--bg)}
+#parcours,#livres{background:var(--soft)}
+#projets{background:var(--panel)}
+.card{background:var(--soft);backdrop-filter:none;border:1px solid var(--ln);box-shadow:0 18px 40px -26px rgba(60,30,30,.35)}
+#parcours .card,#livres .card{background:var(--bg)}
+#projets .num{color:var(--pt);opacity:.2}
+.rv{opacity:0;transform:translateY(26px);transition:opacity 1s cubic-bezier(.22,1,.36,1),transform 1s cubic-bezier(.22,1,.36,1)}.rv.in{opacity:1;transform:none}.rv.d1{transition-delay:.15s}
+
+@media(max-width:900px){
+  .card.over{position:static;width:auto;margin:-26px 14px 0}
+  #pet{display:none}
+  #bg{display:block}
+  header nav{position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;padding:6px 6vw 14px;background:var(--bg);border-bottom:1px solid var(--ln);font-size:.8rem;opacity:0;pointer-events:none;visibility:hidden;transform:translateY(-6px);transition:opacity .3s,transform .3s,visibility 0s .3s}
+  header.on:not(.open) nav{opacity:0;pointer-events:none}
+  header.open nav,header.open.on nav{opacity:1;pointer-events:auto;visibility:visible;transform:none;transition:opacity .3s,transform .3s}
+  header nav a{padding:15px 0;border-bottom:1px solid var(--ln)}
+  header nav a:last-child{border-bottom:0}
+  header nav a.act{border-color:var(--ln);color:var(--d)}
+  header.open{background:var(--bg)}
+  #top{grid-template-columns:1fr}#top .r{height:62vh;order:-1}#top .r img{padding:70px 20px 40px}#top .l{padding-top:34px}
+  .c-l,.c-r{grid-template-columns:1fr}.photo img{height:auto;max-height:70vh;margin:0 auto}.chap .num{display:none}
+  .tl div{grid-template-columns:1fr;gap:2px}
 }
-</script>
+@media(prefers-reduced-motion:reduce){*{transition-duration:.01s!important}}
+</style>
 </head>
-<body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
-<symbol id="i-layout" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M9 9v11"/></symbol>
-<symbol id="i-palette" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18c1 0 1.7-.8 1.7-1.7 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.1 0-1 .8-1.7 1.7-1.7H16A5 5 0 0 0 21 11c0-4.4-4-8-9-8z"/><circle cx="7.5" cy="11" r="1.1"/><circle cx="12" cy="7.5" r="1.1"/><circle cx="16.5" cy="11" r="1.1"/></symbol>
-<symbol id="i-phone" viewBox="0 0 24 24"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></symbol>
-<symbol id="i-desktop" viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="12.5" rx="2"/><path d="M8 20.5h8M12 16.5v4"/></symbol>
-<symbol id="i-cube" viewBox="0 0 24 24"><path d="M12 2.8 20.5 7v10L12 21.2 3.5 17V7z"/><path d="M3.5 7 12 11.4 20.5 7M12 11.4v9.8"/></symbol>
-<symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.5"/></symbol>
-<symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.8-6.5 10-6.5S22 12 22 12s-3.8 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="2.8"/></symbol>
-<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 2.6 20 5.5v6c0 5-3.4 8.3-8 9.9-4.6-1.6-8-4.9-8-9.9v-6z"/><path d="m9 12 2.2 2.2L15.5 10"/></symbol>
-<symbol id="i-lock" viewBox="0 0 24 24"><rect x="4.5" y="10" width="15" height="10.5" rx="2.5"/><path d="M8 10V7.5a4 4 0 0 1 8 0V10"/></symbol>
-<symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15.5" r="4.2"/><path d="m11.2 12.6 8.3-8.3M16.5 7.3l2.4 2.4M14.2 9.6l2.4 2.4"/></symbol>
-<symbol id="i-database" viewBox="0 0 24 24"><ellipse cx="12" cy="5.8" rx="7.8" ry="3.2"/><path d="M4.2 5.8v12.4c0 1.8 3.5 3.2 7.8 3.2s7.8-1.4 7.8-3.2V5.8"/><path d="M4.2 12c0 1.8 3.5 3.2 7.8 3.2s7.8-1.4 7.8-3.2"/></symbol>
-<symbol id="i-chart" viewBox="0 0 24 24"><path d="M3.5 20.5h17"/><rect x="5.5" y="11" width="3.4" height="6.5" rx="1"/><rect x="10.3" y="6.5" width="3.4" height="11" rx="1"/><rect x="15.1" y="13.5" width="3.4" height="4" rx="1"/></symbol>
-<symbol id="i-bug" viewBox="0 0 24 24"><rect x="7" y="7.5" width="10" height="12" rx="5"/><path d="M9 6.2A3 3 0 0 1 15 6.2M7 12H3.2M20.8 12H17M7.6 8 4.8 5.6M16.4 8l2.8-2.4M7.6 17.6l-2.8 2.6M16.4 17.6l2.8 2.6"/></symbol>
-<symbol id="i-code" viewBox="0 0 24 24"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M13.5 4.5l-3 15"/></symbol>
-<symbol id="i-braces" viewBox="0 0 24 24"><path d="M8.5 3.5c-2 0-2.5 1-2.5 3v2c0 2-1 3-2.5 3 1.5 0 2.5 1 2.5 3v2c0 2 .5 3 2.5 3M15.5 3.5c2 0 2.5 1 2.5 3v2c0 2 1 3 2.5 3-1.5 0-2.5 1-2.5 3v2c0 2-.5 3-2.5 3"/></symbol>
-<symbol id="i-server" viewBox="0 0 24 24"><rect x="3" y="3.5" width="18" height="7" rx="2"/><rect x="3" y="13.5" width="18" height="7" rx="2"/><path d="M7 7h.01M7 17h.01"/></symbol>
-<symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 2.8 9 4.6-9 4.6-9-4.6z"/><path d="m3 12.5 9 4.6 9-4.6M3 17.2l9 4.6 9-4.6"/></symbol>
-<symbol id="i-flask" viewBox="0 0 24 24"><path d="M9.5 2.8v6.4L4.2 18.4c-.9 1.5.2 3.3 2 3.3h11.6c1.8 0 2.9-1.8 2-3.3L14.5 9.2V2.8"/><path d="M8.5 2.8h7M6.6 14.5h10.8"/></symbol>
-<symbol id="i-network" viewBox="0 0 24 24"><circle cx="12" cy="4.5" r="2.4"/><circle cx="4.8" cy="19.5" r="2.4"/><circle cx="19.2" cy="19.5" r="2.4"/><path d="M12 6.9v4.6M12 11.5 6.3 17.6M12 11.5l5.7 6.1"/></symbol>
-<symbol id="i-route" viewBox="0 0 24 24"><circle cx="5.5" cy="5.5" r="2.6"/><circle cx="18.5" cy="18.5" r="2.6"/><path d="M8.1 5.5h5.4a4 4 0 0 1 0 8h-3a4 4 0 0 0 0 8h5.4"/></symbol>
-<symbol id="i-wall" viewBox="0 0 24 24"><rect x="2.8" y="4" width="18.4" height="16" rx="2"/><path d="M2.8 9.3h18.4M2.8 14.7h18.4M8.5 4v5.3M15.5 4v5.3M6 9.3v5.4M12 9.3v5.4M18 9.3v5.4M9 14.7V20M15.5 14.7V20"/></symbol>
-<symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.8"/><path d="m15.5 15.5 5 5"/></symbol>
-<symbol id="i-terminal" viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="16" rx="2.5"/><path d="m7 10 2.6 2.4L7 14.8M12.8 15h4"/></symbol>
-<symbol id="i-box" viewBox="0 0 24 24"><rect x="3" y="3.5" width="18" height="17" rx="2.5"/><path d="M3 9h18M8 3.5V9M13 3.5V9"/></symbol>
-<symbol id="i-plane" viewBox="0 0 24 24"><path d="M10.5 19.5 12 21l1.5-1.5-.6-4.4 6.4 1.9c.7.2 1.4-.4 1.2-1.1l-.5-1.7a1.6 1.6 0 0 0-.8-1L13 9.6V5a2 2 0 0 0-2-2 2 2 0 0 0-2 2v4.6l-6.2 3.6c-.4.2-.7.6-.8 1l-.5 1.7c-.2.7.5 1.3 1.2 1.1l6.4-1.9z"/></symbol>
-<symbol id="i-leaf" viewBox="0 0 24 24"><path d="M4 20.5c0-8 5-14 16-15.5C21 14 16 20.5 8 20.5z"/><path d="M4 20.5C8 15 12 12 18 9.5"/></symbol>
-<symbol id="i-building" viewBox="0 0 24 24"><rect x="4" y="2.8" width="16" height="18.4" rx="2"/><path d="M8.5 7h2M13.5 7h2M8.5 11.5h2M13.5 11.5h2M10 21.2v-4.4h4v4.4"/></symbol>
-<symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21.5V3.2M5 4.2c4.5-2 9.5 2 14 0v9.6c-4.5 2-9.5-2-14 0"/></symbol>
-<symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6.5h11M9 12h11M9 17.5h11M4.5 6.5h.01M4.5 12h.01M4.5 17.5h.01"/></symbol>
-<symbol id="i-swatch" viewBox="0 0 24 24"><path d="M4.5 3.5h6v13a3 3 0 0 1-6 0z"/><path d="M10.5 10.2 15 5.7l4.2 4.2-8.7 8.7M8.5 16.5h.01M12.5 20.5h7"/></symbol>
-<symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r=".8"/></symbol>
-</defs></svg>
-
-<div id="boot" role="status" aria-label="Chargement">
-  <div class="boot-inner">
-    <p class="boot-line mono">&gt; ayat.merimi</p>
-    <p class="boot-line mono">&gt; <b>prêt</b></p>
-    <div class="boot-bar"><i></i></div>
-  </div>
-</div>
-
-<div id="progress"></div>
-<a class="skip-link" href="#main">Aller au contenu</a>
-
-<header class="nav">
-  <div class="wrap">
-    <a class="brand" href="index.html">ayat<span>.</span>merimi</a>
-    <nav class="nav-links" id="nav-links" aria-label="Navigation principale">
-      <a href="index.html" class="active">Accueil</a>
-      <a href="apropos.html">À propos</a>
-      <a href="design.html">Design</a>
-      <a href="ia-cyber.html">IA&nbsp;&amp;&nbsp;Cyber</a>
-      <a href="backend.html">Backend</a>
-      <a href="reseaux.html">Réseaux</a>
-      <a href="labs.html">Labs</a>
-      <a href="#contact">Contact</a>
-    </nav>
-    <button class="icon-btn" id="theme-btn" aria-label="Changer de thème" title="Changer de thème">◑</button>
-    <button class="icon-btn burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="nav-links">☰</button>
-  </div>
+<body data-pal="1">
+<div id="bar"></div>
+<div id="pet" aria-hidden="true"><svg viewBox="0 0 64 42"><path class="cl" d="M17 36a10.5 10.5 0 0 1-1.2-20.9A14.5 14.5 0 0 1 43 13a11.5 11.5 0 0 1 8.5 23z"/><circle class="ch" cx="22" cy="28" r="3.2"/><circle class="ch" cx="40" cy="28" r="3.2"/><path class="sp" d="M52 2l1.6 4.4L58 8l-4.4 1.6L52 14l-1.6-4.4L46 8l4.4-1.6z"/></svg><small id="petl"></small></div>
+<div id="pet" aria-hidden="true"><svg viewBox="0 0 64 42"><path class="cl" d="M17 36a10.5 10.5 0 0 1-1.2-20.9A14.5 14.5 0 0 1 43 13a11.5 11.5 0 0 1 8.5 23z"/><circle class="ch" cx="22" cy="28" r="3.2"/><circle class="ch" cx="40" cy="28" r="3.2"/><path class="sp" d="M52 2l1.6 4.4L58 8l-4.4 1.6L52 14l-1.6-4.4L46 8l4.4-1.6z"/></svg><small id="petl"></small></div>
+<header id="hd">
+  <a class="logo" href="#top">Ayat Merimi</a>
+  <nav id="menu"><a href="#top" data-s="top">Accueil</a><a href="moi.html" data-s="moi">Moi</a><a href="projets.html" data-s="projets">Projets</a><a href="parcours.html" data-s="parcours">Parcours</a><a href="galerie.html" data-s="dehors">Dehors</a><a href="#livres" data-s="livres">Livres</a><a href="#contact" data-s="contact">Contact</a></nav>
+  <button id="bg" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu"><i></i><i></i></button>
+  <button id="mode" aria-label="Passer en mode sombre" aria-pressed="false"><svg class="moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><span id="modet">Sombre</span></button>
 </header>
 
-<main id="main">
-
-<section class="hero">
-  <div class="wrap">
-    <div class="about-hero">
-      <div>
-        <span class="pill-status rv in"><i class="dot"></i> Alternance — disponible</span>
-        <h1 class="rv in" style="margin:26px 0 22px;max-width:13ch">
-          Je construis des systèmes complets,<br><span class="grad">puis je les casse.</span>
-        </h1>
-        <p class="hero-sub rv in rv-d1" style="margin:0 0 34px">
-          Ayat Merimi — élève ingénieure cybersécurité.
-        </p>
-        <div class="hero-actions rv in rv-d2">
-          <a class="btn btn-primary" href="#piliers">Découvrir</a>
-          <a class="btn btn-ghost" href="apropos.html">Qui je suis</a>
-        </div>
-      </div>
-      <img class="portrait rv in rv-d1"
-           src="assets/img/portrait.jpg"
-           srcset="assets/img/portrait.jpg 450w, assets/img/portrait@2x.jpg 800w"
-           sizes="(max-width: 820px) 260px, 330px"
-           width="450" height="450" loading="eager" decoding="async"
-           alt="Portrait d'Ayat Merimi">
+<!-- INDEX -->
+<section id="top">
+  <div class="l">
+    <div><span class="script">portfolio</span><h1 class="name"><span>Ayat</span><span>Merimi</span></h1><p class="lab" style="margin-top:14px">21 ans</p></div>
+    <div class="idx" id="idx">
+      <a href="#moi" data-i="0" class="on"><small>01</small>Moi<em>portrait</em></a>
+      <a href="#dehors" data-i="1"><small>02</small>Dehors<em>photos</em></a>
+      <a href="#projets" data-i="2"><small>03</small>Projets<em>4 piliers</em></a>
+      <a href="#livres" data-i="3"><small>04</small>Bibliothèque<em>livres</em></a>
+      <a href="#parcours" data-i="4"><small>05</small>Parcours<em>2023 → 2027</em></a>
     </div>
+  </div>
+  <div class="r">
+    <img class="on" src="img/portrait-ayat.jpg" alt="Portrait d'Ayat Merimi">
+    <img src="img/galerie/lac.jpg" alt="">
+    <img src="img/galerie/setup-nuit.jpg" alt="">
+    <img src="img/livres/mountain-is-you.jpg" alt="" style="padding:150px 170px 120px">
+    <img src="img/galerie/thermes.jpg" alt="">
+    <span class="cap" id="cap">Moi</span>
   </div>
 </section>
 
-<section class="tight">
-  <div class="wrap">
-    <div class="stats rv">
-      <div class="stat"><b><span data-count="500" data-suffix="+">0</span></b><span>utilisateurs en production</span></div>
-      <div class="stat"><b><span data-count="87" data-suffix="&#8239;%">0</span></b><span>couverture de tests</span></div>
-      <div class="stat"><b><span data-count="88" data-suffix=",3&#8239;%">0</span></b><span>précision de détection</span></div>
-      <div class="stat"><b>C1</b><span>anglais — TOEIC</span></div>
-    </div>
+<!-- 01 MOI -->
+<section class="lb" id="moi">
+  <img src="img/galerie/route.jpg" alt="" loading="lazy">
+  <span class="num">01</span>
+  <div class="cap rv">
+    <span class="lab">01 · Moi</span>
+    <h2>Curieuse,<br>ambitieuse.</h2>
+    <p>Informatique, alternance, et la suite : ingénieure en cybersécurité.</p>
+    <a class="btn" href="moi.html">Me découvrir <i>→</i></a>
   </div>
 </section>
 
-<section>
-  <div class="wrap">
-    <div class="grid g-2" style="align-items:start;gap:56px">
-      <p class="claim rv">On ne sécurise bien que ce qu'on a <em>soi-même construit.</em></p>
-      <div class="rv rv-d1">
-        <p class="lede">
-          Je conçois l'interface, j'écris le service, je modélise la donnée, je déploie l'infrastructure.
-          Puis je regarde chaque maillon avec l'œil de quelqu'un qui voudrait le briser.
-        </p>
-        <details class="more">
-          <summary><span class="pl"></span> Pourquoi quatre domaines</summary>
-          <div class="more-body">
-            <p style="font-size:.93rem">
-              Une injection se comprend mieux quand on a écrit la requête. Un défaut d'authentification
-              saute aux yeux quand on a implémenté le jeton. Une fuite de données se prévient dès la
-              maquette, pas au moment de l'audit.
-            </p>
-            <p style="font-size:.93rem;margin-bottom:0">
-              Ce n'est pas de la dispersion. C'est une chaîne : concevoir, construire, déployer, éprouver.
-              Chaque pilier ci-dessous en est un maillon.
-            </p>
-          </div>
-        </details>
-      </div>
-    </div>
+<!-- 02 PROJETS -->
+<section class="lb" id="projets">
+  <img src="img/schema-plaques.svg" alt="" loading="lazy">
+  <span class="num">02</span>
+  <div class="cap rv">
+    <span class="lab">02 · Projets</span>
+    <h2>Concevoir,<br>construire.</h2>
+    <p>Quatre piliers, du design à la cybersécurité.</p>
+    <a class="btn" href="projets.html">Voir les projets <i>→</i></a>
   </div>
 </section>
 
-<section id="piliers">
-  <div class="wrap">
-    <div class="grid g-2">
-
-      <a class="gate rv" data-pillar="design" href="design.html">
-        <span class="card-ico" style="margin-bottom:18px"><svg class="ico"><use href="#i-palette"/></svg></span>
-        <span class="gate-n">01</span>
-        <h3>Design &amp; UX</h3>
-        <p>Interfaces mobiles, desktop et web.</p>
-        <span class="gate-go">Ouvrir <span>→</span></span>
-      </a>
-
-      <a class="gate rv rv-d1" data-pillar="cyber" href="ia-cyber.html">
-        <span class="card-ico" style="margin-bottom:18px"><svg class="ico"><use href="#i-shield"/></svg></span>
-        <span class="gate-n">02</span>
-        <h3>IA &amp; Cybersécurité</h3>
-        <p>Vision par ordinateur et sécurité applicative.</p>
-        <span class="gate-go">Ouvrir <span>→</span></span>
-      </a>
-
-      <a class="gate rv rv-d2" data-pillar="back" href="backend.html">
-        <span class="card-ico" style="margin-bottom:18px"><svg class="ico"><use href="#i-server"/></svg></span>
-        <span class="gate-n">03</span>
-        <h3>Backend &amp; Données</h3>
-        <p>API sécurisées et bases relationnelles.</p>
-        <span class="gate-go">Ouvrir <span>→</span></span>
-      </a>
-
-      <a class="gate rv rv-d3" data-pillar="net" href="reseaux.html">
-        <span class="card-ico" style="margin-bottom:18px"><svg class="ico"><use href="#i-network"/></svg></span>
-        <span class="gate-n">04</span>
-        <h3>Réseaux &amp; Systèmes</h3>
-        <p>Infrastructure, conteneurs, intégration continue.</p>
-        <span class="gate-go">Ouvrir <span>→</span></span>
-      </a>
-
-    </div>
+<!-- 03 PARCOURS -->
+<section class="lb" id="parcours">
+  <img src="media/bureau-dos-zoom.jpg" width="1920" height="1080" alt="Ayat au travail, de dos, à son bureau" loading="lazy">
+  <span class="num">03</span>
+  <div class="cap rv">
+    <span class="lab">03 · Parcours</span>
+    <h2>Études<br>&amp; travail.</h2>
+    <p>BUT, alternance, stages, et une équipe devenue famille.</p>
+    <a class="btn" href="parcours.html">Voir mon parcours <i>→</i></a>
   </div>
 </section>
 
-<section>
-  <div class="wrap">
-    <div class="grid g-2" style="align-items:center;gap:56px">
-      <div class="rv">
-        <p class="eyebrow">Ligne de commande</p>
-        <p class="claim" style="margin-bottom:20px">Explorez <em>à votre façon.</em></p>
-        <p class="lede" style="font-size:1rem">Tapez <code>help</code>.</p>
-      </div>
-      <div class="term rv rv-d1">
-        <div class="term-bar"><i></i><i></i><i></i><em>ayat@portfolio</em></div>
-        <div class="term-body" id="term-body"></div>
-        <div class="term-input">
-          <span class="mono">$</span>
-          <label class="sr-only" for="term-input">Saisir une commande</label>
-          <input id="term-input" autocomplete="off" spellcheck="false" placeholder="help">
-        </div>
-      </div>
-    </div>
+<!-- 04 DEHORS -->
+<section class="lb" id="dehors">
+  <video autoplay muted loop playsinline preload="metadata" poster="media/dehors-lac.jpg" aria-label="Ayat de dos, face à un lac entouré de forêt"><source src="media/dehors-lac.mp4" type="video/mp4"></video>
+  <span class="num">04</span>
+  <div class="cap rv">
+    <span class="lab">04 · Dehors</span>
+    <h2>La vie en dehors<br>de l’écran.</h2>
+    <p>Sport, randonnée, ski, et beaucoup de lumière.</p>
+    <a class="btn" href="galerie.html">Voir la galerie <i>→</i></a>
   </div>
 </section>
 
-<section>
-  <div class="wrap" style="text-align:center">
-    <p class="eyebrow rv" style="justify-content:center">Labs</p>
-    <p class="claim rv" style="margin:0 auto 20px;max-width:24ch">Trois de mes projets, <em>utilisables tout de suite.</em></p>
-    <p class="lede rv rv-d1" style="margin:0 auto 30px;font-size:1rem">
-      Anonymiseur de plaques, filtres d'image, morpion contre MinMax.
-    </p>
-    <a class="btn btn-primary rv rv-d2" href="labs.html">Ouvrir les labs</a>
+<!-- 05 LIVRES -->
+<section class="lb flat" id="livres">
+  <div class="books5"><img src="img/livres/48-laws.jpg" alt="48 Laws of Power"><img src="img/livres/atomic-habits.jpg" alt="Atomic Habits"><img src="img/livres/the-secret.jpg" alt="The Secret"><img src="img/livres/neuro-habits.jpg" alt="Neuro Habits"><img src="img/livres/mountain-is-you.jpg" alt="The Mountain Is You"></div>
+  <span class="num">05</span>
+  <div class="cap rv">
+    <span class="lab">05 · Bibliothèque</span>
+    <h2>Ce que<br>je lis.</h2>
+    <p style="margin-bottom:0">En ce moment : The Mountain Is You, de Brianna Wiest.</p>
   </div>
 </section>
 
-<section>
-  <div class="wrap">
-    <p class="eyebrow rv">Parcours</p>
-    <h2 class="rv" style="margin-bottom:44px">Formation &amp; expériences</h2>
+<section id="contact"><span class="script">contact</span><h2>Parlons-en</h2><p style="color:var(--m)">Un projet, une question, une idée : écris-moi.</p>
+  <div class="btns"><a class="btn" href="mailto:ayamerimi2016@gmail.com">Écrire un message</a><a class="btn o" href="#">CV</a><a class="btn o" href="https://linkedin.com/in/ayat-merimi">LinkedIn</a><a class="btn o" href="https://github.com/merimia">GitHub</a></div></section>
+<footer><span>© 2026 Ayat Merimi</span><span>Fait à la main</span></footer>
 
-    <div class="timeline rv">
-      <div class="tl-fill"></div>
+<script>
+const $=(s,c=document)=>c.querySelector(s),$$=(s,c=document)=>[...c.querySelectorAll(s)];
+/* palette (mémorisée si possible) */
+function setP(p){p=String(p);document.body.dataset.pal=p;const dk=p==='3';const b=$('#mode');b.setAttribute('aria-pressed',dk);b.setAttribute('aria-label',dk?'Revenir au mode clair':'Passer en mode sombre');$('#modet').textContent=dk?'Clair':'Sombre';try{localStorage.setItem('pal',p)}catch(e){}}
+$('#mode').onclick=()=>setP(document.body.dataset.pal==='3'?'1':'3');
+/* menu téléphone */
+const bg=$('#bg'),hdr=$('#hd');function menu(o){hdr.classList.toggle('open',o);bg.setAttribute('aria-expanded',o);bg.setAttribute('aria-label',o?'Fermer le menu':'Ouvrir le menu')}
+bg.onclick=()=>menu(!hdr.classList.contains('open'));
+$$('header nav a').forEach(a=>a.addEventListener('click',()=>menu(false)));
+addEventListener('keydown',e=>{if(e.key==='Escape')menu(false)});addEventListener('resize',()=>{if(innerWidth>900)menu(false)});
+try{const s=localStorage.getItem('pal');if(s)setP(s)}catch(e){}
+const q=new URLSearchParams(location.search);if(q.get('p'))setP(q.get('p'));
+/* index : survol = photo */
+const names=['Moi','Dehors','Projets','Bibliothèque','Parcours'];
+function idx(i){$$('#idx a').forEach(a=>a.classList.toggle('on',+a.dataset.i===i));$$('#top .r img').forEach((m,k)=>m.classList.toggle('on',k===i));$('#cap').textContent=names[i]}
 
-      <article class="tl-item">
-        <p class="tl-date">Sept. 2026 → Juillet 2029</p>
-        <h3>Ingénieure informatique — cybersécurité</h3>
-        <p class="tl-org">CNAM Saint-Dié-des-Vosges · alternance, périodes de 2 à 3 semaines</p>
-      </article>
+/* défilement : barre, en-tête, section active */
+const hd=$('#hd'),bar=$('#bar');
+function onS(){const h=document.documentElement.scrollHeight-innerHeight;bar.style.width=(scrollY/h*100)+'%';hd.classList.toggle('on',scrollY>40);
+  let cur='top';['moi','dehors','projets','livres','parcours','contact'].forEach(id=>{if($('#'+id).getBoundingClientRect().top<innerHeight*.45)cur=id});
+  $$('header nav a').forEach(a=>a.classList.toggle('act',a.dataset.s===cur))}
+addEventListener('scroll',onS,{passive:true});onS();
+/* petit nuage compagnon */
+(()=>{const pet=document.getElementById('pet'),lab=document.getElementById('petl');if(!pet)return;
+const rm=matchMedia('(prefers-reduced-motion:reduce)').matches;let tx=innerWidth*.82,ty=innerHeight*.72,x=tx,y=ty,moved=0,last='';
+addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;tx=e.clientX+28;ty=e.clientY+24;moved=performance.now()});
+const nm={moi:'Moi',dehors:'Dehors',projets:'Projets',livres:'Livres',parcours:'Parcours',contact:'Contact'};
+function frame(t){let ax=tx,ay=ty;
+  if(!moved||t-moved>3500){ax=innerWidth*(.84+.05*Math.sin(t/2700));ay=innerHeight*(.74+.07*Math.sin(t/2100+1))}
+  const k=rm?1:.075;x+=(ax-x)*k;y+=(ay-y)*k;
+  pet.style.transform='translate('+(x-24)+'px,'+(y-18+(rm?0:Math.sin(t/650)*4))+'px)';
+  let cur='';Object.keys(nm).forEach(id=>{const e=document.getElementById(id);if(e&&e.getBoundingClientRect().top<innerHeight*.45)cur=id});
+  if(cur!==last){last=cur;if(cur){lab.textContent=nm[cur];lab.classList.add('on');clearTimeout(frame.h);frame.h=setTimeout(()=>lab.classList.remove('on'),2200)}}
+  requestAnimationFrame(frame)}
+requestAnimationFrame(frame)})();
+/* vidéos de fond : image fixe pour qui préfère moins d'animations */
+if(matchMedia('(prefers-reduced-motion:reduce)').matches){$$('.lb>video').forEach(v=>{v.removeAttribute('autoplay');v.pause();v.preload='none'})}
+/* apparitions */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+$$('.rv').forEach(el=>io.observe(el));
+if(q.get('all')){$$('.rv').forEach(e=>e.classList.add('in'))}
 
-      <article class="tl-item">
-        <p class="tl-date">Mai → Août 2026</p>
-        <h3>Stagiaire ingénieure back-end</h3>
-        <p class="tl-org">EtudiantProConnect</p>
-        <p>Microservice REST sécurisé en production. Plus de 500 utilisateurs.</p>
-        <div class="chips"><span class="chip">Node.js</span><span class="chip">JWT</span><span class="chip">17 tests · 87 %</span></div>
-      </article>
-
-      <article class="tl-item">
-        <p class="tl-date">Janv. → Avril 2025</p>
-        <h3>Stagiaire développeuse web</h3>
-        <p class="tl-org">AREF de l'Oriental — ministère de l'Éducation nationale, Maroc</p>
-        <p>Plateforme de gestion de logements administratifs, conçue et développée seule.</p>
-        <div class="chips"><span class="chip">PHP</span><span class="chip">MySQL</span><span class="chip">MVC</span></div>
-      </article>
-
-      <article class="tl-item">
-        <p class="tl-date">Depuis oct. 2024</p>
-        <h3>Équipière polyvalente</h3>
-        <p class="tl-org">McDonald's · en parallèle des études</p>
-      </article>
-
-      <article class="tl-item">
-        <p class="tl-date">2023 → 2026</p>
-        <h3>BUT Informatique</h3>
-        <p class="tl-org">Université de Lorraine · Réalisation d'applications</p>
-      </article>
-    </div>
-  </div>
-</section>
-
-<section id="contact">
-  <div class="wrap" style="text-align:center">
-    <p class="eyebrow rv" style="justify-content:center">Contact</p>
-    <p class="claim rv" style="margin:0 auto 30px;max-width:20ch">Une alternance <em>à pourvoir ?</em></p>
-    <div class="hero-actions rv rv-d1" style="justify-content:center">
-      <a class="btn btn-primary" href="mailto:ayamerimi2016@gmail.com">Écrire un message</a>
-      <a class="btn btn-ghost" href="cv-ayat-merimi.pdf" target="_blank" rel="noopener">CV</a>
-      <a class="btn btn-ghost" href="https://linkedin.com/in/ayat-merimi" target="_blank" rel="noopener">LinkedIn</a>
-      <a class="btn btn-ghost" href="https://github.com/merimia" target="_blank" rel="noopener">GitHub</a>
-    </div>
-    <p class="rv rv-d2" style="font-family:var(--f-mono);font-size:.78rem;color:var(--txt-3);margin:28px 0 0">
-      Le code source de mes projets est disponible sur demande.
-    </p>
-  </div>
-</section>
-
-</main>
-
-<footer>
-  <div class="wrap">
-    <div class="foot-grid">
-      <div>
-        <a class="brand" href="index.html" style="font-size:1.05rem">ayat<span>.</span>merimi</a>
-        <p style="font-size:.88rem;margin-top:12px;max-width:30ch">Élève ingénieure cybersécurité.</p>
-      </div>
-      <div><h4>Piliers</h4><ul>
-        <li><a href="design.html">Design &amp; UX</a></li>
-        <li><a href="ia-cyber.html">IA &amp; Cybersécurité</a></li>
-        <li><a href="backend.html">Backend &amp; Données</a></li>
-        <li><a href="reseaux.html">Réseaux &amp; Systèmes</a></li>
-      </ul></div>
-      <div><h4>Ailleurs</h4><ul>
-        <li><a href="apropos.html">À propos</a></li>
-        <li><a href="labs.html">Labs</a></li>
-        <li><a href="cv-ayat-merimi.pdf" target="_blank" rel="noopener">CV</a></li>
-        <li><a href="https://github.com/merimia" target="_blank" rel="noopener">GitHub</a></li>
-        <li><a href="https://linkedin.com/in/ayat-merimi" target="_blank" rel="noopener">LinkedIn</a></li>
-      </ul></div>
-    </div>
-    <div class="foot-base">
-      <span>© <span data-year>2026</span> Ayat Merimi</span>
-      <span>Codé à la main · GitHub Pages</span>
-    </div>
-  </div>
-</footer>
-
-<div id="egg" role="status" aria-live="polite"></div>
-<script src="assets/js/core.js" defer></script>
-<script src="assets/js/fx.js" defer></script>
+{const alt={voiture:['img/galerie/voiture.jpg',2000,1125],miroir:['img/galerie/miroir.jpg',3344,1882]}[q.get('photo')];const m=document.querySelector('.photo.wide img');if(alt&&m){m.src=alt[0];m.width=alt[1];m.height=alt[2]}}
+</script>
 </body>
 </html>

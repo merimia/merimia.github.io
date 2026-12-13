@@ -1,0 +1,73 @@
+<style>
+.mo{max-width:980px;margin:0 auto;padding:clamp(110px,13vw,150px) 28px 90px}
+.mo-head{margin-bottom:40px}
+.mo-head .script{margin-bottom:6px}
+.mo-head h1{font-size:clamp(2rem,4.2vw,3.1rem);line-height:1.1}
+.mo-top{display:grid;grid-template-columns:1.05fr .95fr;gap:46px;align-items:start;margin-bottom:76px}
+.mo-intro p{color:var(--m);font-size:1.02rem;max-width:52ch;margin-bottom:16px}
+.mo-intro p:first-child{color:var(--t);font:400 1.28rem/1.55 'Libre Baskerville',serif}
+.mo-facts{list-style:none;border-top:1px solid var(--ln)}
+.mo-facts li{display:grid;grid-template-columns:120px 1fr;gap:16px;padding:14px 0;border-bottom:1px solid var(--ln);font-size:.95rem}
+.mo-facts b{font:500 .68rem 'Source Sans 3',sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--m);padding-top:4px}
+.mo-ph{margin:0}
+.mo-ph img{display:block;width:100%;height:auto;border-radius:12px;box-shadow:0 22px 40px -26px rgba(40,20,20,.5)}
+.mo-sec{margin-bottom:76px}
+.mo-sec>.script{display:block;margin-bottom:4px}
+.mo-sec>h2{font-size:clamp(1.5rem,2.8vw,2rem);line-height:1.2;margin-bottom:30px}
+.mo-amb{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.mo-amb li{background:var(--soft);border:1px solid var(--ln);border-radius:14px;padding:26px 24px 28px;box-shadow:0 18px 40px -30px rgba(60,30,30,.35)}
+.mo-amb .n{display:block;font:400 .72rem 'Source Sans 3',sans-serif;letter-spacing:.2em;color:var(--m);margin-bottom:18px}
+.mo-amb h3{font-size:1.18rem;line-height:1.3;margin-bottom:8px}
+.mo-amb p{color:var(--m);font-size:.93rem;line-height:1.6}
+.mo-be{list-style:none;border-top:1px solid var(--ln)}
+.mo-be li{display:grid;grid-template-columns:220px 1fr;gap:24px;align-items:baseline;padding:22px 0;border-bottom:1px solid var(--ln)}
+.mo-be h3{font-size:1.35rem;line-height:1.2}
+.mo-be p{color:var(--m);font-size:1rem;max-width:56ch}
+.mo-go{display:flex;gap:12px;flex-wrap:wrap}
+@media(max-width:820px){.mo-top{grid-template-columns:1fr;gap:34px;margin-bottom:60px}.mo-amb{grid-template-columns:1fr}.mo-facts li{grid-template-columns:104px 1fr}.mo-be li{grid-template-columns:1fr;gap:4px;padding:18px 0}}
+</style>
+
+<section class="mo">
+  <div class="mo-head">
+    <span class="script">moi</span>
+    <h1>Ayat, 21 ans.</h1>
+  </div>
+
+  <div class="mo-top">
+    <div class="mo-intro">
+      <p>Souriante, curieuse et, paraît-il, solaire.</p>
+      <p>J’ai envie de tout tester et de comprendre le comment du pourquoi dans le fonctionnement des choses.</p>
+      <ul class="mo-facts">
+        <li><b>Études</b><span>BUT Informatique, diplôme en 2027</span></li>
+        <li><b>En ce moment</b><span>Technicienne systèmes · Process Informatique</span></li>
+        <li><b>Ensuite</b><span>Diplôme d’ingénieure en cybersécurité · sept. 2027</span></li>
+      </ul>
+    </div>
+    <figure class="mo-ph"><img src="img/galerie/miroir-1600.jpg" width="1600" height="900" alt="Ayat devant un miroir" loading="lazy"></figure>
+  </div>
+
+  <div class="mo-sec">
+    <span class="script">au quotidien</span>
+    <h2>Ma façon d’être.</h2>
+    <ul class="mo-be">
+      <li><h3>Ambitieuse</h3><p>Rêver grand, puis travailler régulièrement pour y arriver.</p></li>
+      <li><h3>Souriante</h3><p>Le sourire d’abord : au travail, en cours, ailleurs.</p></li>
+      <li><h3>Curieuse</h3><p>Je veux tout tester, et comprendre le comment du pourquoi derrière chaque chose.</p></li>
+    </ul>
+  </div>
+
+  <div class="mo-sec">
+    <span class="script">demain</span>
+    <h2>Ce que je vise.</h2>
+    <ol class="mo-amb">
+      <li><span class="n">01</span><h3>Ingénieure en cybersécurité</h3><p>Protéger des systèmes, comprendre comment on les attaque, et construire pour qu’ils tiennent.</p></li>
+      <li><span class="n">02</span><h3>Rester créative</h3><p>Garder le sens du détail et du beau dans tout ce que je fais, même dans le code.</p></li>
+      <li><span class="n">03</span><h3>Thèse, puis chercheuse</h3><p>Aller plus loin : une thèse, puis un laboratoire de recherche en Europe.</p></li>
+    </ol>
+  </div>
+
+  <div class="mo-go">
+    <a class="btn" href="parcours.html">Voir mon parcours <i>→</i></a>
+    <a class="btn" href="projets.html">Voir les projets <i>→</i></a>
+  </div>
+</section>

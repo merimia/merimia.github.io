@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Testeur de mot de passe — Ayat Merimi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;1,400&family=Luxurious+Script&family=Source+Sans+3:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body[data-pal="1"]{--bg:#f8f0ea;--soft:#fffaf6;--panel:#f4ccd5;--pt:#3a2b27;--t:#3a2b27;--m:#7b6a64;--d:#8c5a5f;--bt:#fff;--ln:rgba(58,43,39,.16);--veil:rgba(248,240,234,.62)}
+/* mode sombre : bordeaux profond, texte crème */
+body[data-pal="3"]{--bg:#3d0c17;--soft:#4d1220;--panel:#611a2a;--pt:#f3e6d6;--t:#f3e6d6;--m:#c9b2a2;--d:#e9cdb4;--bt:#3d0c17;--ln:rgba(243,230,214,.2);--veil:rgba(61,12,23,.6)}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{background:var(--bg);color:var(--t);font-family:'Source Sans 3',sans-serif;font-size:17px;line-height:1.7;-webkit-font-smoothing:antialiased;transition:background .6s,color .6s;overflow-x:hidden}
+img{display:block;max-width:100%}a{color:inherit;text-decoration:none}
+h1,h2,h3{font-family:'Libre Baskerville',serif;font-weight:400;line-height:1.18;color:var(--t)}
+.script{font-family:'Luxurious Script',cursive;color:var(--d);font-size:2.8rem;line-height:1;display:block}
+.lab{font-size:.74rem;letter-spacing:.24em;text-transform:uppercase;color:var(--m)}
+.name{font-family:'Libre Baskerville',serif;font-size:clamp(2.4rem,4.8vw,3.9rem);line-height:1.08}
+.name span{display:block}.name span:last-child{font-style:italic;padding-left:.8em;color:var(--d)}
+.btn{display:inline-block;font-size:.76rem;letter-spacing:.16em;text-transform:uppercase;padding:12px 24px;border-radius:40px;background:var(--d);color:var(--bt);border:1px solid var(--d);transition:transform .35s}
+.btn.o{background:none;color:var(--t);border-color:color-mix(in srgb,var(--t) 40%,transparent)}.btn:hover{transform:translateY(-3px)}
+.chip{display:inline-block;font-size:.72rem;letter-spacing:.1em;border:1px solid var(--ln);border-radius:30px;padding:2px 11px;color:var(--m);margin:0 4px 6px 0}
+
+/* barre de navigation */
+#bar{position:fixed;top:0;left:0;height:2px;width:0;background:var(--d);z-index:90}
+header{position:fixed;top:0;left:0;right:0;z-index:80;display:flex;justify-content:space-between;align-items:center;padding:14px 4vw;transition:background .4s,transform .5s,backdrop-filter .4s}
+header.hide{transform:translateY(-100%)}
+header.on nav{opacity:1;pointer-events:auto}
+header.on{background:color-mix(in srgb,var(--bg) 84%,transparent);backdrop-filter:blur(12px)}
+header .logo{font:400 2.1rem/1 'Luxurious Script';color:var(--d)}
+header nav{opacity:0;pointer-events:none;transition:opacity .4s;display:flex;gap:26px;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase}
+header nav a{padding-bottom:3px;border-bottom:1px solid transparent;color:var(--m);transition:color .3s,border-color .3s}
+header nav a:hover,header nav a.act{color:var(--t);border-color:var(--d)}
+#bg{display:none;width:40px;height:34px;margin-left:auto;margin-right:10px;background:none;border:1px solid var(--ln);border-radius:30px;cursor:pointer;position:relative;transition:border-color .3s}
+#bg:hover{border-color:var(--d)}
+#bg i{position:absolute;left:12px;right:12px;height:1.5px;background:var(--d);border-radius:2px;transition:transform .35s,top .35s}
+#bg i:nth-child(1){top:12px}#bg i:nth-child(2){top:20px}
+header.open #bg i:nth-child(1){top:16px;transform:rotate(45deg)}header.open #bg i:nth-child(2){top:16px;transform:rotate(-45deg)}
+#mode{display:flex;align-items:center;gap:8px;background:none;border:1px solid var(--ln);border-radius:30px;padding:5px 12px 5px 8px;cursor:pointer;color:var(--t);font:500 .66rem 'Source Sans 3',sans-serif;letter-spacing:.18em;text-transform:uppercase;transition:border-color .3s,background .3s}
+#mode:hover{border-color:var(--d)}
+#mode svg{width:18px;height:18px;fill:none;stroke:var(--d);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+#mode .sun{display:none}
+body[data-pal="3"] #mode .sun{display:block}body[data-pal="3"] #mode .moon{display:none}
+
+/* 1 · index */
+#top{display:grid;grid-template-columns:1fr 1fr;height:100vh;height:100svh;min-height:520px}
+#top .intro p{font:italic 400 clamp(1.05rem,1.6vw,1.3rem)/1.5 'Libre Baskerville',serif;color:var(--t);max-width:26ch;margin-bottom:22px}
+#top .intro .btn{display:inline-flex;gap:10px;align-items:center}
+#top .r img{padding:96px 110px 64px!important}
+#top .l{padding:110px 5vw 46px;display:flex;flex-direction:column;justify-content:space-between;gap:40px}
+#top .idx a{display:flex;align-items:baseline;gap:18px;padding:16px 0;border-top:1px solid var(--ln);font:400 clamp(1.7rem,3.2vw,2.6rem)/1.1 'Libre Baskerville',serif;transition:padding .45s,color .3s}
+#top .idx a:last-child{border-bottom:1px solid var(--ln)}
+#top .idx small{font:400 .8rem 'Source Sans 3';letter-spacing:.16em;color:var(--m);width:28px}
+#top .idx em{margin-left:auto;font:400 .76rem 'Source Sans 3';letter-spacing:.16em;text-transform:uppercase;color:var(--m);font-style:normal}
+#top .idx a:hover,#top .idx a.on{padding-left:18px;color:var(--d)}
+#top .r{position:relative;background:var(--panel);overflow:hidden}
+#top .r img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:120px 110px 96px;opacity:0;transition:opacity .6s}
+#top .r img.on{opacity:1}
+#top .r .cap{position:absolute;left:36px;bottom:24px;z-index:3;color:var(--pt);font:italic 400 1rem 'Libre Baskerville'}
+
+/* chapitres lookbook */
+.chap{position:relative;min-height:100vh;display:flex;align-items:center;overflow:hidden;padding:90px 5vw}
+.chap .bgb{position:absolute;inset:-60px;background-size:cover;background-position:center;filter:blur(46px) saturate(1.1);transform:scale(1.1)}
+.chap::after{content:"";position:absolute;inset:0;background:var(--veil)}
+.chap>.in{position:relative;z-index:2;width:100%;max-width:1020px;margin:0 auto;display:grid;gap:clamp(30px,5vw,70px);align-items:center}
+.chap .num{position:absolute;left:3vw;bottom:3vh;z-index:2;font:300 clamp(5rem,12vw,10rem)/1 'Libre Baskerville';color:var(--d);opacity:.18}
+.c-l{grid-template-columns:auto 1fr}.c-r{grid-template-columns:1fr auto}
+.photo{border-radius:14px;overflow:hidden;box-shadow:0 30px 60px -30px rgba(40,20,20,.55);background:var(--soft)}
+.photo img{height:min(54vh,500px);width:auto;max-width:100%}
+.in.moi-in{display:block;position:relative;max-width:1020px}
+.photo.wide img{width:100%;height:auto;max-height:none}
+.card.over{position:absolute;left:2.5%;bottom:-34px;width:min(400px,38%);padding:clamp(18px,2vw,28px)}
+.card.over h2{font-size:clamp(1.15rem,1.8vw,1.45rem)}
+.card.over p{font-size:.88rem;line-height:1.55}
+.card.over .list span{font-size:.98rem}.card.over .list div{padding:8px 0}.card.over .script{font-size:2.2rem}
+#pet{position:fixed;left:0;top:0;z-index:70;pointer-events:none;width:48px;will-change:transform}
+#pet svg{width:48px;height:auto;overflow:visible;filter:drop-shadow(0 8px 10px rgba(80,40,40,.22));animation:breathe 4.6s ease-in-out infinite}
+#pet .cl{fill:var(--soft);stroke:var(--d);stroke-width:1.2;stroke-linejoin:round}
+body[data-pal="3"] #pet .cl{fill:#f3e6d6;stroke:#e9cdb4}
+body[data-pal="3"] #pet .ch{fill:#e9b8b8}
+#pet .sp{fill:var(--d);animation:tw 2.8s ease-in-out infinite;transform-origin:52px 8px}
+#pet .ch{fill:var(--panel);opacity:.75}
+#pet small{position:absolute;left:54px;top:8px;white-space:nowrap;font-size:.6rem;letter-spacing:.22em;text-transform:uppercase;color:var(--t);background:var(--soft);border:1px solid var(--ln);border-radius:20px;padding:3px 10px;opacity:0;transition:opacity .5s}
+#pet small.on{opacity:1}
+@keyframes breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
+@keyframes tw{0%,100%{transform:scale(.6) rotate(0);opacity:.5}50%{transform:scale(1.1) rotate(45deg);opacity:1}}
+.card{background:color-mix(in srgb,var(--soft) 88%,transparent);backdrop-filter:blur(10px);border-radius:22px;padding:clamp(26px,3.4vw,46px);max-width:560px}
+.c-r .card{justify-self:start}.c-l .card{justify-self:start}
+.card h2{font-size:clamp(1.6rem,2.8vw,2.3rem);margin:6px 0 14px}
+.card p{color:var(--m);margin-bottom:12px}
+.list div{display:flex;gap:16px;align-items:baseline;padding:12px 0;border-bottom:1px solid var(--ln)}
+.list b{font:400 .95rem 'Libre Baskerville';color:var(--d);width:30px}.list span{font:400 1.12rem 'Libre Baskerville'}.list em{margin-left:auto;font:400 .8rem 'Source Sans 3';font-style:normal;color:var(--m);text-align:right}
+a.row{display:flex;gap:16px;align-items:baseline;padding:14px 0;border-bottom:1px solid var(--ln);transition:padding .4s,color .3s}
+a.row:hover{padding-left:14px;color:var(--d)}a.row b{font:400 .95rem 'Libre Baskerville';color:var(--d);width:30px}a.row span{font:400 1.2rem 'Libre Baskerville'}a.row em{margin-left:auto;font:400 .8rem 'Source Sans 3';font-style:normal;color:var(--m)}
+
+/* dehors : 3 photos entières */
+.trio{display:flex;gap:clamp(12px,2vw,26px);align-items:flex-start;justify-content:center;flex-wrap:wrap}
+.trio figure img{height:min(40vh,360px);width:auto;border-radius:12px;box-shadow:0 26px 50px -28px rgba(40,20,20,.55)}
+.trio figcaption{margin-top:10px;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--m)}
+.head{text-align:center;margin-bottom:34px}
+.head h2{font-size:clamp(1.7rem,3vw,2.4rem)}
+.books{display:flex;gap:14px;align-items:flex-end;margin:6px 0 18px}
+.books img{height:130px;width:auto;border-radius:2px 4px 4px 2px;box-shadow:2px 6px 14px rgba(0,0,0,.28)}
+.books img.now{height:170px;outline:2px solid var(--d);outline-offset:3px}
+
+/* parcours */
+.tl div{display:grid;grid-template-columns:150px 1fr;gap:18px;padding:16px 0;border-bottom:1px solid var(--ln)}
+.tl .d{font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;color:var(--m);padding-top:4px}
+.tl h3{font-size:1.05rem}.tl p{font-size:.9rem;color:var(--m);margin:2px 0 0}
+.tl img{width:min(100%,360px);border-radius:10px;margin-top:10px}
+
+#contact{padding:100px 5vw 40px;text-align:center}
+#contact h2{font-size:clamp(1.8rem,3.2vw,2.6rem);margin:6px 0 20px}
+#contact .btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:24px}
+footer{padding:30px 5vw 40px;border-top:1px solid var(--ln);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:.78rem;color:var(--m)}
+
+/* lookbook : grandes photos pleine largeur, texte court par-dessus, un bouton */
+.lb{position:relative;height:100vh;height:100svh;min-height:440px;background:var(--panel);display:grid;place-items:center;overflow:hidden}
+.lb>img,.lb>video{height:100%;width:100%;object-fit:contain;display:block}
+.lb::after{content:"";position:absolute;inset:auto 0 0 0;height:55%;background:linear-gradient(180deg,transparent,rgba(28,10,14,.52));pointer-events:none}
+.lb.flat::after{display:none}
+.lb .num{position:absolute;right:4vw;top:11vh;z-index:3;font:300 clamp(3rem,8vw,6.5rem)/1 'Libre Baskerville',serif;color:#fff;opacity:.35}
+#parcours .num{top:auto;bottom:6vh;opacity:.28}
+.lb .cap{position:absolute;left:5vw;bottom:7vh;z-index:3;max-width:min(520px,80vw);color:#fff}
+.lb .cap .lab{display:block;font-size:.72rem;letter-spacing:.26em;text-transform:uppercase;opacity:.85;margin-bottom:10px;color:#fff}
+.lb .cap h2{font-size:clamp(1.9rem,3.8vw,3rem);line-height:1.1;color:#fff;margin-bottom:12px}
+.lb .cap p{font-size:1rem;line-height:1.55;color:rgba(255,255,255,.88);max-width:34ch;margin-bottom:20px}
+.lb .btn{background:var(--soft);color:var(--t);border-color:var(--soft);display:inline-flex;gap:10px;align-items:center}
+.lb .btn i{font-style:normal;transition:transform .4s}.lb .btn:hover i{transform:translateX(5px)}
+.lb.flat{background:var(--soft)}
+.lb.vert{background:var(--panel)}
+.lb.vert>img{width:auto;max-width:42vw;height:calc(100svh - 110px);object-fit:contain;margin-top:60px;justify-self:end;margin-right:9vw;border-radius:12px;box-shadow:0 30px 60px -30px rgba(40,20,20,.55)}
+.lb.vert .num{color:var(--pt);opacity:.25}
+.lb.vert .cap,.lb.vert .cap h2,.lb.vert .cap .lab{color:var(--pt)}.lb.vert .cap p{color:var(--pt);opacity:.85}
+.lb.vert .btn{background:var(--d);color:var(--bt);border-color:var(--d)}
+.lb.fill>img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(30px) brightness(.8);transform:scale(1.15)}.lb.fill>img.main{position:relative;z-index:1;height:100%;width:auto;max-width:100%}
+.lb.flat .num{color:var(--d)}
+.lb.flat .cap,.lb.flat .cap h2,.lb.flat .cap .lab{color:var(--t)}
+.lb.flat .cap p{color:var(--m)}
+.lb.flat .btn{background:var(--d);color:var(--bt);border-color:var(--d)}
+.books5{position:absolute;right:4vw;top:50%;transform:translateY(-52%);display:flex;gap:clamp(8px,1.6vw,22px);align-items:flex-end}
+.books5 img{height:min(26vh,230px);width:auto;border-radius:2px 5px 5px 2px;box-shadow:3px 10px 22px rgba(0,0,0,.28)}
+.books5 img:last-child{height:min(33vh,290px);outline:2px solid var(--d);outline-offset:4px}
+@media(max-width:900px){.lb{height:auto;min-height:0;display:block}.lb>img{width:100%;height:auto}.lb .cap{position:relative;left:auto;bottom:auto;padding:22px 20px 34px;color:var(--t)}.lb .cap h2,.lb .cap .lab{color:var(--t)}.lb .cap p{color:var(--m)}.lb::after,.lb .num{display:none}.lb .btn{background:var(--d);color:var(--bt);border-color:var(--d)}.books5{position:static;transform:none;padding:24px 20px 0;flex-wrap:wrap}.books5 img,.books5 img:last-child{height:130px}}
+/* fonds unis (plus de dégradés flous) */
+.chap .bgb{display:none}
+.chap::after{display:none}
+#moi,#dehors{background:var(--bg)}
+#parcours,#livres{background:var(--soft)}
+#projets{background:var(--panel)}
+.card{background:var(--soft);backdrop-filter:none;border:1px solid var(--ln);box-shadow:0 18px 40px -26px rgba(60,30,30,.35)}
+#parcours .card,#livres .card{background:var(--bg)}
+#projets .num{color:var(--pt);opacity:.2}
+.rv{opacity:0;transform:translateY(26px);transition:opacity 1s cubic-bezier(.22,1,.36,1),transform 1s cubic-bezier(.22,1,.36,1)}.rv.in{opacity:1;transform:none}.rv.d1{transition-delay:.15s}
+
+@media(max-width:900px){
+  .card.over{position:static;width:auto;margin:-26px 14px 0}
+  #pet{display:none}
+  #bg{display:block}
+  header nav{position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;padding:6px 6vw 14px;background:var(--bg);border-bottom:1px solid var(--ln);font-size:.8rem;opacity:0;pointer-events:none;visibility:hidden;transform:translateY(-6px);transition:opacity .3s,transform .3s,visibility 0s .3s}
+  header.on:not(.open) nav{opacity:0;pointer-events:none}
+  header.open nav,header.open.on nav{opacity:1;pointer-events:auto;visibility:visible;transform:none;transition:opacity .3s,transform .3s}
+  header nav a{padding:15px 0;border-bottom:1px solid var(--ln)}
+  header nav a:last-child{border-bottom:0}
+  header nav a.act{border-color:var(--ln);color:var(--d)}
+  header.open{background:var(--bg)}
+  #top{grid-template-columns:1fr}#top .r{height:62vh;order:-1}#top .r img{padding:70px 20px 40px}#top .l{padding-top:34px}
+  .c-l,.c-r{grid-template-columns:1fr}.photo img{height:auto;max-height:70vh;margin:0 auto}.chap .num{display:none}
+  .tl div{grid-template-columns:1fr;gap:2px}
+}
+@media(prefers-reduced-motion:reduce){*{transition-duration:.01s!important}}
+</style>
+<style>
+body.sub main{min-height:calc(100svh - 120px)}
+body.sub header .logo{display:inline-block}
+</style>
+</head>
+<body data-pal="1" class="sub">
+<div id="bar"></div>
+<div id="pet" aria-hidden="true"><svg viewBox="0 0 64 42"><path class="cl" d="M17 36a10.5 10.5 0 0 1-1.2-20.9A14.5 14.5 0 0 1 43 13a11.5 11.5 0 0 1 8.5 23z"/><circle class="ch" cx="22" cy="28" r="3.2"/><circle class="ch" cx="40" cy="28" r="3.2"/><path class="sp" d="M52 2l1.6 4.4L58 8l-4.4 1.6L52 14l-1.6-4.4L46 8l4.4-1.6z"/></svg><small id="petl"></small></div>
+<header id="hd" class="on">
+  <a class="logo" href="index.html">Ayat Merimi</a>
+  <nav id="menu"><a href="index.html">Accueil</a><a href="moi.html">Moi</a><a href="projets.html" class="act">Projets</a><a href="parcours.html">Parcours</a><a href="galerie.html">Dehors</a><a href="index.html#livres">Livres</a><a href="index.html#contact">Contact</a></nav>
+  <button id="bg" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu"><i></i><i></i></button>
+  <button id="mode" aria-label="Passer en mode sombre" aria-pressed="false"><svg class="moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><span id="modet">Sombre</span></button>
+</header>
+
+<main id="contenu" aria-label="Testeur de mot de passe">
+<style>
+.pw{max-width:760px;margin:0 auto;padding:clamp(110px,13vw,150px) 28px 90px;--ok:#5f7f5f;--wa:#a67c2e;--ko:#9b2335}
+body[data-pal="3"] .pw{--ok:#a9c9a5;--wa:#e6c27a;--ko:#ff9aa8}
+.pw-back{display:inline-block;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--m);text-decoration:none;margin-bottom:26px}
+.pw-back:hover{color:var(--t)}
+.pw-head{margin-bottom:34px}
+.pw-head .script{margin-bottom:6px}
+.pw-head h1{font-size:clamp(1.9rem,4vw,2.7rem);line-height:1.12;margin-bottom:16px}
+.pw-head p{font-size:1.02rem;color:var(--m);max-width:56ch}
+.pw-card{background:var(--soft);border:1px solid var(--ln);border-radius:14px;padding:28px 26px 24px;box-shadow:0 18px 40px -30px rgba(60,30,30,.35)}
+.pw-in{display:flex;gap:10px;align-items:center}
+.pw-in input{flex:1;min-width:0;font:400 1.15rem 'Source Sans 3',sans-serif;letter-spacing:.04em;color:var(--t);background:var(--bg);border:1px solid var(--ln);border-radius:10px;padding:14px 16px}
+.pw-in input:focus{outline:none;border-color:var(--d)}
+.pw-eye{font:500 .7rem 'Source Sans 3',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--m);background:none;border:1px solid var(--ln);border-radius:30px;padding:11px 15px;cursor:pointer;white-space:nowrap}
+.pw-eye:hover{border-color:var(--d);color:var(--t)}
+.pw-res{margin-top:26px;padding-top:24px;border-top:1px solid var(--ln);text-align:center}
+.pw-lab{font:500 .68rem 'Source Sans 3',sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--m);margin-bottom:10px}
+.pw-time{font:400 clamp(2rem,6vw,3rem)/1.15 'Libre Baskerville',serif;color:var(--t);transition:color .4s}
+.pw-res.ok .pw-time{color:var(--ok)}.pw-res.wa .pw-time{color:var(--wa)}.pw-res.ko .pw-time{color:var(--ko)}
+.pw-bar{height:5px;background:var(--ln);border-radius:5px;overflow:hidden;margin:20px auto 0;max-width:420px}
+.pw-bar b{display:block;height:100%;width:0;background:var(--ko);border-radius:5px;transition:width .5s cubic-bezier(.22,1,.36,1),background .4s}
+.pw-res.ok .pw-bar b{background:var(--ok)}.pw-res.wa .pw-bar b{background:var(--wa)}
+.pw-msg{margin-top:16px;color:var(--m);font-size:.97rem;line-height:1.6;max-width:50ch;margin-left:auto;margin-right:auto;min-height:3.2em}
+.pw-chk{list-style:none;margin-top:22px;border-top:1px solid var(--ln);text-align:left}
+.pw-chk li{display:flex;gap:12px;align-items:baseline;padding:12px 0;border-bottom:1px solid var(--ln);font-size:.94rem}
+.pw-chk b{width:1.2em;flex:none;text-align:center;font-weight:600;color:var(--m)}
+.pw-chk .y b{color:var(--ok)}.pw-chk .n b{color:var(--ko)}
+.pw-chk small{margin-left:auto;color:var(--m);font-size:.82rem;text-align:right}
+.pw-note{margin-top:18px;font-size:.84rem;color:var(--m);line-height:1.6;text-align:left}
+.pw-more{margin-top:34px;border-top:1px solid var(--ln);padding-top:6px}
+.pw-more summary{list-style:none;cursor:pointer;display:flex;align-items:center;padding:14px 0;font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;color:var(--m)}
+.pw-more summary::-webkit-details-marker{display:none}
+.pw-more summary::after{content:'+';margin-left:auto;font-size:1.1rem}
+.pw-more[open] summary::after{content:'–'}
+.pw-more p{font-size:.93rem;color:var(--m);line-height:1.65;padding-bottom:12px;max-width:62ch}
+.pw-more code{font:400 .8rem ui-monospace,Consolas,monospace;background:var(--panel);border-radius:5px;padding:1px 6px;color:var(--t)}
+.pw-go{margin-top:40px}
+@media(max-width:620px){.pw-card{padding:22px 18px 18px}.pw-in{flex-wrap:wrap}.pw-eye{margin-left:auto}}
+</style>
+
+<section class="pw">
+  <a class="pw-back" href="projets.html">← Projets</a>
+
+  <div class="pw-head">
+    <span class="script">projet interactif</span>
+    <h1>Ton mot de passe tient combien de temps ?</h1>
+    <p>Tape un mot de passe (un faux, pas le vrai) : la page calcule en combien de temps un pirate le trouverait avec un ordinateur puissant.</p>
+  </div>
+
+  <div class="pw-card">
+    <div class="pw-in">
+      <input id="pw" type="password" autocomplete="off" spellcheck="false" placeholder="Tape un mot de passe" aria-label="Mot de passe à tester">
+      <button class="pw-eye" id="eye" type="button">Afficher</button>
+    </div>
+
+    <div class="pw-res ko" id="res" aria-live="polite">
+      <div class="pw-lab">Temps pour le trouver</div>
+      <div class="pw-time" id="time">—</div>
+      <div class="pw-bar"><b id="bar"></b></div>
+      <p class="pw-msg" id="msg">Commence à écrire pour voir le résultat.</p>
+    </div>
+
+    <ul class="pw-chk" id="chk"></ul>
+    <p class="pw-note">Tout se calcule dans ton navigateur : ce que tu tapes n’est envoyé nulle part.</p>
+  </div>
+
+  <details class="pw-more">
+    <summary>Comment c’est calculé</summary>
+    <p>Un pirate qui a volé une base de mots de passe peut les tester hors ligne, à environ dix milliards d’essais par seconde. Le nombre d’essais nécessaires dépend de la longueur et du type de caractères (minuscules, majuscules, chiffres, symboles) : <code>nombre de caractères possibles ^ longueur</code>. On compte la moitié de ce total en moyenne.</p>
+    <p>Les mots de passe courants (<code>azerty</code>, <code>soleil123</code>…) sont testés en premier par les pirates : ils tombent en quelques secondes, quelle que soit leur longueur. La page repère ces cas à part, grâce à une petite liste de mots fréquents et en retirant les chiffres ajoutés à la fin.</p>
+    <p>C’est une estimation, pas une garantie : elle suppose un mot de passe choisi au hasard dès qu’il n’est pas dans la liste.</p>
+  </details>
+
+  <div class="pw-go">
+    <a class="btn" href="projets.html">Retour aux projets <i>→</i></a>
+  </div>
+</section>
+
+<script>
+(()=>{
+const Q=s=>document.querySelector(s);
+const COMMON=['azerty','azertyuiop','qwerty','password','motdepasse','admin','welcome','bonjour','soleil','chocolat','football','amour','jetaime','iloveyou','princess','dragon','monkey','master','letmein','bonheur','doudou','loulou','pokemon','naruto','azerty123','abc','test','user','login','secret','minecraft','superman','batman','cheval','chat','chien','maison','liberte','marseille','nicolas','sophie','camille','julien','lucas','emma','lea','ines','rose','fleur','coucou','salut','vacances','voiture'];
+const LEET={'0':'o','1':'i','3':'e','4':'a','5':'s','7':'t','@':'a','$':'s','!':'i'};
+const SPEED=1e10;
+function fmt(s){
+  if(s<1)return 'instantanément';
+  const u=[['seconde',1,60],['minute',60,60],['heure',3600,24],['jour',86400,30],['mois',2592000,12],['an',31536000,100]];
+  for(const [n,d,m] of u){const v=s/d;if(v<m){const r=Math.floor(v);return r+' '+n+(r>1&&n!=='mois'?'s':'')}}
+  const c=s/3153600000;
+  if(c<1000)return Math.floor(c)+' siècle'+(c>=2?'s':'');
+  if(c<1e4)return 'des milliers d’années';
+  return 'des millions d’années';
+}
+function analyse(p){
+  const low=p.toLowerCase();
+  const plain=low.replace(/[0134578@$!]/g,c=>LEET[c]||c);
+  const base=low.replace(/[\d\W_]+$/,'');
+  const baseP=plain.replace(/[\d\W_]+$/,'');
+  const common=COMMON.includes(low)||COMMON.includes(plain)||(base.length>=3&&(COMMON.includes(base)||COMMON.includes(baseP)));
+  let set=0;
+  if(/[a-z]/.test(p))set+=26;if(/[A-Z]/.test(p))set+=26;if(/\d/.test(p))set+=10;if(/[^A-Za-z0-9]/.test(p))set+=33;
+  let secs=Math.pow(set||1,p.length)/2/SPEED;
+  if(common)secs=Math.min(secs,Math.max(0.5,1e5*Math.pow(10,Math.min(p.length-(base||'').length,4))/2/SPEED));
+  const rep=/^(.{1,3})\1+$/.test(p)||/(.)\1{3,}/.test(p);
+  if(rep)secs=Math.min(secs,5);
+  return{p,len:p.length,secs,common,rep,
+    kinds:[/[a-z]/,/[A-Z]/,/\d/,/[^A-Za-z0-9]/].filter(r=>r.test(p)).length};
+}
+function level(s){return s<3600*24?'ko':s<3.15e9?'wa':'ok'}
+function render(){
+  const p=Q('#pw').value,res=Q('#res');
+  if(!p){res.className='pw-res ko';Q('#time').textContent='—';Q('#bar').style.width='0';Q('#msg').textContent='Commence à écrire pour voir le résultat.';Q('#chk').innerHTML='';return}
+  const a=analyse(p),lv=level(a.secs);
+  res.className='pw-res '+lv;
+  Q('#time').textContent=fmt(a.secs);
+  Q('#bar').style.width=Math.max(6,Math.min(100,Math.log10(Math.max(a.secs,1)+1)/10*100))+'%';
+  Q('#msg').textContent=a.common?'Ce mot de passe est très courant : les pirates l’essaient en premier, la longueur n’y change presque rien.':
+    a.rep?'Il est répétitif : un programme devine ce genre de motif tout de suite.':
+    lv==='ko'?'Trop faible : il tombe en moins d’un jour. Allonge-le ou ajoute des caractères variés.':
+    lv==='wa'?'Correct, mais un mot de passe plus long le rendrait vraiment solide.':
+    'Très solide : même avec un ordinateur puissant, ça prendrait beaucoup trop longtemps.';
+  const rows=[
+    [a.len>=12,'Longueur','12 caractères ou plus ('+a.len+' ici)'],
+    [a.kinds>=3,'Mélange','minuscules, majuscules, chiffres, symboles ('+a.kinds+'/4)'],
+    [!a.common&&!a.rep,'Pas un mot courant','ni une suite répétée']
+  ];
+  Q('#chk').innerHTML=rows.map(r=>'<li class="'+(r[0]?'y':'n')+'"><b>'+(r[0]?'✓':'×')+'</b>'+r[1]+'<small>'+r[2]+'</small></li>').join('');
+}
+Q('#pw').addEventListener('input',render);
+Q('#eye').onclick=()=>{const i=Q('#pw'),s=i.type==='password';i.type=s?'text':'password';Q('#eye').textContent=s?'Masquer':'Afficher'};
+const m=location.search.match(/pw=([^&]+)/);if(m){Q('#pw').type='text';Q('#pw').value=decodeURIComponent(m[1]);render()}
+})();
+</script>
+
+</main>
+
+<footer><span>© 2026 Ayat Merimi</span><span>Fait à la main</span></footer>
+
+<script>
+const $=(s,c=document)=>c.querySelector(s),$$=(s,c=document)=>[...c.querySelectorAll(s)];
+/* palette (mémorisée si possible) */
+function setP(p){p=String(p);document.body.dataset.pal=p;const dk=p==='3';const b=$('#mode');b.setAttribute('aria-pressed',dk);b.setAttribute('aria-label',dk?'Revenir au mode clair':'Passer en mode sombre');$('#modet').textContent=dk?'Clair':'Sombre';try{localStorage.setItem('pal',p)}catch(e){}}
+$('#mode').onclick=()=>setP(document.body.dataset.pal==='3'?'1':'3');
+/* menu téléphone */
+const bg=$('#bg'),hdr=$('#hd');function menu(o){hdr.classList.toggle('open',o);bg.setAttribute('aria-expanded',o);bg.setAttribute('aria-label',o?'Fermer le menu':'Ouvrir le menu')}
+bg.onclick=()=>menu(!hdr.classList.contains('open'));
+$$('header nav a').forEach(a=>a.addEventListener('click',()=>menu(false)));
+addEventListener('keydown',e=>{if(e.key==='Escape')menu(false)});addEventListener('resize',()=>{if(innerWidth>900)menu(false)});
+try{const s=localStorage.getItem('pal');if(s)setP(s)}catch(e){}
+const q=new URLSearchParams(location.search);if(q.get('p'))setP(q.get('p'));
+const bar=$('#bar');addEventListener('scroll',()=>{const h=document.documentElement.scrollHeight-innerHeight;bar.style.width=(h>0?scrollY/h*100:0)+'%'},{passive:true});
+/* petit nuage compagnon */
+(()=>{const pet=document.getElementById('pet'),lab=document.getElementById('petl');if(!pet)return;
+const rm=matchMedia('(prefers-reduced-motion:reduce)').matches;let tx=innerWidth*.82,ty=innerHeight*.72,x=tx,y=ty,moved=0,last='';
+addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;tx=e.clientX+28;ty=e.clientY+24;moved=performance.now()});
+const nm={moi:'Moi',projets:'Projets',parcours:'Parcours',dehors:'Dehors',livres:'Livres',contact:'Contact'};
+function frame(t){let ax=tx,ay=ty;
+  if(!moved||t-moved>3500){ax=innerWidth*(.84+.05*Math.sin(t/2700));ay=innerHeight*(.74+.07*Math.sin(t/2100+1))}
+  const k=rm?1:.075;x+=(ax-x)*k;y+=(ay-y)*k;
+  pet.style.transform='translate('+(x-24)+'px,'+(y-18+(rm?0:Math.sin(t/650)*4))+'px)';
+  let cur='';Object.keys(nm).forEach(id=>{const e=document.getElementById(id);if(e&&e.getBoundingClientRect().top<innerHeight*.45)cur=id});
+  if(cur!==last){last=cur;if(cur){lab.textContent=nm[cur];lab.classList.add('on');clearTimeout(frame.h);frame.h=setTimeout(()=>lab.classList.remove('on'),2200)}}
+  requestAnimationFrame(frame)}
+requestAnimationFrame(frame)})();
+</script>
+</body></html>

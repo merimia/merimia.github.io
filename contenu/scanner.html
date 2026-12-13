@@ -1,0 +1,256 @@
+<style>
+.sc{max-width:760px;margin:0 auto;padding:clamp(110px,13vw,150px) 28px 90px;--c1:#9b2335;--c3:#a67c2e;--c4:#6f7f6c;--ok:#5f7f5f}
+body[data-pal="3"] .sc{--c1:#ff9aa8;--c3:#e6c27a;--c4:#a9c0a5;--ok:#a9c9a5}
+.sc-back{display:inline-block;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--m);text-decoration:none;margin-bottom:26px}
+.sc-back:hover{color:var(--t)}
+.sc-head{margin-bottom:34px}
+.sc-head .script{margin-bottom:6px}
+.sc-head h1{font-size:clamp(1.9rem,4vw,2.7rem);line-height:1.12;margin-bottom:16px}
+.sc-head p{font-size:1.02rem;color:var(--m);max-width:56ch}
+.sc-card{background:var(--soft);border:1px solid var(--ln);border-radius:14px;padding:26px 26px 22px;box-shadow:0 18px 40px -30px rgba(60,30,30,.35)}
+.sc-top{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.sc-site{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--m);margin-right:auto}
+.sc-site em{font-style:normal;margin-left:10px;border:1px solid var(--ln);border-radius:30px;padding:3px 11px;font-size:.62rem}
+.sc-site em.bad{color:var(--c1);border-color:var(--c1)}
+.sc-site em.good{color:var(--ok);border-color:var(--ok)}
+.sc-mini{font:500 .72rem 'Source Sans 3',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--t);background:none;border:1px solid var(--ln);border-radius:30px;padding:10px 18px;cursor:pointer;transition:border-color .3s,background .3s}
+.sc-mini:hover{border-color:var(--d);background:var(--panel)}
+.sc-st{min-height:74px;display:flex;flex-direction:column;justify-content:center;margin-top:22px;padding-top:20px;border-top:1px solid var(--ln)}
+.sc-st h2{font-size:1.35rem;line-height:1.25;margin-bottom:4px}
+.sc-st p{color:var(--m);font-size:.95rem}
+.sc-st.ok h2{color:var(--ok)}
+.sc-prog{height:3px;background:var(--ln);border-radius:3px;overflow:hidden;margin-top:12px}
+.sc-prog b{display:block;height:100%;width:0;background:var(--d);transition:width .3s}
+.sc-list{list-style:none;margin-top:6px}
+.sc-fd{border-bottom:1px solid var(--ln)}
+.sc-fd:last-child{border-bottom:0}
+.sc-fd>summary{list-style:none;display:flex;gap:14px;align-items:center;padding:15px 0;cursor:pointer}
+.sc-fd>summary::-webkit-details-marker{display:none}
+.sc-fd>summary::after{content:'+';margin-left:auto;color:var(--m);font-size:1.1rem}
+.sc-fd[open]>summary::after{content:'–'}
+.sc-sev{flex:none;font:500 .6rem 'Source Sans 3',sans-serif;letter-spacing:.14em;text-transform:uppercase;border:1px solid currentColor;border-radius:30px;padding:3px 10px;min-width:64px;text-align:center}
+.sc-s1{color:var(--c1)}.sc-s3{color:var(--c3)}.sc-s4{color:var(--c4)}
+.sc-fd h3{font-size:1rem;line-height:1.35;font-weight:400}
+.sc-bd{padding:0 0 18px 78px;display:grid;gap:12px}
+.sc-bd h4{font:500 .64rem 'Source Sans 3',sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--m);margin-bottom:3px}
+.sc-bd p{font-size:.93rem;line-height:1.6;color:var(--t)}
+.sc-tech{font-size:.82rem;color:var(--m)}
+.sc-tech summary{cursor:pointer;letter-spacing:.04em;text-decoration:underline;text-underline-offset:3px;list-style:none}
+.sc-tech summary::-webkit-details-marker{display:none}
+.sc-pre{font:400 .74rem/1.55 ui-monospace,Consolas,'SF Mono',monospace;background:#2b1a1f;color:#f3e6e3;border-radius:10px;padding:12px 14px;margin-top:8px;white-space:pre-wrap;word-break:break-word}
+.sc-note{margin-top:22px;font-size:.88rem;color:var(--m);line-height:1.6}
+.sc-more{margin-top:34px;border-top:1px solid var(--ln);padding-top:6px}
+.sc-more summary{list-style:none;cursor:pointer;display:flex;align-items:center;padding:14px 0;font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;color:var(--m)}
+.sc-more summary::-webkit-details-marker{display:none}
+.sc-more summary::after{content:'+';margin-left:auto;font-size:1.1rem}
+.sc-more[open] summary::after{content:'–'}
+.sc-more ul{list-style:none;padding-bottom:8px}
+.sc-more li{display:grid;grid-template-columns:150px minmax(0,1fr);gap:18px;padding:12px 0;border-top:1px solid var(--ln);font-size:.88rem;color:var(--m);line-height:1.55}
+.sc-more b{font:400 .95rem 'Libre Baskerville',serif;color:var(--t)}
+.sc-more code{font:400 .78rem ui-monospace,Consolas,monospace;background:var(--panel);border-radius:5px;padding:1px 6px;color:var(--t)}
+.sc-go{margin-top:40px}
+@media(max-width:620px){.sc-bd{padding-left:0}.sc-more li{grid-template-columns:minmax(0,1fr);gap:4px}.sc-card{padding:22px 18px 18px}}
+</style>
+
+<section class="sc">
+  <a class="sc-back" href="projets.html">← Projets</a>
+
+  <div class="sc-head">
+    <span class="script">projet interactif</span>
+    <h1>Scanner de sécurité web</h1>
+    <p>Un petit site volontairement fragile, et un programme qui cherche ses failles. Lance le test, puis corrige le site et relance : tout se passe dans cette page.</p>
+  </div>
+
+  <div class="sc-card">
+    <div class="sc-top">
+      <div class="sc-site">Site de test<em id="pill" class="bad">fragile</em></div>
+      <button class="sc-mini" id="fix" type="button">Corriger le site</button>
+      <button class="btn" id="run" type="button">Lancer le test <i>→</i></button>
+    </div>
+    <div class="sc-st" id="st" aria-live="polite">
+      <p>Appuie sur « Lancer le test » : le programme essaie de 6 façons différentes de forcer le site.</p>
+    </div>
+    <ul class="sc-list" id="list"></ul>
+  </div>
+
+  <details class="sc-more">
+    <summary>Les 6 tests, en détail</summary>
+    <ul>
+      <li><b>Connexion</b><span>On essaie de se connecter avec une astuce (<code>' OR '1'='1' --</code>) au lieu d’un vrai mot de passe : c’est une injection SQL.</span></li>
+      <li><b>Recherche</b><span>On tape une balise <code>&lt;script&gt;</code> : si elle revient telle quelle, c’est une faille XSS.</span></li>
+      <li><b>Page admin</b><span>On ouvre <code>/admin</code> sans être connecté.</span></li>
+      <li><b>Fichiers cachés</b><span>On cherche <code>/backup.sql</code>, <code>/.env</code>, <code>/.git/config</code>, <code>/phpinfo.php</code>.</span></li>
+      <li><b>Cookies</b><span>On vérifie les options <code>HttpOnly</code>, <code>Secure</code> et <code>SameSite</code>.</span></li>
+      <li><b>Navigateur</b><span>On lit les en-têtes HTTP : politique de sécurité, HTTPS forcé, anti-clickjacking, version du serveur.</span></li>
+    </ul>
+  </details>
+
+  <div class="sc-go">
+    <a class="btn" href="projets.html">Retour aux projets <i>→</i></a>
+  </div>
+</section>
+
+<script>
+(()=>{
+const Q=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const FAST=/fast/.test(location.search);
+
+/* ---------- La cible : petite application d'entraînement ---------- */
+const USERS=[{name:'admin',pass:'S3cr3t!',role:'administrateur'},{name:'lea',pass:'rose2024',role:'client'}];
+const H_VULN={'Server':'Apache/2.2.15 (CentOS)','X-Powered-By':'PHP/5.3.3','Set-Cookie':'sid=9f2c41; Path=/'};
+const H_FIX={'Server':'nginx','Content-Security-Policy':"default-src 'self'",'X-Frame-Options':'DENY','X-Content-Type-Options':'nosniff','Strict-Transport-Security':'max-age=31536000; includeSubDomains','Referrer-Policy':'strict-origin-when-cross-origin','Permissions-Policy':'camera=(), microphone=()','Set-Cookie':'sid=9f2c41; Path=/; HttpOnly; Secure; SameSite=Lax'};
+let fixed=false;
+
+/* mini-moteur SQL : WHERE a=b AND/OR, commentaires, erreurs de syntaxe */
+function cutComment(s){let q=false;for(let i=0;i<s.length;i++){const c=s[i];if(c==="'")q=!q;else if(!q&&(s.startsWith('--',i)||c==='#'))return s.slice(0,i)}return s}
+function splitTop(s,re){const out=[];let q=false,cur='',i=0;while(i<s.length){if(s[i]==="'"){q=!q;cur+=s[i++];continue}if(!q){const m=s.slice(i).match(re);if(m){out.push(cur);cur='';i+=m[0].length;continue}}cur+=s[i++]}out.push(cur);return out}
+function runSQL(sql){
+  const w=cutComment(sql.slice(sql.indexOf('WHERE')+5));
+  if((w.match(/'/g)||[]).length%2)throw new Error('quote');
+  const rows=USERS.filter(r=>splitTop(w,/^\s+or\s+/i).some(orp=>splitTop(orp,/^\s+and\s+/i).every(c=>{
+    c=c.trim();let m;
+    if(m=c.match(/^'([^']*)'\s*=\s*'([^']*)'$/))return m[1]===m[2];
+    if(m=c.match(/^(\d+)\s*=\s*(\d+)$/))return m[1]===m[2];
+    if(m=c.match(/^(name|pass)\s*=\s*'([^']*)'$/))return r[m[1]]===m[2];
+    throw new Error('syntax')})));
+  return rows[0]||null;
+}
+function serve(method,path,p){
+  p=p||{};let status=200,body='',h=Object.assign({},fixed?H_FIX:H_VULN);
+  if(path==='/'){body='<h1>Boutique Rose</h1>'}
+  else if(path==='/search'){const v=p.q||'';body='<h2>Résultats pour : '+(fixed?esc(v):v)+'</h2>'}
+  else if(path==='/login'&&method==='POST'){
+    const u=p.u||'',pw=p.p||'';
+    if(fixed){const r=USERS.find(x=>x.name===u&&x.pass===pw);
+      if(r)body='Connexion réussie — bienvenue '+esc(r.name);else{status=401;body='Identifiants incorrects.'}}
+    else{
+      const sql="SELECT * FROM users WHERE name='"+u+"' AND pass='"+pw+"'";
+      try{const r=runSQL(sql);if(r)body='Connexion réussie — bienvenue '+r.name;else{status=401;body='Identifiants incorrects.'}}
+      catch(e){status=500;body='Erreur SQL près de « '+sql.slice(-14)+' »\nRequête : '+sql}
+    }}
+  else if(path==='/admin'){if(fixed){status=302;h.Location='/login'}else body='<h1>Administration</h1>'}
+  else if(path==='/backup.sql'&&!fixed){body="-- sauvegarde\nINSERT INTO users VALUES ('admin','S3cr3t!');"}
+  else{status=404;body='Page introuvable.'}
+  return{status,headers:h,body};
+}
+
+/* ---------- Analyse des en-têtes ---------- */
+function analyse(headers){
+  const h={};let cookies=[];
+  Object.keys(headers).forEach(k=>{const v=headers[k];if(k.toLowerCase()==='set-cookie')cookies=cookies.concat(v);else h[k.toLowerCase()]=String(v)});
+  const csp=h['content-security-policy']||'';
+  const missing=[];
+  if(!csp)missing.push('Content-Security-Policy');
+  if(!h['strict-transport-security'])missing.push('Strict-Transport-Security');
+  if(!h['x-frame-options']&&!/frame-ancestors/i.test(csp))missing.push('X-Frame-Options');
+  if(!/nosniff/i.test(h['x-content-type-options']||''))missing.push('X-Content-Type-Options');
+  if(!h['referrer-policy'])missing.push('Referrer-Policy');
+  const cookieMiss=[];
+  if(cookies.length)['HttpOnly','Secure','SameSite'].forEach(f=>{if(!cookies.some(c=>new RegExp('(^|;\\s*)'+f,'i').test(c)))cookieMiss.push(f)});
+  const leaks=[h['server']&&/\d/.test(h['server'])?'Server : '+h['server']:'',h['x-powered-by']?'X-Powered-By : '+h['x-powered-by']:''].filter(Boolean);
+  return{missing,cookieMiss,hasCookie:cookies.length>0,leaks};
+}
+
+/* ---------- Le scanner ---------- */
+let home=null;
+const send=async(method,path,p)=>{if(!FAST)await sleep(180);return serve(method,path,p)};
+const TESTS=[
+ {name:'la connexion',run:async()=>{
+   const out=[];
+   const base=await send('POST','/login',{u:'ayat_test',p:'x'});
+   const a=await send('POST','/login',{u:"'",p:'x'});
+   const b=await send('POST','/login',{u:"' OR '1'='1' -- ",p:'x'});
+   if(b.status===200&&/réussie/.test(b.body)&&base.status!==200)out.push({sev:1,title:'On peut se connecter sans connaître le mot de passe',
+     why:'Ce que l’on tape dans le formulaire est collé tel quel dans la requête de la base de données. Une astuce suffit pour que le site accepte n’importe qui, même en administrateur.',
+     fix:'Envoyer les saisies à la base séparément de la requête (requêtes préparées), au lieu de les coller dedans.',
+     tech:'Injection SQL · POST /login\nidentifiant = '+"' OR '1'='1' -- "+'\n→ 200 « '+b.body+' »\nidentifiant = ayat_test\n→ '+base.status+' « '+base.body+' »'});
+   if(a.status>=500&&/SQL/i.test(a.body))out.push({sev:1,title:'Le site montre ses messages d’erreur internes',
+     why:'En cas de problème, le site affiche la requête complète de sa base de données. C’est une mine d’informations pour quelqu’un qui cherche à l’attaquer.',
+     fix:'Garder le détail de l’erreur côté serveur et n’afficher qu’un message simple au visiteur.',
+     tech:'Erreur SQL exposée · POST /login\nidentifiant = \'\n→ '+a.status+'\n'+a.body});
+   return out}},
+ {name:'la recherche',run:async()=>{
+   const pl='<scr'+'ipt>alert(1)<\/scr'+'ipt>';   // coupé pour ne pas fermer la balise script de la page
+   const r=await send('GET','/search',{q:pl});
+   return r.body.includes(pl)?[{sev:1,title:'Un lien piégé peut faire exécuter du code aux visiteurs',
+     why:'Le texte tapé dans la recherche est réaffiché tel quel dans la page. Quelqu’un de malveillant peut y glisser du code qui s’exécutera chez la personne qui clique sur son lien.',
+     fix:'Transformer les caractères spéciaux en texte inoffensif avant de les afficher.',
+     tech:'XSS réfléchi · GET /search?q=\nq = '+pl+'\n→ la réponse contient : '+r.body}]:[]}},
+ {name:'la page admin',run:async()=>{
+   const r=await send('GET','/admin');
+   return r.status===200?[{sev:1,title:'La page d’administration est ouverte à tout le monde',
+     why:'Aucune vérification d’identité : il suffit de connaître l’adresse de la page pour y entrer.',
+     fix:'Vérifier à chaque visite que la personne est connectée et autorisée, sinon la renvoyer vers la connexion.',
+     tech:'Contrôle d’accès absent · GET /admin (sans être connecté)\n→ 200 « '+r.body+' »'}]:[]}},
+ {name:'les fichiers cachés',run:async()=>{
+   const out=[];
+   for(const f of ['/backup.sql','/.env','/.git/config','/phpinfo.php']){
+     const r=await send('GET',f);
+     if(r.status===200)out.push({sev:1,title:'Une sauvegarde de la base est téléchargeable',
+       why:'Un fichier oublié sur le site contient les comptes et les mots de passe, lisibles par n’importe qui.',
+       fix:'Retirer le fichier du site public et ranger les sauvegardes ailleurs.',
+       tech:'Fichier exposé · GET '+f+'\n→ 200\n'+r.body})}
+   return out}},
+ {name:'les cookies',run:async()=>{
+   home=home||await send('GET','/');
+   const a=analyse(home.headers);
+   return a.hasCookie&&a.cookieMiss.length?[{sev:3,title:'Le cookie de connexion n’est pas protégé',
+     why:'Le cookie est ce qui prouve que tu es connecté. Mal protégé, il peut être volé par un script ou envoyé sans chiffrement.',
+     fix:'Ajouter les options HttpOnly, Secure et SameSite au cookie.',
+     tech:'Set-Cookie: '+home.headers['Set-Cookie']+'\nOptions manquantes : '+a.cookieMiss.join(', ')}]:[]}},
+ {name:'les protections du navigateur',run:async()=>{
+   home=home||await send('GET','/');
+   const a=analyse(home.headers),out=[];
+   if(a.missing.length)out.push({sev:3,title:'Le site n’active pas les protections du navigateur',
+     why:'Le navigateur sait bloquer plusieurs attaques, mais seulement si le site le lui demande. Ici, il ne le demande pas.',
+     fix:'Ajouter quelques lignes de configuration sur le serveur, une seule fois pour tout le site.',
+     tech:'En-têtes HTTP absents ('+a.missing.length+') :\n'+a.missing.join('\n')});
+   if(a.leaks.length)out.push({sev:4,title:'Le serveur dévoile sa version',
+     why:'Connaître la version exacte permet de chercher directement les failles connues qui lui correspondent.',
+     fix:'Masquer la version dans la configuration du serveur.',
+     tech:a.leaks.join('\n')});
+   return out}}
+];
+
+const LAB={1:'Grave',3:'Moyen',4:'Léger'};
+let busy=false,prev=null;
+async function run(){
+  if(busy)return;busy=true;home=null;
+  const btn=Q('#run'),st=Q('#st'),list=Q('#list');
+  btn.disabled=true;btn.style.opacity='.6';list.innerHTML='';st.className='sc-st';
+  const all=[];
+  for(let i=0;i<TESTS.length;i++){
+    st.innerHTML='<p>Test '+(i+1)+' sur '+TESTS.length+' : on essaie '+TESTS[i].name+'…</p><div class="sc-prog"><b style="width:'+(i/TESTS.length*100)+'%"></b></div>';
+    all.push(...await TESTS[i].run());
+  }
+  all.sort((a,b)=>a.sev-b.sev);
+  const g=all.filter(f=>f.sev===1).length;
+  if(!all.length){
+    st.className='sc-st ok';
+    st.innerHTML='<h2>Aucun problème trouvé ✓</h2><p>'+(prev&&prev.n?'Avant les corrections, le test en avait trouvé '+prev.n+'. ':'')+'Les 6 tests sont passés.</p>';
+  }else{
+    st.innerHTML='<h2>'+all.length+' problème'+(all.length>1?'s':'')+' trouvé'+(all.length>1?'s':'')+'</h2><p>'+(g?g+' grave'+(g>1?'s':'')+'. ':'')+'Clique sur un problème pour comprendre. Ensuite, « Corriger le site » puis relance le test.</p>';
+  }
+  list.innerHTML=all.map((f,i)=>'<li><details class="sc-fd"'+(i===0?' open':'')+'><summary><span class="sc-sev sc-s'+f.sev+'">'+LAB[f.sev]+'</span><h3>'+esc(f.title)+'</h3></summary><div class="sc-bd">'
+    +'<div><h4>Pourquoi c’est un problème</h4><p>'+esc(f.why)+'</p></div>'
+    +'<div><h4>Comment le corriger</h4><p>'+esc(f.fix)+'</p></div>'
+    +'<details class="sc-tech"><summary>Voir le détail technique</summary><pre class="sc-pre">'+esc(f.tech)+'</pre></details>'
+    +'</div></details></li>').join('');
+  prev={n:all.length};
+  btn.disabled=false;btn.style.opacity='';busy=false;
+}
+
+function setMode(f){
+  fixed=f;const p=Q('#pill');p.textContent=f?'corrigé':'fragile';p.className=f?'good':'bad';
+  Q('#fix').textContent=f?'Revenir au site fragile':'Corriger le site';
+  Q('#list').innerHTML='';Q('#st').className='sc-st';
+  Q('#st').innerHTML='<p>'+(f?'Le site est corrigé. Relance le test pour vérifier.':'Le site est redevenu fragile. Relance le test.')+'</p>';
+}
+Q('#fix').onclick=()=>{if(!busy)setMode(!fixed)};
+Q('#run').onclick=run;
+if(/fix=1/.test(location.search))setMode(true);
+if(/auto/.test(location.search))run();
+})();
+</script>
