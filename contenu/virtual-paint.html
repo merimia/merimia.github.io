@@ -1,0 +1,213 @@
+<style>
+.vp{max-width:960px;margin:0 auto;padding:clamp(110px,13vw,150px) 28px 90px}
+.vp-back{display:inline-block;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--m);text-decoration:none;margin-bottom:26px}
+.vp-back:hover{color:var(--t)}
+.vp-head{margin-bottom:30px}
+.vp-head .script{margin-bottom:6px}
+.vp-head h1{font-size:clamp(1.9rem,4vw,2.7rem);line-height:1.12;margin-bottom:16px}
+.vp-head p{font-size:1.02rem;color:var(--m);max-width:60ch}
+.vp-card{background:var(--soft);border:1px solid var(--ln);border-radius:14px;padding:18px;box-shadow:0 18px 40px -30px rgba(60,30,30,.35)}
+.vp-stage{position:relative;aspect-ratio:4/3;background:#1d181c;border-radius:10px;overflow:hidden}
+.vp-stage canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+.vp-stage video{display:none}
+.vp-start{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;text-align:center;color:#f3e8ec;background:radial-gradient(circle at 30% 30%,#3a2a33,#1d181c)}
+.vp-start[hidden]{display:none}
+.vp-start p{max-width:42ch;font-size:.95rem;line-height:1.6;color:#d9c9cf}
+.vp-start .row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.vp-btn{font:500 .74rem 'Source Sans 3',sans-serif;letter-spacing:.14em;text-transform:uppercase;border-radius:30px;padding:12px 18px;cursor:pointer;border:1px solid var(--ln);background:var(--bg);color:var(--t);min-height:44px}
+.vp-btn:hover{border-color:var(--d)}
+.vp-btn.main{background:var(--d);border-color:var(--d);color:#fff}
+.vp-btn.on{background:var(--t);border-color:var(--t);color:var(--bg)}
+.vp-start .vp-btn:not(.main){background:transparent;color:#f3e8ec;border-color:#6b5560}
+.vp-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:16px}
+.vp-pal{display:flex;gap:8px;margin-right:auto;align-items:center}
+.vp-pal span{font:500 .68rem 'Source Sans 3',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--m);margin-right:4px}
+.vp-dot{width:30px;height:30px;border-radius:50%;border:3px solid var(--bg);box-shadow:0 0 0 1px var(--ln);cursor:pointer;padding:0}
+.vp-dot.sel{box-shadow:0 0 0 2px var(--t)}
+.vp-dot.off{opacity:.25}
+.vp-status{margin-top:14px;font-size:.9rem;color:var(--m);min-height:1.5em}
+.vp-note{margin-top:8px;font-size:.84rem;color:var(--m);line-height:1.6}
+.vp-more{margin-top:34px;border-top:1px solid var(--ln);padding-top:6px}
+.vp-more summary{list-style:none;cursor:pointer;display:flex;align-items:center;padding:14px 0;font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;color:var(--m)}
+.vp-more summary::-webkit-details-marker{display:none}
+.vp-more summary::after{content:'+';margin-left:auto;font-size:1.1rem}
+.vp-more[open] summary::after{content:'–'}
+.vp-more p,.vp-more li{font-size:.93rem;color:var(--m);line-height:1.65;max-width:64ch}
+.vp-more p{padding-bottom:12px}
+.vp-more ol{padding:0 0 12px 1.2em}
+.vp-more code{font:400 .8rem ui-monospace,Consolas,monospace;background:var(--panel);border-radius:5px;padding:1px 6px;color:var(--t)}
+.vp-go{margin-top:40px;display:flex;gap:14px;flex-wrap:wrap}
+@media(max-width:620px){.vp-card{padding:12px}.vp-pal{width:100%}}
+</style>
+
+<section class="vp">
+  <a class="vp-back" href="projets.html">← Projets</a>
+
+  <div class="vp-head">
+    <span class="script">projet interactif</span>
+    <h1>Dessine dans l’air avec un objet de couleur.</h1>
+    <p>Prends un stylo, un bouchon ou un post-it bien coloré et montre-le à ta caméra : la page le repère dans chaque image et dessine son chemin par-dessus la vidéo, dans sa couleur.</p>
+  </div>
+
+  <div class="vp-card">
+    <div class="vp-stage" id="stage">
+      <video id="cam" playsinline muted></video>
+      <canvas id="view" width="640" height="480" aria-label="Vidéo et dessin"></canvas>
+      <div class="vp-start" id="start">
+        <p>La caméra est utilisée seulement dans ton navigateur : aucune image n’est envoyée ni enregistrée.</p>
+        <div class="row">
+          <button class="vp-btn main" id="go" type="button">Activer la caméra</button>
+          <button class="vp-btn" id="nocam" type="button">Essayer sans caméra</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="vp-bar">
+      <div class="vp-pal" id="pal"><span>Couleurs</span></div>
+      <button class="vp-btn" id="pen" type="button">Lever le crayon</button>
+      <button class="vp-btn" id="eraser" type="button">Gomme</button>
+      <button class="vp-btn" id="mask" type="button">Voir le masque</button>
+      <button class="vp-btn" id="clear" type="button">Effacer</button>
+      <button class="vp-btn" id="save" type="button">Enregistrer</button>
+    </div>
+    <p class="vp-status" id="status" aria-live="polite">Active la caméra pour commencer.</p>
+    <p class="vp-note">Astuce : si ton objet n’est pas détecté, clique sur une pastille, puis clique sur l’objet dans la vidéo pour régler sa couleur.</p>
+  </div>
+
+  <details class="vp-more">
+    <summary>Comment ça marche</summary>
+    <p>Pour chaque image de la vidéo, la page applique la même chaîne de traitement que la version Python avec OpenCV :</p>
+    <ol>
+      <li>Miroir horizontal, pour dessiner naturellement face à la caméra.</li>
+      <li>Passage des couleurs en <code>HSV</code> : la teinte reste à peu près la même à l’ombre ou en pleine lumière.</li>
+      <li>Seuillage de chaque couleur, avec un cas à part pour le rouge, à cheval sur 0 et 179.</li>
+      <li>Ouverture morphologique pour enlever les points isolés.</li>
+      <li>Plus grande zone détectée, puis son point le plus haut : le bout de l’objet.</li>
+      <li>Moyenne des 3 dernières positions pour un trait moins tremblant, puis tracé sur un calque posé sur la vidéo.</li>
+    </ol>
+    <p>L’image est analysée en petit (160 × 120 pixels) pour rester fluide, même sur un ordinateur modeste.</p>
+  </details>
+
+  <div class="vp-go">
+    <a class="btn" href="https://github.com/merimia/Virtual_Paint_MERIMI">Voir le code sur GitHub <i>→</i></a>
+    <a class="btn" href="projets.html">Retour aux projets <i>→</i></a>
+  </div>
+</section>
+
+<script>
+(()=>{
+const Q=s=>document.querySelector(s);
+const W=640,H=480,SW=160,SH=120,K=W/SW;
+const COLORS=[
+  {nom:'bleu', min:[90,80,50],  max:[130,255,255],trait:'#2f5bff'},
+  {nom:'vert', min:[40,70,50],  max:[85,255,255], trait:'#1fa463'},
+  {nom:'jaune',min:[20,110,110],max:[35,255,255], trait:'#ffc21a'},
+  {nom:'rouge',min:[170,150,70],max:[8,255,255],  trait:'#ff2d2d'},
+  {nom:'rose', min:[135,80,60], max:[169,255,255],trait:'#d81fbf'}
+];
+const view=Q('#view'),vx=view.getContext('2d');
+const ink=document.createElement('canvas');ink.width=W;ink.height=H;const ix=ink.getContext('2d');
+const small=document.createElement('canvas');small.width=SW;small.height=SH;const sx=small.getContext('2d',{willReadFrequently:true});
+const video=Q('#cam');
+let mode='',penUp=false,eraser=false,showMask=false,sel=0,active=COLORS.map(()=>true);
+let prev=COLORS.map(()=>null),hist=COLORS.map(()=>[]);
+const say=t=>Q('#status').textContent=t;
+
+/* palette */
+COLORS.forEach((c,i)=>{const b=document.createElement('button');b.type='button';b.className='vp-dot'+(i===0?' sel':'');b.style.background=c.trait;b.title=c.nom+' (clic : choisir, double-clic : activer ou désactiver)';b.setAttribute('aria-label','Couleur '+c.nom);
+  b.onclick=()=>{sel=i;document.querySelectorAll('.vp-dot').forEach((d,j)=>d.classList.toggle('sel',j===i));say(mode==='cam'?'Couleur choisie : '+c.nom+'. Clique sur ton objet dans la vidéo pour la régler.':'Couleur choisie : '+c.nom+'.')};
+  b.ondblclick=()=>{active[i]=!active[i];b.classList.toggle('off',!active[i]);prev[i]=null;hist[i]=[]};
+  Q('#pal').appendChild(b)});
+
+/* RGB (0-255) -> HSV au format OpenCV : H 0-179, S et V 0-255 */
+function hsv(r,g,b){const mx=Math.max(r,g,b),mn=Math.min(r,g,b),d=mx-mn;let h=0;
+  if(d){if(mx===r)h=((g-b)/d)%6;else if(mx===g)h=(b-r)/d+2;else h=(r-g)/d+4;h*=30;if(h<0)h+=180}
+  return [h|0,mx?Math.round(d/mx*255):0,mx]}
+function inRange(h,s,v,c){const[h0,s0,v0]=c.min,[h1,s1,v1]=c.max;
+  if(s<s0||s>s1||v<v0||v>v1)return false;
+  return h0<=h1?(h>=h0&&h<=h1):(h>=h0||h<=h1)}
+/* ouverture 3x3 : érosion puis dilatation */
+function open3(m){const e=new Uint8Array(m.length),o=new Uint8Array(m.length);
+  for(let y=1;y<SH-1;y++)for(let x=1;x<SW-1;x++){let k=y*SW+x,ok=1;for(let j=-1;j<=1&&ok;j++)for(let i=-1;i<=1;i++)if(!m[k+j*SW+i]){ok=0;break}e[k]=ok}
+  for(let y=1;y<SH-1;y++)for(let x=1;x<SW-1;x++){let k=y*SW+x;if(!e[k])continue;for(let j=-1;j<=1;j++)for(let i=-1;i<=1;i++)o[k+j*SW+i]=1}
+  return o}
+/* plus grande zone, renvoie son point le plus haut */
+function tip(m){const seen=new Uint8Array(m.length),st=new Int32Array(m.length);let best=0,bp=null;
+  for(let k=0;k<m.length;k++){if(!m[k]||seen[k])continue;let n=0,top=k,sp=0;st[sp++]=k;seen[k]=1;
+    while(sp){const p=st[--sp];n++;if(p<top)top=p;const x=p%SW;
+      for(const q of [p-1,p+1,p-SW,p+SW]){if(q<0||q>=m.length)continue;if((q===p-1&&x===0)||(q===p+1&&x===SW-1))continue;if(m[q]&&!seen[q]){seen[q]=1;st[sp++]=q}}}
+    if(n>best){best=n;bp=[top%SW,(top/SW)|0]}}
+  return best>=8?bp:null}
+
+function stroke(i,p){const c=COLORS[i];
+  if(eraser){ix.globalCompositeOperation='destination-out';ix.lineWidth=40}else{ix.globalCompositeOperation='source-over';ix.strokeStyle=c.trait;ix.fillStyle=c.trait;ix.lineWidth=10}
+  ix.lineCap='round';const q=prev[i];
+  if(q&&Math.hypot(p[0]-q[0],p[1]-q[1])<150){ix.beginPath();ix.moveTo(q[0],q[1]);ix.lineTo(p[0],p[1]);ix.stroke()}
+  else{ix.beginPath();ix.arc(p[0],p[1],ix.lineWidth/2,0,7);ix.fill()}
+  ix.globalCompositeOperation='source-over';prev[i]=p}
+
+let fps=0,last=performance.now();
+function frame(){
+  if(mode!=='cam')return;
+  vx.save();vx.translate(W,0);vx.scale(-1,1);vx.drawImage(video,0,0,W,H);vx.restore();
+  sx.save();sx.translate(SW,0);sx.scale(-1,1);sx.drawImage(video,0,0,SW,SH);sx.restore();
+  const d=sx.getImageData(0,0,SW,SH).data,hs=new Uint8Array(SW*SH*3);
+  for(let k=0,p=0;k<SW*SH;k++,p+=4){const t=hsv(d[p],d[p+1],d[p+2]);hs[k*3]=t[0];hs[k*3+1]=t[1];hs[k*3+2]=t[2]}
+  const total=showMask?new Uint8Array(SW*SH):null,found=[];
+  COLORS.forEach((c,i)=>{
+    if(!active[i]){prev[i]=null;return}
+    let m=new Uint8Array(SW*SH);for(let k=0;k<SW*SH;k++)m[k]=inRange(hs[k*3],hs[k*3+1],hs[k*3+2],c)?1:0;
+    m=open3(m);if(total)for(let k=0;k<m.length;k++)total[k]|=m[k];
+    const t=tip(m);
+    if(!t){prev[i]=null;hist[i]=[];return}
+    hist[i].push([t[0]*K+K/2,t[1]*K+K/2]);if(hist[i].length>3)hist[i].shift();
+    const p=[hist[i].reduce((a,b)=>a+b[0],0)/hist[i].length,hist[i].reduce((a,b)=>a+b[1],0)/hist[i].length];
+    found.push([i,p]);
+    if(!penUp)stroke(i,p);else prev[i]=null;
+  });
+  if(total){const im=vx.createImageData(SW,SH);for(let k=0;k<total.length;k++){const v=total[k]?255:0;im.data[k*4]=im.data[k*4+1]=im.data[k*4+2]=v;im.data[k*4+3]=255}
+    sx.putImageData(im,0,0);vx.imageSmoothingEnabled=false;vx.drawImage(small,0,0,W,H);vx.imageSmoothingEnabled=true}
+  vx.drawImage(ink,0,0);
+  found.forEach(([i,p])=>{vx.beginPath();vx.arc(p[0],p[1],eraser?22:9,0,7);vx.lineWidth=2;vx.strokeStyle='#fff';vx.stroke()});
+  const now=performance.now();fps=.9*fps+.1*(1000/Math.max(now-last,1));last=now;
+  if(found.length)say((eraser?'Gomme':'Pinceau')+' · '+(penUp?'crayon levé':'crayon posé')+' · '+found.map(f=>COLORS[f[0]].nom).join(', ')+' détecté · '+Math.round(fps)+' img/s');
+  else say('Aucun objet coloré détecté. Montre un objet bleu, vert, jaune, rouge ou rose, ou règle une couleur d’un clic.');
+  requestAnimationFrame(frame);
+}
+
+Q('#go').onclick=async()=>{
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){say('Ton navigateur ne permet pas d’utiliser la caméra ici. Essaie sans caméra.');return}
+  try{const s=await navigator.mediaDevices.getUserMedia({video:{width:640,height:480,facingMode:'user'},audio:false});
+    video.srcObject=s;await video.play();mode='cam';Q('#start').hidden=true;requestAnimationFrame(frame)}
+  catch(e){say('La caméra n’a pas pu être ouverte (accès refusé ou caméra absente). Tu peux essayer sans caméra.')}
+};
+
+/* mode sans caméra : on dessine à la souris ou au doigt */
+function paper(){vx.fillStyle='#fbf3f5';vx.fillRect(0,0,W,H);vx.drawImage(ink,0,0)}
+Q('#nocam').onclick=()=>{mode='mouse';Q('#start').hidden=true;paper();say('Dessine avec la souris ou le doigt. Change de couleur avec les pastilles.')};
+let down=false;
+const at=e=>{const r=view.getBoundingClientRect();return[(e.clientX-r.left)/r.width*W,(e.clientY-r.top)/r.height*H]};
+view.addEventListener('pointerdown',e=>{
+  if(mode==='cam'){ /* réglage de la couleur choisie sur le pixel cliqué */
+    const p=at(e),x=Math.min(SW-1,Math.max(0,(p[0]/K)|0)),y=Math.min(SH-1,Math.max(0,(p[1]/K)|0));
+    const d=sx.getImageData(Math.max(0,x-1),Math.max(0,y-1),3,3).data,hs=[];for(let k=0;k<d.length;k+=4)hs.push(hsv(d[k],d[k+1],d[k+2]));
+    const med=j=>hs.map(t=>t[j]).sort((a,b)=>a-b)[hs.length>>1];const h=med(0),s=med(1),v=med(2);
+    const c=COLORS[sel];c.min=[(h-10+180)%180,Math.max(0,s-70),Math.max(0,v-70)];c.max=[(h+10)%180,255,255];
+    say('Couleur '+c.nom+' réglée sur l’objet cliqué.');return}
+  if(mode!=='mouse')return;down=true;view.setPointerCapture(e.pointerId);prev[sel]=null;if(!penUp)stroke(sel,at(e));paper()});
+view.addEventListener('pointermove',e=>{if(mode==='mouse'&&down&&!penUp){stroke(sel,at(e));paper()}});
+view.addEventListener('pointerup',()=>{down=false;prev[sel]=null});
+
+const toggle=(id,get,set,on,off)=>{const b=Q(id);b.onclick=()=>{set(!get());b.classList.toggle('on',get());b.textContent=get()?on:off;prev=COLORS.map(()=>null)}};
+toggle('#pen',()=>penUp,v=>penUp=v,'Poser le crayon','Lever le crayon');
+toggle('#eraser',()=>eraser,v=>eraser=v,'Pinceau','Gomme');
+toggle('#mask',()=>showMask,v=>showMask=v,'Voir la vidéo','Voir le masque');
+Q('#clear').onclick=()=>{ix.clearRect(0,0,W,H);prev=COLORS.map(()=>null);if(mode==='mouse')paper()};
+Q('#save').onclick=()=>{const a=document.createElement('a');a.download='dessin-virtual-paint.png';a.href=view.toDataURL('image/png');a.click()};
+document.addEventListener('keydown',e=>{if(e.target.closest('input,textarea'))return;
+  if(e.code==='Space'&&mode){e.preventDefault();Q('#pen').click()}
+  else if(e.key==='g')Q('#eraser').click();else if(e.key==='c')Q('#clear').click();
+  else if(e.key>='1'&&e.key<='5')document.querySelectorAll('.vp-dot')[+e.key-1].click()});
+vx.fillStyle='#1d181c';vx.fillRect(0,0,W,H);
+})();
+</script>
