@@ -1,80 +1,227 @@
 <style>
-.pj{max-width:1080px;margin:0 auto;padding:clamp(110px,13vw,150px) 28px 90px}
-.pj-head{max-width:760px;margin-bottom:44px}
-.pj-head .script{margin-bottom:6px}
-.pj-head h1{font-size:clamp(2rem,4.2vw,3.1rem);line-height:1.12;margin-bottom:22px}
-.pj-head p{font-size:1.02rem;max-width:62ch}
-.pj-fig{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--ln);border-bottom:1px solid var(--ln);margin-bottom:56px}
-.pj-fig li{padding:22px 24px 22px 0;color:var(--m);font-size:.86rem;line-height:1.45}
-.pj-fig li+li{padding-left:24px;border-left:1px solid var(--ln)}
-.pj-fig b{display:block;font:400 2.2rem/1.1 'Libre Baskerville',serif;color:var(--t);margin-bottom:4px}
-.pj-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
-.pj-c{position:relative;display:flex;flex-direction:column;background:var(--soft);border:1px solid var(--ln);border-radius:14px;padding:28px 28px 26px;box-shadow:0 18px 40px -30px rgba(60,30,30,.35);transition:transform .5s cubic-bezier(.22,1,.36,1),border-color .3s}
-.pj-c:hover{transform:translateY(-4px);border-color:var(--d)}
-.pj-k{display:flex;justify-content:space-between;font:500 .66rem 'Source Sans 3',sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--m);margin-bottom:20px}
-.pj-c h2{font-size:1.55rem;line-height:1.2;margin-bottom:10px}
-.pj-c .q{color:var(--m);font:italic 400 1rem/1.55 'Libre Baskerville',serif;margin-bottom:18px;max-width:34ch}
-.pj-tags{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:22px}
-.pj-tags span{font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;border:1px solid var(--ln);border-radius:30px;padding:3px 11px;color:var(--m)}
-.pj-f{margin-top:auto;display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding-top:16px;border-top:1px solid var(--ln);font-size:.84rem;color:var(--m)}
-.pj-f b{font:400 1.15rem 'Libre Baskerville',serif;color:var(--t);margin-right:6px}
-.pj-f i{font-style:normal;font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:var(--d);white-space:nowrap}
-.pj-c.wide{grid-column:1/-1;flex-direction:row;align-items:center;gap:40px;background:var(--panel)}
-.pj-c.wide .pj-in{flex:1}
-.pj-c.wide .q{max-width:none}
-.pj-c.wide .pj-f{margin:0;border:0;padding:0;flex-direction:column;align-items:flex-start;gap:6px;min-width:190px}
-@media(max-width:820px){.pj-grid{grid-template-columns:1fr}.pj-fig{grid-template-columns:1fr}.pj-fig li,.pj-fig li+li{padding:16px 0;border-left:0}.pj-fig li+li{border-top:1px solid var(--ln)}.pj-c.wide{flex-direction:column;align-items:stretch;gap:18px}.pj-c.wide .pj-f{flex-direction:row;align-items:baseline;border-top:1px solid var(--ln);padding-top:16px}}
+.pr{max-width:1080px;margin:0 auto;padding:clamp(110px,13vw,150px) 28px 90px}
+.pr-head{max-width:700px;margin-bottom:56px}
+.pr-head .script{margin-bottom:6px}
+.pr-head h1{font-size:clamp(2rem,4.2vw,3rem);line-height:1.12;margin-bottom:18px}
+.pr-head p{font-size:1.02rem;color:var(--m);max-width:60ch}
+.pr-list{display:flex;flex-direction:column;gap:72px}
+.pr-p{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:44px;align-items:center}
+.pr-p:nth-child(even) .pr-v{order:2}
+.pr-v{position:relative;border-radius:14px;overflow:hidden;background:var(--soft);border:1px solid var(--ln);box-shadow:0 22px 48px -34px rgba(60,30,30,.45)}
+.pr-v img{display:block;width:100%;height:auto}
+.pr-k{font:500 .68rem 'Source Sans 3',sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--m);margin-bottom:12px;line-height:1.7}
+.pr-t h2{font-size:clamp(1.45rem,2.6vw,1.85rem);line-height:1.18;margin-bottom:6px}
+.pr-t .sub{font:italic 400 1rem/1.5 'Libre Baskerville',serif;color:var(--d);margin-bottom:16px}
+.pr-t p{font-size:.96rem;line-height:1.7;margin-bottom:12px;max-width:58ch}
+.pr-t p b{font-weight:600;color:var(--t)}
+.pr-facts{list-style:none;display:flex;flex-direction:column;gap:3px;margin:4px 0 16px;padding:0;font-size:.86rem;color:var(--m)}
+.pr-facts li::before{content:'—';margin-right:8px;color:var(--d)}
+.pr-tags{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:20px}
+.pr-tags span{font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;border:1px solid var(--ln);border-radius:30px;padding:3px 11px;color:var(--m)}
+.pr-links{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.pr-links a{font:500 .72rem 'Source Sans 3',sans-serif;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;color:var(--t);border:1px solid var(--ln);border-radius:30px;padding:10px 16px;transition:border-color .25s,background .25s}
+.pr-links a:hover{border-color:var(--d)}
+.pr-links a.main{background:var(--d);border-color:var(--d);color:#fff}
+.pr-links small{font-size:.82rem;color:var(--m)}
+/* visuels construits en HTML */
+.pr-ticket{aspect-ratio:4/3;display:flex;align-items:center;justify-content:center;background:var(--panel);padding:8%}
+.pr-ticket .tk{display:flex;width:100%;max-width:400px;background:var(--soft);border-radius:12px;box-shadow:0 18px 40px -24px rgba(60,30,30,.5);font-family:'Source Sans 3',sans-serif;color:var(--t)}
+.pr-ticket .tk-a{flex:1;padding:22px 22px 20px;border-right:2px dashed var(--ln)}
+.pr-ticket .tk-a small{display:block;font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;color:var(--m)}
+.pr-ticket .tk-a b{display:block;font:400 1.25rem/1.25 'Libre Baskerville',serif;margin:8px 0 14px}
+.pr-ticket .tk-a span{display:block;font-size:.78rem;color:var(--m);line-height:1.6}
+.pr-ticket .tk-b{width:118px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:14px}
+.pr-ticket .tk-b svg{width:78px;height:78px}
+.pr-ticket .tk-b em{font-style:normal;font-size:.56rem;letter-spacing:.18em;text-transform:uppercase;color:var(--d)}
+.pr-code{aspect-ratio:4/3;display:flex;flex-direction:column;justify-content:center;gap:14px;padding:7%;background:#241b1f;color:#eadfe3;font:400 .78rem/1.6 ui-monospace,Consolas,monospace}
+.pr-code div{border-radius:8px;padding:12px 14px;overflow:hidden;white-space:pre}
+.pr-code .av{background:rgba(214,96,110,.14);border-left:3px solid #d6606e}
+.pr-code .ap{background:rgba(120,190,150,.13);border-left:3px solid #78be96}
+.pr-code i{display:block;font:500 .6rem 'Source Sans 3',sans-serif;letter-spacing:.2em;text-transform:uppercase;font-style:normal;color:#b9a6ad;margin-bottom:4px}
+.pr-code .k{color:#f2a7b6}.pr-code .s{color:#e9cdb4}
+.pr-v.ban{aspect-ratio:16/10;display:flex;align-items:center}
+.pr-v.duo{display:grid;grid-template-rows:auto auto;background:var(--panel)}
+.pr-v.duo img+img{border-top:1px solid var(--ln)}
+/* maquettes */
+.pr-mq{margin-top:96px;padding-top:56px;border-top:1px solid var(--ln)}
+.pr-mq-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:44px;align-items:center}
+.pr-screens{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;padding:26px;border-radius:14px;background:var(--panel)}
+.pr-screens img{display:block;width:100%;height:auto;border-radius:18px;box-shadow:0 16px 34px -22px rgba(40,20,30,.55)}
+.pr-screens img:nth-child(2){transform:translateY(-14px)}
+/* autres travaux */
+.pr-more{margin-top:96px;padding-top:56px;border-top:1px solid var(--ln)}
+.pr-more h2{font-size:clamp(1.4rem,2.4vw,1.75rem);margin-bottom:8px}
+.pr-more>p{color:var(--m);font-size:.96rem;margin-bottom:26px;max-width:60ch}
+.pr-tab{list-style:none;margin:0;padding:0;border-top:1px solid var(--ln)}
+.pr-tab li{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.3fr) minmax(0,.9fr);gap:18px;align-items:baseline;padding:14px 0;border-bottom:1px solid var(--ln);font-size:.92rem}
+.pr-tab b{font-weight:600}
+.pr-tab span{color:var(--m)}
+.pr-tab em{font-style:normal;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--m);text-align:right}
+.pr-tab a{color:var(--d)}
+.pr-arch{margin-top:30px;font-size:.95rem}
+.pr-arch a{color:var(--d)}
+@media(max-width:860px){
+  .pr-p,.pr-mq-in{grid-template-columns:1fr;gap:24px}
+  .pr-p:nth-child(even) .pr-v{order:0}
+  .pr-list{gap:60px}
+  .pr-tab li{grid-template-columns:1fr;gap:2px}
+  .pr-tab em{text-align:left}
+  .pr-screens{padding:16px;gap:10px}
+  .pr-code{font-size:.66rem}
+}
 </style>
 
-<section class="pj">
-  <div class="pj-head">
+<section class="pr">
+  <div class="pr-head">
     <span class="script">projets</span>
-    <h1>On ne sécurise bien que ce qu’on a construit soi-même.</h1>
-    <p>Je dessine l’interface, j’écris le service, je modélise la donnée, je déploie l’infrastructure. Puis je regarde chaque maillon avec l’œil de quelqu’un qui voudrait le briser. Quatre domaines, une seule chaîne : concevoir, construire, déployer, éprouver.</p>
+    <h1>Ce que j’ai construit</h1>
+    <p>Une sélection de projets d’école, de stage et personnels. Pour chacun : le contexte, ce que j’ai fait moi-même, et de quoi vérifier, que ce soit le code, une démo ou le rapport.</p>
   </div>
 
-  <ul class="pj-fig">
-    <li><b>500+</b>utilisateurs sur un service que j’ai écrit, en production</li>
-    <li><b>87 %</b>de couverture de tests sur ce même service</li>
-    <li><b>88,3 %</b>de précision de lecture sur ma reconnaissance de plaques</li>
-  </ul>
+  <div class="pr-list">
 
-  <div class="pj-grid">
-    <a class="pj-c" href="design.html">
-      <div class="pj-k"><span>01 · Concevoir</span></div>
-      <h2>Design &amp; UX</h2>
-      <p class="q">Le chemin le plus simple doit être le plus sûr.</p>
-      <div class="pj-tags"><span>Maquettes</span><span>iOS · Swift</span><span>Unity</span><span>Angular</span><span>Java Swing</span></div>
-      <div class="pj-f"><span>Mobile, web, desktop, jeu 3D</span><i>Ouvrir →</i></div>
-    </a>
-    <a class="pj-c" href="ia-cyber.html">
-      <div class="pj-k"><span>02 · Éprouver</span></div>
-      <h2>IA &amp; Cybersécurité</h2>
-      <p class="q">Faire voir une machine, c’est lui donner ce que personne ne lui a confié.</p>
-      <div class="pj-tags"><span>Python</span><span>OpenCV</span><span>RGPD</span><span>Audit web</span><span>Attaque de Wiener</span></div>
-      <div class="pj-f"><span><b>88,3 %</b>de précision</span><i>Ouvrir →</i></div>
-    </a>
-    <a class="pj-c" href="backend.html">
-      <div class="pj-k"><span>03 · Construire</span></div>
-      <h2>Backend &amp; Données</h2>
-      <p class="q">Ce que l’utilisateur ne voit jamais, et qui doit pourtant tenir.</p>
-      <div class="pj-tags"><span>Node.js</span><span>JWT</span><span>PHP · MVC</span><span>SQL</span><span>Jest</span></div>
-      <div class="pj-f"><span><b>500+</b>utilisateurs</span><i>Ouvrir →</i></div>
-    </a>
-    <a class="pj-c" href="reseaux.html">
-      <div class="pj-k"><span>04 · Déployer</span></div>
-      <h2>Réseaux &amp; Systèmes</h2>
-      <p class="q">Une API rigoureuse sur un serveur mal configuré ne protège rien.</p>
-      <div class="pj-tags"><span>Segmentation</span><span>DNS</span><span>Docker</span><span>GitLab CI</span><span>Linux</span></div>
-      <div class="pj-f"><span><b>4</b>étapes de pipeline</span><i>Ouvrir →</i></div>
-    </a>
-    <a class="pj-c wide" href="labs.html">
-      <div class="pj-in">
-        <div class="pj-k"><span>En direct · Labs</span></div>
-        <h2>Trois projets, utilisables dans le navigateur.</h2>
-        <p class="q">Anonymiseur de plaques, filtres d’image, morpion contre MinMax. Aucun serveur, aucune donnée transmise.</p>
+    <article class="pr-p" id="eventflow">
+      <div class="pr-v pr-ticket" aria-hidden="true">
+        <div class="tk">
+          <div class="tk-a">
+            <small>EventFlow · billet</small>
+            <b>Soirée de l’association</b>
+            <span>Membre : Camille D.</span>
+            <span>Paiement reçu · Stripe</span>
+          </div>
+          <div class="tk-b">
+            <svg viewBox="0 0 21 21" shape-rendering="crispEdges"><path fill="currentColor" d="M0 0h7v7H0zM1 1v5h5V1zM2 2h3v3H2zM14 0h7v7h-7zM15 1v5h5V1zM16 2h3v3h-3zM0 14h7v7H0zM1 15v5h5v-5zM2 16h3v3H2zM8 0h2v2H8zM11 1h2v3h-2zM8 3h2v3H8zM9 8h3v2H9zM13 8h2v3h-2zM0 8h2v2H0zM3 8h3v2H3zM16 8h2v2h-2zM19 9h2v3h-2zM8 11h2v2H8zM11 12h2v2h-2zM14 13h3v2h-3zM18 14h3v2h-3zM8 15h3v2H8zM12 16h2v3h-2zM15 17h2v2h-2zM18 18h3v3h-3zM8 19h3v2H8z"/></svg>
+            <em>Valide</em>
+          </div>
+        </div>
       </div>
-      <div class="pj-f"><span><b>3</b>outils à essayer</span><i>Ouvrir →</i></div>
-    </a>
+      <div class="pr-t">
+        <div class="pr-k">Module Développement intégré · BUT 3 · décembre 2026 · projet individuel</div>
+        <h2>EventFlow</h2>
+        <p class="sub">Une billetterie en ligne pour une association.</p>
+        <p>Les membres s’inscrivent à un événement, paient en ligne et reçoivent par mail un billet PDF avec un QR code. À l’entrée, les bénévoles scannent les billets avec leur téléphone.</p>
+        <p><b>Ce que j’ai fait.</b> À partir du socle fourni par le module (API, connexion, première page), j’ai développé les inscriptions avec une jauge qui ne déborde jamais, même quand deux personnes s’inscrivent au même instant, le paiement Stripe en mode test, la création des billets en arrière-plan et l’application de contrôle installable sur téléphone.</p>
+        <ul class="pr-facts"><li>27 tests PHPUnit</li><li>3 parcours de bout en bout avec Playwright</li><li>lancement en une commande avec Docker</li></ul>
+        <div class="pr-tags"><span>Symfony</span><span>API Platform</span><span>Angular</span><span>PostgreSQL</span><span>RabbitMQ</span><span>Stripe</span><span>Docker</span></div>
+        <div class="pr-links"><a class="main" href="https://github.com/merimia/EventFlow_MERIMI" target="_blank" rel="noopener">Voir le code</a></div>
+      </div>
+    </article>
+
+    <article class="pr-p" id="paneo">
+      <div class="pr-v duo">
+        <img src="img/projets/paneo-site.jpg" width="753" height="408" loading="lazy" alt="Maquette de la page d’accueil du site Panéo : « Le panier du jardin, près de chez vous », boutons Choisir mon panier et Voir les points de dépôt.">
+        <img src="img/projets/paneo-diapos.jpg" width="1359" height="377" loading="lazy" alt="Gabarits de diapositives de la charte Panéo : une diapo claire à trois blocs et une couverture verte.">
+      </div>
+      <div class="pr-t">
+        <div class="pr-k">SAÉ 5 · BUT 3 · 2026–2027 · en binôme avec Lana Schmitt · en cours</div>
+        <h2>Panéo</h2>
+        <p class="sub">Un logiciel de gestion pour les Jardins de Cocagne.</p>
+        <p>Une application web pour des jardins maraîchers d’insertion : adhérents, abonnements aux paniers de légumes, tournées de livraison et facturation. Le sujet est traité comme une vraie commande, du cahier des charges jusqu’au devis.</p>
+        <p><b>Ce que nous avons rendu.</b> Une étude comparative en anglais, la proposition technique, la prévision financière (devis interne et devis client) et le modèle de la base de données. Toute la mise en page des rendus suit une charte conçue sur Figma : logo, couleurs, gabarits de documents et de diapositives, page d’accueil du site.</p>
+        <ul class="pr-facts"><li>base de 29 tables sous PostgreSQL</li><li>4 rendus déposés</li></ul>
+        <div class="pr-tags"><span>Symfony</span><span>PostgreSQL</span><span>Figma</span><span>Gestion de projet</span><span>Anglais</span></div>
+        <div class="pr-links"><small>Le dépôt reste privé pendant le projet, à la demande de l’enseignant.</small></div>
+      </div>
+    </article>
+
+    <article class="pr-p" id="sakaniat">
+      <div class="pr-v">
+        <img src="img/projets/sakaniat.jpg" width="1200" height="555" loading="lazy" alt="Page d’accueil de la plateforme Sakaniat, gestion des logements administratifs.">
+      </div>
+      <div class="pr-t">
+        <div class="pr-k">Stage de 2ᵉ année · Académie régionale de l’Oriental, Maroc · février à avril 2025</div>
+        <h2>Sakaniat</h2>
+        <p class="sub">La gestion des logements de fonction d’une administration.</p>
+        <p>Une plateforme web pour gérer les logements administratifs de l’Académie régionale d’éducation et de formation de l’Oriental : demandes, attributions et suivi, avec un espace pour les agents et un espace d’administration.</p>
+        <p><b>Ce que j’ai fait.</b> J’ai mené le projet seule, à partir d’un vrai cahier des charges : modélisation de la base, architecture MVC en PHP, numérisation de cinq formulaires réglementaires avec génération des PDF. C’était ma première application avec de vraies données personnelles : mots de passe hachés et requêtes préparées partout.</p>
+        <ul class="pr-facts"><li>8 semaines</li><li>5 formulaires numérisés</li></ul>
+        <div class="pr-tags"><span>PHP</span><span>MySQL</span><span>Bootstrap</span><span>DOMPDF</span></div>
+        <div class="pr-links"><a class="main" href="docs/soutenance-stage-sakaniat.pdf" target="_blank" rel="noopener">Diaporama de soutenance</a></div>
+      </div>
+    </article>
+
+    <article class="pr-p" id="audit">
+      <div class="pr-v pr-code" aria-hidden="true">
+        <div class="av"><i>Avant</i><span class="k">$sql</span> = <span class="s">"SELECT * FROM membres</span>
+<span class="s">  WHERE email = '"</span> . <span class="k">$_POST</span>[<span class="s">'email'</span>] . <span class="s">"'"</span>;</div>
+        <div class="ap"><i>Après</i><span class="k">$req</span> = <span class="k">$pdo</span>-&gt;prepare(
+<span class="s">  'SELECT * FROM membres WHERE email = ?'</span>);
+<span class="k">$req</span>-&gt;execute([<span class="k">$email</span>]);</div>
+      </div>
+      <div class="pr-t">
+        <div class="pr-k">SAÉ 4.01 · BUT 2 · 2025 · en binôme avec Mohamed Mehiaoui</div>
+        <h2>Audit d’un site existant</h2>
+        <p class="sub">Reprendre le code d’un autre groupe et le rendre sûr.</p>
+        <p>Nous avons repris le site d’un club de patinage, écrit par un autre groupe, pour l’auditer et le corriger sans perdre une seule fonctionnalité.</p>
+        <p><b>Ce que nous avons corrigé.</b> Des injections SQL, remplacées par des requêtes préparées, des sessions mal gérées, des erreurs techniques affichées aux visiteurs et des mots de passe non hachés. Le site a ensuite été mis sous Docker pour que chacun puisse relancer la version corrigée, et le rapport est rédigé en anglais.</p>
+        <div class="pr-tags"><span>PHP</span><span>PDO</span><span>Sécurité web</span><span>Docker</span><span>Anglais</span></div>
+        <div class="pr-links"><a class="main" href="docs/rapport-audit-web-en.pdf" target="_blank" rel="noopener">Lire le rapport (anglais)</a></div>
+      </div>
+    </article>
+
+    <article class="pr-p" id="plaques">
+      <div class="pr-v ban" style="background:#131d28">
+        <img src="img/projets/plate-recognition.svg" width="1200" height="300" loading="lazy" alt="Une plaque AB-123-CD encadrée en rouge, avec le message « plate detected ».">
+      </div>
+      <div class="pr-t">
+        <div class="pr-k">Projet BUT 3 · 2025 · en binôme avec Mohamed Mehiaoui</div>
+        <h2>Lecture de plaques d’immatriculation</h2>
+        <p class="sub">Repérer une plaque dans une vidéo et la lire.</p>
+        <p>Une page web affiche le flux de la webcam, encadre les plaques repérées et liste celles qui ont été lues.</p>
+        <p><b>Comment ça marche.</b> Le traitement d’image repère les zones riches en contours verticaux, ne garde que les rectangles qui ont la forme d’une plaque, puis Tesseract lit les caractères. Seules les lectures au format français, comme AB-123-CD, sont conservées.</p>
+        <div class="pr-tags"><span>Python</span><span>OpenCV</span><span>Tesseract</span><span>Flask</span></div>
+        <div class="pr-links"><a class="main" href="https://github.com/merimia/Plate_Recognition" target="_blank" rel="noopener">Voir le code</a></div>
+      </div>
+    </article>
+
+    <article class="pr-p" id="virtual-paint">
+      <div class="pr-v ban" style="background:#221c2b">
+        <img src="img/projets/virtual-paint.svg" width="1200" height="300" loading="lazy" alt="Traits de couleur dessinés sur fond sombre.">
+      </div>
+      <div class="pr-t">
+        <div class="pr-k">Projet en binôme avec Lana Schmitt · version web personnelle</div>
+        <h2>Virtual Paint</h2>
+        <p class="sub">Dessiner dans l’air avec un objet de couleur.</p>
+        <p>La caméra repère un objet bien coloré, comme un stylo ou un bouchon, et dessine son trajet par-dessus la vidéo. Le projet d’origine est en Python ; j’en ai fait une version web qu’on peut essayer directement sur ce site, avec ou sans caméra.</p>
+        <ul class="pr-facts"><li>aucune image envoyée : tout se passe dans le navigateur</li></ul>
+        <div class="pr-tags"><span>Python</span><span>OpenCV</span><span>JavaScript</span><span>Canvas</span></div>
+        <div class="pr-links"><a class="main" href="virtual-paint.html">Essayer</a><a href="https://github.com/merimia/Virtual_Paint_MERIMI" target="_blank" rel="noopener">Voir le code</a></div>
+      </div>
+    </article>
+
   </div>
+
+  <section class="pr-mq" id="maquettes">
+    <div class="pr-mq-in">
+      <div class="pr-t">
+        <div class="pr-k">Maquette · Figma · application mobile</div>
+        <h2>MySkin</h2>
+        <p class="sub">Une application de routines de soin.</p>
+        <p>Le type de peau sert de fil conducteur : on le choisit une fois, et l’application ne montre ensuite que les produits et les routines qui y correspondent. On peut aussi scanner un produit ou photographier sa peau pour obtenir un conseil.</p>
+        <div class="pr-tags"><span>Figma</span><span>Mobile</span><span>UX</span></div>
+      </div>
+      <div class="pr-screens">
+        <img src="img/projets/myskin-1.jpg" width="375" height="812" loading="lazy" alt="Écran d’accueil MySkin : sélection du jour, Midnight Lotion, 55 €.">
+        <img src="img/projets/myskin-2.jpg" width="375" height="812" loading="lazy" alt="Écran Routines visage, filtré par type de peau.">
+        <img src="img/projets/myskin-3.jpg" width="375" height="812" loading="lazy" alt="Détail de la Routine éclat avec ses trois produits.">
+      </div>
+    </div>
+  </section>
+
+  <section class="pr-more" id="autres">
+    <h2>Autres travaux</h2>
+    <p>Des projets plus courts ou plus anciens, réalisés pendant le BUT.</p>
+    <ul class="pr-tab">
+      <li><b>Agence de voyage</b><span>Site PHP avec réservation et espace d’administration</span><em><a href="https://github.com/merimia/Travel_Agency" target="_blank" rel="noopener">Code</a> · BUT 1</em></li>
+      <li><b>Club équestre</b><span>Site PHP et MySQL en équipe, avec une application Java Swing</span><em>SAÉ · BUT 2</em></li>
+      <li><b>Défiez-moi</b><span>Interface web d’une IA qui reconnaît des images, ordinateur et mobile</span><em>Figma · BUT 2</em></li>
+      <li><b>Cryptanalyse RSA</b><span>Retrouver une clé privée trop petite avec l’attaque de Wiener</span><em>Python · BUT 2</em></li>
+      <li><b>Le DNS et sa sécurité</b><span>Exposé sur le protocole, ses attaques et ses protections</span><em><a href="docs/presentation-dns.pdf" target="_blank" rel="noopener">Diaporama</a> · BUT 2</em></li>
+      <li><b>Tableau de bord Netflix</b><span>Nettoyage et visualisation d’un catalogue de 8 803 titres</span><em>Power BI · SQL</em></li>
+      <li><b>Bar à cocktails</b><span>Application iOS de catalogue de cocktails</span><em>Swift</em></li>
+      <li><b>Environnement 3D</b><span>Une vallée en low poly avec relief, eau et végétation</span><em>Unity · C#</em></li>
+      <li><b>Moteur de jeu 2D</b><span>Héros et monstres, collisions, diagramme UML avant le code</span><em>Java · BUT 1</em></li>
+    </ul>
+    <p class="pr-arch">Le détail de mes trois années de BUT est sur mon <a href="https://merimia.github.io/portfolio-but/" target="_blank" rel="noopener">portfolio académique</a>.</p>
+  </section>
 </section>
