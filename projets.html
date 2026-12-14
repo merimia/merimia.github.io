@@ -245,7 +245,7 @@ body.sub header .logo{display:inline-block}
 .pr-more h2{font-size:clamp(1.4rem,2.4vw,1.75rem);margin-bottom:8px}
 .pr-more>p{color:var(--m);font-size:.96rem;margin-bottom:26px;max-width:60ch}
 .pr-tab{list-style:none;margin:0;padding:0;border-top:1px solid var(--ln)}
-.pr-tab li{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.3fr) minmax(0,.9fr);gap:18px;align-items:baseline;padding:14px 0;border-bottom:1px solid var(--ln);font-size:.92rem}
+.pr-tab li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:18px;align-items:baseline;padding:14px 0;border-bottom:1px solid var(--ln);font-size:.92rem}
 .pr-tab b{font-weight:600}
 .pr-tab span{color:var(--m)}
 .pr-tab em{font-style:normal;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--m);text-align:right}
@@ -295,7 +295,7 @@ body.sub header .logo{display:inline-block}
         <p><b>Ce qui a été réalisé.</b> À partir du socle fourni par le module (API, connexion, première page) : les inscriptions avec une jauge qui ne déborde jamais, même quand deux personnes s’inscrivent au même instant, le paiement Stripe en mode test, la création des billets en arrière-plan et l’application de contrôle installable sur téléphone.</p>
         <ul class="pr-facts"><li>27 tests PHPUnit</li><li>3 parcours de bout en bout avec Playwright</li><li>lancement en une commande avec Docker</li></ul>
         <div class="pr-tags"><span>Symfony</span><span>API Platform</span><span>Angular</span><span>PostgreSQL</span><span>RabbitMQ</span><span>Stripe</span><span>Docker</span></div>
-        <div class="pr-links"><a class="main" href="https://github.com/merimia/EventFlow_MERIMI" target="_blank" rel="noopener">Voir le code</a></div>
+        <div class="pr-links"><a class="main" href="https://github.com/merimia" target="_blank" rel="noopener">Voir le code</a></div>
       </div>
     </article>
 
@@ -332,25 +332,6 @@ body.sub header .logo{display:inline-block}
       </div>
     </article>
 
-    <article class="pr-p" id="audit">
-      <div class="pr-v pr-code" aria-hidden="true">
-        <div class="av"><i>Avant</i><span class="k">$sql</span> = <span class="s">"SELECT * FROM membres</span>
-<span class="s">  WHERE email = '"</span> . <span class="k">$_POST</span>[<span class="s">'email'</span>] . <span class="s">"'"</span>;</div>
-        <div class="ap"><i>Après</i><span class="k">$req</span> = <span class="k">$pdo</span>-&gt;prepare(
-<span class="s">  'SELECT * FROM membres WHERE email = ?'</span>);
-<span class="k">$req</span>-&gt;execute([<span class="k">$email</span>]);</div>
-      </div>
-      <div class="pr-t">
-        <div class="pr-k">SAÉ 4.01 · BUT 2 · 2025</div>
-        <h2>Audit d’un site existant</h2>
-        <p class="sub">Reprendre un code existant et le rendre sûr.</p>
-        <p>Le site d’un club de patinage, développé par d’autres étudiants, repris pour l’auditer et le corriger sans perdre une seule fonctionnalité.</p>
-        <p><b>Ce qui a été corrigé.</b> Des injections SQL, remplacées par des requêtes préparées, des sessions mal gérées, des erreurs techniques affichées aux visiteurs et des mots de passe non hachés. Le site a ensuite été mis sous Docker pour que chacun puisse relancer la version corrigée, et le rapport est rédigé en anglais.</p>
-        <div class="pr-tags"><span>PHP</span><span>PDO</span><span>Sécurité web</span><span>Docker</span><span>Anglais</span></div>
-        <div class="pr-links"><a class="main" href="docs/rapport-audit-web-en.pdf" target="_blank" rel="noopener">Lire le rapport (anglais)</a></div>
-      </div>
-    </article>
-
     <article class="pr-p" id="plaques">
       <div class="pr-v ban" style="background:#131d28">
         <img src="img/projets/plate-recognition.svg" width="1200" height="300" loading="lazy" alt="Une plaque AB-123-CD encadrée en rouge, avec le message « plate detected ».">
@@ -362,7 +343,7 @@ body.sub header .logo{display:inline-block}
         <p>Une page web affiche le flux de la webcam, encadre les plaques repérées et liste celles qui ont été lues.</p>
         <p><b>Comment ça marche.</b> Le traitement d’image repère les zones riches en contours verticaux, ne garde que les rectangles qui ont la forme d’une plaque, puis Tesseract lit les caractères. Seules les lectures au format français, comme AB-123-CD, sont conservées.</p>
         <div class="pr-tags"><span>Python</span><span>OpenCV</span><span>Tesseract</span><span>Flask</span></div>
-        <div class="pr-links"><a class="main" href="https://github.com/merimia/Plate_Recognition" target="_blank" rel="noopener">Voir le code</a></div>
+        <div class="pr-links"><a class="main" href="https://github.com/merimia" target="_blank" rel="noopener">Voir le code</a></div>
       </div>
     </article>
 
@@ -377,7 +358,7 @@ body.sub header .logo{display:inline-block}
         <p>La caméra repère un objet bien coloré, comme un stylo ou un bouchon, et dessine son trajet par-dessus la vidéo. Le projet d’origine est en Python ; sa version web peut s’essayer directement sur ce site, avec ou sans caméra.</p>
         <ul class="pr-facts"><li>aucune image envoyée : tout se passe dans le navigateur</li></ul>
         <div class="pr-tags"><span>Python</span><span>OpenCV</span><span>JavaScript</span><span>Canvas</span></div>
-        <div class="pr-links"><a class="main" href="virtual-paint.html">Essayer</a><a href="https://github.com/merimia/Virtual_Paint_MERIMI" target="_blank" rel="noopener">Voir le code</a></div>
+        <div class="pr-links"><a class="main" href="virtual-paint.html">Essayer</a><a href="https://github.com/merimia" target="_blank" rel="noopener">Voir le code</a></div>
       </div>
     </article>
 
@@ -402,19 +383,19 @@ body.sub header .logo{display:inline-block}
 
   <section class="pr-more" id="autres">
     <h2>Autres travaux</h2>
-    <p>Des projets plus courts ou plus anciens, réalisés pendant le BUT.</p>
+    <p>Des projets plus courts ou plus anciens.</p>
     <ul class="pr-tab">
-      <li><b>Agence de voyage</b><span>Site PHP avec réservation et espace d’administration</span><em><a href="https://github.com/merimia/Travel_Agency" target="_blank" rel="noopener">Code</a> · BUT 1</em></li>
-      <li><b>Club équestre</b><span>Site PHP et MySQL, avec une application Java Swing</span><em>SAÉ · BUT 2</em></li>
-      <li><b>Défiez-moi</b><span>Interface web d’une IA qui reconnaît des images, ordinateur et mobile</span><em>Figma · BUT 2</em></li>
-      <li><b>Cryptanalyse RSA</b><span>Retrouver une clé privée trop petite avec l’attaque de Wiener</span><em>Python · BUT 2</em></li>
-      <li><b>Le DNS et sa sécurité</b><span>Exposé sur le protocole, ses attaques et ses protections</span><em><a href="docs/presentation-dns.pdf" target="_blank" rel="noopener">Diaporama</a> · BUT 2</em></li>
-      <li><b>Tableau de bord Netflix</b><span>Nettoyage et visualisation d’un catalogue de 8 803 titres</span><em>Power BI · SQL</em></li>
-      <li><b>Bar à cocktails</b><span>Application iOS de catalogue de cocktails</span><em>Swift</em></li>
-      <li><b>Environnement 3D</b><span>Une vallée en low poly avec relief, eau et végétation</span><em>Unity · C#</em></li>
-      <li><b>Moteur de jeu 2D</b><span>Héros et monstres, collisions, diagramme UML avant le code</span><em>Java · BUT 1</em></li>
+      <li><b><a href="https://github.com/merimia/Travel_Agency" target="_blank" rel="noopener">Agence de voyage</a></b><span>Site PHP avec réservation et espace d’administration</span></li>
+      <li><b>Club équestre</b><span>Site PHP et MySQL, avec une application Java Swing</span></li>
+      <li><b><a href="docs/rapport-audit-web-en.pdf" target="_blank" rel="noopener">Audit de sécurité web</a></b><span>Site existant repris, audité et corrigé, rapport en anglais</span></li>
+      <li><b>Défiez-moi</b><span>Interface web d’une IA qui reconnaît des images, ordinateur et mobile</span></li>
+      <li><b>Cryptanalyse RSA</b><span>Retrouver une clé privée trop petite avec l’attaque de Wiener, en Python</span></li>
+      <li><b><a href="docs/presentation-dns.pdf" target="_blank" rel="noopener">Le DNS et sa sécurité</a></b><span>Exposé sur le protocole, ses attaques et ses protections</span></li>
+      <li><b>Tableau de bord Netflix</b><span>Nettoyage et visualisation d’un catalogue de 8 803 titres avec Power BI</span></li>
+      <li><b>Bar à cocktails</b><span>Application iOS de catalogue de cocktails, en Swift</span></li>
+      <li><b>Environnement 3D</b><span>Une vallée en low poly avec relief, eau et végétation, sous Unity</span></li>
+      <li><b>Moteur de jeu 2D</b><span>Héros et monstres, collisions, diagramme UML avant le code, en Java</span></li>
     </ul>
-    <p class="pr-arch">Le détail de mes trois années de BUT est sur mon <a href="https://merimia.github.io/portfolio-but/" target="_blank" rel="noopener">portfolio académique</a>.</p>
   </section>
 </section>
 
