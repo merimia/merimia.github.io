@@ -12,7 +12,6 @@ js_pet = src[src.index('/* petit nuage compagnon */'):src.index('/* vidéos de f
 pages = [  # fichier, titre, entrée active du menu
     ('moi.html', 'Moi', 'moi'),
     ('projets.html', 'Projets', 'projets'),
-    ('scanner.html', 'Scanner de vulnérabilités web', 'projets'),
     ('intrusion.html', 'Détection d’intrusion', 'projets'),
     ('parcours.html', 'Parcours', 'parcours'),
     ('galerie.html', 'La vie en dehors de l’écran', 'dehors'),
