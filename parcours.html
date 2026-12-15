@@ -224,6 +224,10 @@ body.sub header .logo{display:inline-block}
 .pc-mini .pc-type{font-size:.56rem;padding:3px 7px;margin-bottom:6px}
 .pc-mini .pc-b h2{font-size:1.08rem;margin-bottom:2px}
 .pc-mini .pc-org{font-size:.85rem;margin-bottom:0}
+.pc-next{padding-bottom:40px}
+.pc-next::before{background:transparent!important;border-style:dashed!important}
+.pc-goal{display:inline-block;font:600 .6rem 'Source Sans 3',sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--d);border:1px dashed var(--d);border-radius:4px;padding:3px 9px;margin-bottom:8px}
+.pc-next .pc-next-t{font:italic 400 1.08rem/1.5 'Libre Baskerville',serif;color:var(--m);margin:0}
 .pc-tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:6px}
 .pc-tags span{font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;border:1px solid var(--ln);border-radius:30px;padding:3px 11px;color:var(--m)}
 .pc-b figure{margin:16px 0 0;max-width:360px}
@@ -251,9 +255,12 @@ body.sub header .logo{display:inline-block}
   </div>
 
   <div class="pc-tl" id="pctl">
-    <article class="pc-item" data-k="etude">
-      <div class="pc-d">Sept. 2027</div>
-      <div class="pc-b"><h2>Diplôme d’ingénieure en cybersécurité <span class="pc-kind">à venir</span></h2></div>
+    <article class="pc-item pc-next" data-k="etude">
+      <div class="pc-d">Et ensuite</div>
+      <div class="pc-b">
+        <span class="pc-goal">Objectif</span>
+        <p class="pc-next-t">Poursuivre en école d’ingénieurs, spécialité cybersécurité.</p>
+      </div>
     </article>
 
     <article class="pc-item cur" data-k="travail">
