@@ -216,6 +216,9 @@ body.sub header .logo{display:inline-block}
 .pc-list li::before{content:"";position:absolute;left:0;top:.7em;width:6px;height:1px;background:var(--d)}
 .pc-list b{color:var(--t);font-weight:600}
 .pc-type{display:inline-block;font:600 .62rem 'Source Sans 3',sans-serif;letter-spacing:.18em;text-transform:uppercase;background:var(--d);color:var(--bt);border-radius:4px;padding:4px 9px;margin-bottom:8px}
+.pc-with{display:flex;align-items:center;gap:12px}
+.pc-logo{width:auto;height:40px;flex:none}
+.pc-logo.mc{height:26px;padding:7px;background:#da291c;border-radius:8px;box-sizing:content-box}
 .pc-tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:6px}
 .pc-tags span{font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;border:1px solid var(--ln);border-radius:30px;padding:3px 11px;color:var(--m)}
 .pc-b figure{margin:16px 0 0;max-width:360px}
@@ -282,7 +285,7 @@ body.sub header .logo{display:inline-block}
       <div class="pc-b">
         <span class="pc-type">Stage</span>
         <h2>Stagiaire développeuse web</h2>
-        <div class="pc-org">AREF de l’Oriental — ministère de l’Éducation nationale, Maroc</div>
+        <div class="pc-org pc-with"><img class="pc-logo" src="img/logos/ministere-education-maroc.png" width="156" height="160" alt="Armoiries du Royaume du Maroc"><span>Ministère de l’Éducation nationale, Maroc<br>Académie régionale de l’Oriental</span></div>
         <p>Plateforme de gestion de logements administratifs, de la conception au développement.</p>
         <div class="pc-tags"><span>PHP</span><span>MySQL</span><span>MVC</span></div>
       </div>
@@ -295,7 +298,7 @@ body.sub header .logo{display:inline-block}
         <h2>Emploi étudiant</h2>
         <div class="pc-org">En parallèle de mes études</div>
         <ul class="pc-jobs">
-          <li><div class="pc-jd">Sept. 2024 → sept. 2026</div><div><h3>Équipière polyvalente <span class="pc-kind">2 ans</span></h3><div class="pc-org">McDonald’s</div></div></li>
+          <li><div class="pc-jd">Sept. 2024 → sept. 2026</div><div><h3>Équipière polyvalente <span class="pc-kind">2 ans</span></h3><div class="pc-org pc-with"><img class="pc-logo mc" src="img/logos/mcdonalds.svg" width="24" height="24" alt="McDonald’s"><span>McDonald’s</span></div></div></li>
         </ul>
       </div>
     </article>
