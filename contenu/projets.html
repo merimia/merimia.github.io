@@ -26,6 +26,19 @@
 .pr-links a.main{background:var(--d);border-color:var(--d);color:#fff}
 .pr-links small{font-size:.82rem;color:var(--m)}
 /* visuels construits en HTML */
+.pr-ticket{flex-direction:column;gap:22px}
+.tk-steps{list-style:none;display:flex;gap:8px;margin:0;padding:0;font:500 .62rem 'Source Sans 3',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--t)}
+.tk-steps li{display:flex;align-items:center;gap:6px;background:var(--soft);border-radius:30px;padding:5px 11px 5px 7px}
+.tk-steps li::before{content:'✓';display:grid;place-items:center;width:15px;height:15px;border-radius:50%;background:#3f8f63;color:#fff;font-size:.6rem;letter-spacing:0}
+.tk-pay{display:flex!important;align-items:center;gap:7px;margin-top:8px;color:#2f7a52!important;font-weight:600}
+.tk-pay svg{width:20px;height:14px;flex:none}
+.pr-detail{display:flex;flex-direction:column;gap:4px;background:var(--soft);border:1px solid var(--ln);border-radius:12px;padding:14px 16px;margin:2px 0 16px;max-width:58ch}
+.pr-detail span{font:500 .62rem 'Source Sans 3',sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--d)}
+.pr-detail p{margin:0!important;font-size:.92rem!important;line-height:1.6!important}
+.pr-tools{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:20px}
+.pr-tools span{display:inline-flex;align-items:center;gap:7px;font-size:.78rem;color:var(--m);border:1px solid var(--ln);border-radius:30px;padding:5px 12px 5px 9px}
+.pr-tools .ic{width:14px;height:14px;background:currentColor;-webkit-mask:var(--ic) center/contain no-repeat;mask:var(--ic) center/contain no-repeat}
+
 .pr-ticket{aspect-ratio:4/3;display:flex;align-items:center;justify-content:center;background:var(--panel);padding:8%}
 .pr-ticket .tk{display:flex;width:100%;max-width:400px;background:var(--soft);border-radius:12px;box-shadow:0 18px 40px -24px rgba(60,30,30,.5);font-family:'Source Sans 3',sans-serif;color:var(--t)}
 .pr-ticket .tk-a{flex:1;padding:22px 22px 20px;border-right:2px dashed var(--ln)}
@@ -100,18 +113,20 @@
         <p>Une plateforme web pour gérer les logements administratifs de l’Académie : demandes, attributions et suivi, avec un espace pour les agents et un espace d’administration.</p>
         <p><b>Ce qui a été réalisé.</b> À partir d’un vrai cahier des charges : modélisation de la base, architecture MVC en PHP, numérisation de cinq formulaires réglementaires avec génération des PDF. C’était ma première application avec de vraies données personnelles : mots de passe hachés et requêtes préparées partout.</p>
         <ul class="pr-facts"><li>8 semaines</li><li>5 formulaires numérisés</li></ul>
-        <div class="pr-tags"><span>PHP</span><span>MySQL</span><span>Bootstrap</span><span>DOMPDF</span></div>
+        <div class="pr-detail"><span>Le détail</span><p>Les cinq formulaires administratifs, jusque-là sur papier, deviennent des écrans : les PDF officiels sont générés à partir de la saisie, sans rien recopier à la main.</p></div>
+        <div class="pr-tools"><span><i class="ic" style="--ic:url(img/outils/php.svg)" aria-hidden="true"></i>PHP</span><span><i class="ic" style="--ic:url(img/outils/mysql.svg)" aria-hidden="true"></i>MySQL</span><span><i class="ic" style="--ic:url(img/outils/bootstrap.svg)" aria-hidden="true"></i>Bootstrap</span></div>
       </div>
     </article>
 
     <article class="pr-p" id="eventflow">
       <div class="pr-v pr-ticket" aria-hidden="true">
+        <ol class="tk-steps"><li>Inscription</li><li>Paiement</li><li>Billet envoyé</li></ol>
         <div class="tk">
           <div class="tk-a">
             <small>EventFlow · billet</small>
             <b>Soirée de l’association</b>
             <span>Membre : Camille D.</span>
-            <span>Paiement reçu · Stripe</span>
+            <span class="tk-pay"><svg viewBox="0 0 24 16"><rect x=".75" y=".75" width="22.5" height="14.5" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M1 5h22" stroke="currentColor" stroke-width="2.5"/><rect x="4" y="9.5" width="6" height="2" rx=".5" fill="currentColor"/></svg>Payé par carte · 12,00 €</span>
           </div>
           <div class="tk-b">
             <svg viewBox="0 0 21 21" shape-rendering="crispEdges"><path fill="currentColor" d="M0 0h7v7H0zM1 1v5h5V1zM2 2h3v3H2zM14 0h7v7h-7zM15 1v5h5V1zM16 2h3v3h-3zM0 14h7v7H0zM1 15v5h5v-5zM2 16h3v3H2zM8 0h2v2H8zM11 1h2v3h-2zM8 3h2v3H8zM9 8h3v2H9zM13 8h2v3h-2zM0 8h2v2H0zM3 8h3v2H3zM16 8h2v2h-2zM19 9h2v3h-2zM8 11h2v2H8zM11 12h2v2h-2zM14 13h3v2h-3zM18 14h3v2h-3zM8 15h3v2H8zM12 16h2v3h-2zM15 17h2v2h-2zM18 18h3v3h-3zM8 19h3v2H8z"/></svg>
@@ -126,7 +141,8 @@
         <p>Les membres s’inscrivent à un événement, paient en ligne et reçoivent par mail un billet PDF avec un QR code. À l’entrée, les bénévoles scannent les billets avec leur téléphone.</p>
         <p><b>Ce qui a été réalisé.</b> À partir du socle fourni par le module (API, connexion, première page) : les inscriptions avec une jauge qui ne déborde jamais, même quand deux personnes s’inscrivent au même instant, le paiement Stripe en mode test, la création des billets en arrière-plan et l’application de contrôle installable sur téléphone.</p>
         <ul class="pr-facts"><li>27 tests PHPUnit</li><li>3 parcours de bout en bout avec Playwright</li><li>lancement en une commande avec Docker</li></ul>
-        <div class="pr-tags"><span>Symfony</span><span>API Platform</span><span>Angular</span><span>PostgreSQL</span><span>RabbitMQ</span><span>Stripe</span><span>Docker</span></div>
+        <div class="pr-detail"><span>Le détail</span><p>Deux personnes cliquent au même instant sur la dernière place : une seule l’obtient. Un verrou en base empêche toute surréservation, et un billet ne peut être scanné qu’une fois.</p></div>
+        <div class="pr-tools"><span><i class="ic" style="--ic:url(img/outils/symfony.svg)" aria-hidden="true"></i>Symfony</span><span><i class="ic" style="--ic:url(img/outils/angular.svg)" aria-hidden="true"></i>Angular</span><span><i class="ic" style="--ic:url(img/outils/stripe.svg)" aria-hidden="true"></i>Stripe</span><span><i class="ic" style="--ic:url(img/outils/docker.svg)" aria-hidden="true"></i>Docker</span></div>
         <div class="pr-links"><a class="main" href="https://github.com/merimia" target="_blank" rel="noopener">Voir le code</a></div>
       </div>
     </article>
@@ -143,7 +159,8 @@
         <p>Une application web pour des jardins maraîchers d’insertion : adhérents, abonnements aux paniers de légumes, tournées de livraison et facturation. Le sujet est traité comme une vraie commande, du cahier des charges jusqu’au devis.</p>
         <p><b>Les rendus.</b> Une étude comparative en anglais, la proposition technique, la prévision financière (devis interne et devis client) et le modèle de la base de données. Toute la mise en page des rendus suit une charte conçue sur Figma : logo, couleurs, gabarits de documents et de diapositives, page d’accueil du site.</p>
         <ul class="pr-facts"><li>base de 29 tables sous PostgreSQL</li><li>4 rendus déposés</li></ul>
-        <div class="pr-tags"><span>Symfony</span><span>PostgreSQL</span><span>Figma</span><span>Gestion de projet</span><span>Anglais</span></div>
+        <div class="pr-detail"><span>Le détail</span><p>Des factures inaltérables : chacune garde une empreinte SHA-256 qui inclut celle de la précédente. Modifier ou supprimer une facture casse la chaîne, et une erreur se corrige par un avoir.</p></div>
+        <div class="pr-tools"><span><i class="ic" style="--ic:url(img/outils/symfony.svg)" aria-hidden="true"></i>Symfony</span><span><i class="ic" style="--ic:url(img/outils/postgresql.svg)" aria-hidden="true"></i>PostgreSQL</span><span><i class="ic" style="--ic:url(img/outils/figma.svg)" aria-hidden="true"></i>Figma</span></div>
         <div class="pr-links"><small>Le dépôt reste privé pendant le projet, à la demande de l’enseignant.</small></div>
       </div>
     </article>
@@ -158,7 +175,8 @@
         <p class="sub">Repérer une plaque dans une vidéo et la lire.</p>
         <p>Une page web affiche le flux de la webcam, encadre les plaques repérées et liste celles qui ont été lues.</p>
         <p><b>Comment ça marche.</b> Le traitement d’image repère les zones riches en contours verticaux, ne garde que les rectangles qui ont la forme d’une plaque, puis Tesseract lit les caractères. Seules les lectures au format français, comme AB-123-CD, sont conservées.</p>
-        <div class="pr-tags"><span>Python</span><span>OpenCV</span><span>Tesseract</span><span>Flask</span></div>
+        <div class="pr-detail"><span>Le détail</span><p>Seules les lectures au format français sont gardées : une expression régulière écarte les erreurs de lecture avant qu’elles n’arrivent dans la liste.</p></div>
+        <div class="pr-tools"><span><i class="ic" style="--ic:url(img/outils/python.svg)" aria-hidden="true"></i>Python</span><span><i class="ic" style="--ic:url(img/outils/opencv.svg)" aria-hidden="true"></i>OpenCV</span><span><i class="ic" style="--ic:url(img/outils/flask.svg)" aria-hidden="true"></i>Flask</span></div>
         <div class="pr-links"><a class="main" href="https://github.com/merimia" target="_blank" rel="noopener">Voir le code</a></div>
       </div>
     </article>
@@ -173,7 +191,8 @@
         <p class="sub">Dessiner dans l’air avec un objet de couleur.</p>
         <p>La caméra repère un objet bien coloré, comme un stylo ou un bouchon, et dessine son trajet par-dessus la vidéo. Le projet d’origine est en Python ; sa version web peut s’essayer directement sur ce site, avec ou sans caméra.</p>
         <ul class="pr-facts"><li>aucune image envoyée : tout se passe dans le navigateur</li></ul>
-        <div class="pr-tags"><span>Python</span><span>OpenCV</span><span>JavaScript</span><span>Canvas</span></div>
+        <div class="pr-detail"><span>Le détail</span><p>Un clic sur l’objet dans la vidéo suffit pour régler sa couleur. Le rouge, à cheval sur les deux bouts de l’échelle des teintes, est lui aussi bien repéré.</p></div>
+        <div class="pr-tools"><span><i class="ic" style="--ic:url(img/outils/python.svg)" aria-hidden="true"></i>Python</span><span><i class="ic" style="--ic:url(img/outils/opencv.svg)" aria-hidden="true"></i>OpenCV</span><span><i class="ic" style="--ic:url(img/outils/javascript.svg)" aria-hidden="true"></i>JavaScript</span></div>
         <div class="pr-links"><a class="main" href="virtual-paint.html">Essayer</a><a href="https://github.com/merimia" target="_blank" rel="noopener">Voir le code</a></div>
       </div>
     </article>
@@ -187,7 +206,8 @@
         <h2>MySkin</h2>
         <p class="sub">Une application de routines de soin.</p>
         <p>Le type de peau sert de fil conducteur : on le choisit une fois, et l’application ne montre ensuite que les produits et les routines qui y correspondent. On peut aussi scanner un produit ou photographier sa peau pour obtenir un conseil.</p>
-        <div class="pr-tags"><span>Figma</span><span>Mobile</span><span>UX</span></div>
+        <div class="pr-detail"><span>Le détail</span><p>Deux gestes très différents, scanner un produit ou photographier sa peau, mènent au même conseil.</p></div>
+        <div class="pr-tools"><span><i class="ic" style="--ic:url(img/outils/figma.svg)" aria-hidden="true"></i>Figma</span></div>
       </div>
       <div class="pr-screens">
         <img src="img/projets/myskin-1.jpg" width="375" height="812" loading="lazy" alt="Écran d’accueil MySkin : sélection du jour, Midnight Lotion, 55 €.">
