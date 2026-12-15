@@ -26,6 +26,17 @@
 .pr-links a.main{background:var(--d);border-color:var(--d);color:#fff}
 .pr-links small{font-size:.82rem;color:var(--m)}
 /* visuels construits en HTML */
+.pr-quiz{aspect-ratio:4/3;display:flex;align-items:center;justify-content:center;padding:7%;background:var(--panel)}
+.qz{width:100%;max-width:420px;background:var(--soft);border-radius:14px;padding:20px 20px 18px;box-shadow:0 18px 40px -24px rgba(60,30,30,.5);font-family:'Source Sans 3',sans-serif;color:var(--t)}
+.qz-top{display:flex;justify-content:space-between;font-size:.6rem;letter-spacing:.18em;text-transform:uppercase;color:var(--d);margin-bottom:10px}
+.qz-q{font:400 1rem/1.45 'Libre Baskerville',serif;margin:0 0 14px}
+.qz-a{list-style:none;margin:0 0 14px;padding:0;display:flex;flex-direction:column;gap:7px}
+.qz-a li{font-size:.8rem;border:1px solid var(--ln);border-radius:9px;padding:8px 11px;color:var(--m)}
+.qz-a li.ok{border-color:#3f8f63;background:rgba(63,143,99,.1);color:#2f7a52;font-weight:600;display:flex;justify-content:space-between}
+.qz-a li.ok::after{content:'✓'}
+.qz-themes{display:flex;flex-wrap:wrap;gap:5px}
+.qz-themes span{font-size:.58rem;letter-spacing:.1em;text-transform:uppercase;color:var(--m);background:var(--bg);border-radius:20px;padding:3px 8px}
+
 .pr-ticket{flex-direction:column;gap:22px}
 .tk-steps{list-style:none;display:flex;gap:8px;margin:0;padding:0;font:500 .62rem 'Source Sans 3',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--t)}
 .tk-steps li{display:flex;align-items:center;gap:6px;background:var(--soft);border-radius:30px;padding:5px 11px 5px 7px}
@@ -116,6 +127,34 @@
         <ul class="pr-facts"><li>8 semaines</li><li>5 formulaires numérisés</li></ul>
         <div class="pr-detail"><span>Le détail</span><p>Les cinq formulaires administratifs, jusque-là sur papier, deviennent des écrans : les PDF officiels sont générés à partir de la saisie, sans rien recopier à la main.</p></div>
         <div class="pr-tools"><span><i class="ic" style="--ic:url(img/outils/php.svg)" aria-hidden="true"></i>PHP</span><span><i class="ic" style="--ic:url(img/outils/mysql.svg)" aria-hidden="true"></i>MySQL</span><span><i class="ic" style="--ic:url(img/outils/bootstrap.svg)" aria-hidden="true"></i>Bootstrap</span></div>
+      </div>
+    </article>
+
+    <article class="pr-p" id="sensibilisation">
+      <figure class="pr-fig">
+        <div class="pr-v pr-quiz" aria-hidden="true">
+          <div class="qz">
+            <div class="qz-top"><span>Quiz · Hameçonnage</span><span>Exemple</span></div>
+            <p class="qz-q">Un mail vous demande de « confirmer votre mot de passe » dans les 24 heures. Que faites-vous ?</p>
+            <ul class="qz-a">
+              <li>Je clique sur le lien pour vérifier</li>
+              <li>Je réponds en donnant mon mot de passe</li>
+              <li class="ok">Je ne clique pas et je le signale</li>
+            </ul>
+            <div class="qz-themes"><span>Mots de passe</span><span>Hameçonnage</span><span>Mises à jour</span><span>Sauvegardes</span><span>RGPD</span></div>
+          </div>
+        </div>
+        <figcaption>Exemple de question de quiz.</figcaption>
+      </figure>
+      <div class="pr-t">
+        <div class="pr-k">Alternance · 2026 · collectivités</div>
+        <h2>Sensibilisation à la cybersécurité</h2>
+        <p class="sub">Des formations pour les élus et les agents de mairie.</p>
+        <p>Des sessions pour aider des personnes qui ne sont pas informaticiennes à repérer les pièges les plus courants et à prendre les bons réflexes au quotidien, devant des élus, des secrétaires de mairie et des agents.</p>
+        <p><b>Ce qui a été réalisé.</b> Le contenu, de A à Z, puis l’animation des sessions : mots de passe, hameçonnage, mises à jour, sauvegardes et RGPD.</p>
+        <ul class="pr-facts"><li>5 thèmes</li><li>contenu, quiz et animation</li></ul>
+        <div class="pr-detail"><span>Le détail</span><p>Chaque thème se termine par un quiz : on s’entraîne à repérer un piège dans la salle, avant de le croiser pour de vrai dans sa boîte mail.</p></div>
+        <div class="pr-tools"><span>Phishing</span><span>Mots de passe</span><span>RGPD</span></div>
       </div>
     </article>
 
