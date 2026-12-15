@@ -6,7 +6,7 @@
 .pr-head p{font-size:1.02rem;color:var(--m);max-width:60ch}
 .pr-list{display:flex;flex-direction:column;gap:72px}
 .pr-p{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:44px;align-items:center}
-.pr-p:nth-child(even) .pr-v{order:2}
+.pr-p:nth-child(even)>.pr-v,.pr-p:nth-child(even)>.pr-fig{order:2}
 .pr-v{position:relative;border-radius:14px;overflow:hidden;background:var(--soft);border:1px solid var(--ln);box-shadow:0 22px 48px -34px rgba(60,30,30,.45)}
 .pr-v img{display:block;width:100%;height:auto}
 .pr-k{font:500 .68rem 'Source Sans 3',sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--m);margin-bottom:12px;line-height:1.7}
@@ -40,6 +40,8 @@
 .pr-code i{display:block;font:500 .6rem 'Source Sans 3',sans-serif;letter-spacing:.2em;text-transform:uppercase;font-style:normal;color:#b9a6ad;margin-bottom:4px}
 .pr-code .k{color:#f2a7b6}.pr-code .s{color:#e9cdb4}
 .pr-v.ban{aspect-ratio:16/10;display:flex;align-items:center}
+.pr-fig{margin:0}
+.pr-fig figcaption{margin-top:10px;font-size:.8rem;color:var(--m)}
 .pr-v.duo{display:grid;grid-template-rows:auto auto;background:var(--panel)}
 .pr-v.duo img+img{border-top:1px solid var(--ln)}
 /* maquettes */
@@ -62,7 +64,7 @@
 .pr-arch a{color:var(--d)}
 @media(max-width:860px){
   .pr-p,.pr-mq-in{grid-template-columns:1fr;gap:24px}
-  .pr-p:nth-child(even) .pr-v{order:0}
+  .pr-p:nth-child(even)>.pr-v,.pr-p:nth-child(even)>.pr-fig{order:0}
   .pr-list{gap:60px}
   .pr-tab li{grid-template-columns:1fr;gap:2px}
   .pr-tab em{text-align:left}
@@ -125,9 +127,13 @@
     </article>
 
     <article class="pr-p" id="sakaniat">
-      <div class="pr-v">
-        <img src="img/projets/sakaniat.jpg" width="1200" height="555" loading="lazy" alt="Page d’accueil de la plateforme Sakaniat, gestion des logements administratifs.">
-      </div>
+      <figure class="pr-fig">
+        <div class="pr-v duo">
+          <img src="img/projets/sakaniat-accueil.jpg" width="760" height="388" loading="lazy" alt="Accueil de Sakaniat : « Votre logement de fonction, de la demande aux clés », avec les boutons Déposer une demande et Espace administrateur.">
+          <img src="img/projets/sakaniat-admin.jpg" width="916" height="774" loading="lazy" alt="Tableau de bord administrateur de Sakaniat : le parc de logements par province, une fenêtre par logement, les demandes à traiter et les échéances.">
+        </div>
+        <figcaption>Maquette de l’interface, redessinée en 2026 : accueil et tableau de bord de l’administration.</figcaption>
+      </figure>
       <div class="pr-t">
         <div class="pr-k">Stage de 2ᵉ année · Académie régionale de l’Oriental, Maroc · février à avril 2025</div>
         <h2>Sakaniat</h2>
