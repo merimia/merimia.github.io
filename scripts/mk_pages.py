@@ -13,7 +13,6 @@ pages = [  # fichier, titre, entrée active du menu
     ('moi.html', 'Moi', 'moi'),
     ('projets.html', 'Projets', 'projets'),
     ('parcours.html', 'Parcours', 'parcours'),
-    ('galerie.html', 'La vie en dehors de l’écran', 'dehors'),
 ]
 
 def make(fn, title, active):
