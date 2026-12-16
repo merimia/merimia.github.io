@@ -280,16 +280,6 @@ body.sub header .logo{display:inline-block}
 .pr-code i{display:block;font:500 .6rem 'Source Sans 3',sans-serif;letter-spacing:.2em;text-transform:uppercase;font-style:normal;color:#b9a6ad;margin-bottom:4px}
 .pr-code .k{color:#f2a7b6}.pr-code .s{color:#e9cdb4}
 .pr-v.ban{aspect-ratio:16/10;display:flex;align-items:center}
-.pr-fw{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:6%;background:var(--panel)}
-.fw{width:100%;max-width:440px;background:var(--soft);border-radius:12px;padding:16px 16px 14px;box-shadow:0 18px 40px -24px rgba(60,30,30,.5);font:400 .76rem/1.4 'Source Sans 3',sans-serif;color:var(--t)}
-.fw-top{display:flex;justify-content:space-between;align-items:center;font-size:.6rem;letter-spacing:.16em;text-transform:uppercase;color:var(--d);margin-bottom:10px}
-.fw-top em{font-style:normal;color:var(--m)}
-.fw-top em{color:#2f7a52;display:flex;align-items:center;gap:5px}.fw-top em::before{content:'';width:6px;height:6px;border-radius:50%;background:#3f8f63}
-.fw table{width:100%;border-collapse:collapse}
-.fw th{text-align:left;font-weight:600;font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;color:var(--m);padding:0 6px 6px}
-.fw td{padding:6px;border-top:1px solid var(--ln)}
-.fw td.ok,.fw td.no{font-size:.66rem;font-weight:600;text-align:right;white-space:nowrap}
-.fw td.ok{color:#2f7a52}.fw td.no{color:#b3415a}
 .pr-app{display:flex;align-items:center;justify-content:center;padding:4%;background:#e9edf2}
 .ap{width:100%;max-width:560px;background:#fff;border-radius:8px;box-shadow:0 20px 40px -22px rgba(20,30,50,.45),0 0 0 1px rgba(20,30,50,.08);font:400 .68rem/1.35 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;color:#1f2a37;overflow:hidden}
 .ap-bar{display:flex;align-items:center;gap:5px;padding:7px 10px;background:#f6f7f9;border-bottom:1px solid #e3e7ec}
@@ -314,10 +304,32 @@ body.sub header .logo{display:inline-block}
 .s-ok{background:#dcfce7;color:#166534}.s-w{background:#fef3c7;color:#92400e}.s-no{background:#fee2e2;color:#991b1b}.s-d{background:#e0e7ff;color:#3730a3}
 .ap-alert{margin-top:8px;background:#fffbeb;border:1px solid #fde68a;color:#78350f;border-radius:5px;padding:6px 8px;font-size:.62rem}
 @media(max-width:560px){.ap-nav,.ap-bar span{display:none}.ap td:nth-child(3),.ap th:nth-child(3){display:none}}
-.fw-net{display:flex;align-items:center;gap:6px;margin-top:12px;font-size:.64rem;color:var(--m)}
-.fw-net span{border:1px solid var(--ln);border-radius:20px;padding:2px 8px}
-.fw-net b{background:var(--d);color:var(--bt);border-radius:20px;padding:2px 9px;font-weight:600}
-.fw-net i{flex:1;max-width:28px;height:1px;background:var(--ln)}
+.pr-opn{display:flex;align-items:center;justify-content:center;padding:4%;background:#e9ebee}
+.opn{width:100%;max-width:560px;background:#fff;border-radius:6px;overflow:hidden;box-shadow:0 20px 40px -22px rgba(20,20,20,.45),0 0 0 1px rgba(0,0,0,.08);font:400 .66rem/1.35 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;color:#333}
+.on-top{display:flex;align-items:center;gap:10px;background:#fff;border-bottom:3px solid #d94f00;padding:7px 10px}
+.on-top b{font:800 .9rem system-ui,sans-serif;letter-spacing:-.02em;color:#3d3d3d}.on-top b span{color:#d94f00;font-weight:600}
+.on-top small{color:#888}.on-top em{margin-left:auto;font-style:normal;color:#555;border:1px solid #ddd;border-radius:3px;padding:1px 6px}
+.on-in{display:flex}
+.on-nav{flex:none;width:100px;background:#2b2b2b;padding:6px 0;display:flex;flex-direction:column}
+.on-nav span{padding:4px 10px;color:#c8c8c8}
+.on-nav .op{color:#fff;background:#3a3a3a}
+.on-nav .sub{padding-left:18px;font-size:.62rem;color:#a9a9a9;background:#333}
+.on-nav .sub.on{color:#fff;box-shadow:inset 3px 0 0 #d94f00}
+.on-main{flex:1;min-width:0;padding:10px 10px 9px;background:#f7f7f7}
+.on-h{font-size:.8rem;color:#333;margin-bottom:7px}
+.on-tabs{display:flex;gap:2px;border-bottom:1px solid #ddd}
+.on-tabs span{padding:4px 8px;color:#666;border:1px solid transparent;border-bottom:0;border-radius:3px 3px 0 0}
+.on-tabs span.on{background:#fff;color:#333;border-color:#ddd;margin-bottom:-1px}
+.opn table{width:100%;border-collapse:collapse;background:#fff;border:1px solid #ddd;border-top:0}
+.opn th{text-align:left;font-weight:600;color:#555;padding:5px 4px;border-bottom:1px solid #ddd;white-space:nowrap}
+.opn td{padding:5px 4px;border-bottom:1px solid #eee;white-space:nowrap}
+.opn td:last-child{white-space:normal;color:#666}
+.opn i{display:inline-block;width:0;height:0}
+.opn i.p{border-left:7px solid #3c9c45;border-top:4.5px solid transparent;border-bottom:4.5px solid transparent}
+.opn i.b{width:9px;height:9px;border-radius:50%;background:#c9302c;position:relative}.opn i.b::after{content:'';position:absolute;left:2px;right:2px;top:4px;height:1.5px;background:#fff}
+.on-foot{margin-top:7px;text-align:right}
+.btn-s{display:inline-block;background:#d94f00;color:#fff;border-radius:3px;padding:3px 9px;font-weight:600;font-size:.6rem}
+@media(max-width:560px){.on-nav,.on-top small{display:none}.opn td:nth-child(2),.on th:nth-child(2){display:none}}
 .pr-fig{margin:0}
 .pr-fig figcaption{margin-top:10px;font-size:.8rem;color:var(--m)}
 .pr-v.duo{display:grid;grid-template-rows:auto auto;background:var(--panel)}
@@ -419,20 +431,28 @@ body.sub header .logo{display:inline-block}
 
     <article class="pr-p" id="pare-feu">
       <figure class="pr-fig">
-        <div class="pr-v pr-fw" aria-hidden="true">
-          <div class="fw">
-            <div class="fw-top"><span>Pare-feu · règles de filtrage</span><em>actif</em></div>
-            <table>
-              <tr><th>Source</th><th>Destination</th><th>Service</th><th></th></tr>
-              <tr><td>LAN</td><td>Internet</td><td>HTTPS</td><td class="ok">autorisé</td></tr>
-              <tr><td>LAN</td><td>Serveur fichiers</td><td>SMB</td><td class="ok">autorisé</td></tr>
-              <tr><td>Invités</td><td>LAN</td><td>tout</td><td class="no">bloqué</td></tr>
-              <tr><td>Internet</td><td>LAN</td><td>tout</td><td class="no">bloqué</td></tr>
-            </table>
-            <div class="fw-net"><span>Internet</span><i></i><b>Pare-feu</b><i></i><span>LAN</span><span>Invités</span></div>
+        <div class="pr-v pr-opn" aria-hidden="true">
+          <div class="opn">
+            <div class="on-top"><b>OPN<span>sense</span></b><small>pare-feu.local</small><em>admin</em></div>
+            <div class="on-in">
+              <nav class="on-nav"><span>Tableau de bord</span><span>Rapports</span><span>Système</span><span>Interfaces</span><span class="op">Pare-feu</span><span class="sub on">Règles</span><span class="sub">NAT</span><span class="sub">Alias</span><span>VPN</span><span>Services</span></nav>
+              <div class="on-main">
+                <div class="on-h">Pare-feu : Règles : LAN</div>
+                <div class="on-tabs"><span>Flottantes</span><span class="on">LAN</span><span>WAN</span><span>INVITES</span></div>
+                <table>
+                  <tr><th></th><th>Proto</th><th>Source</th><th>Destination</th><th>Port</th><th>Description</th></tr>
+                  <tr><td><i class="p"></i></td><td>TCP</td><td>LAN net</td><td>*</td><td>443</td><td>Web</td></tr>
+                  <tr><td><i class="p"></i></td><td>TCP/UDP</td><td>LAN net</td><td>Serveur DNS</td><td>53</td><td>DNS</td></tr>
+                  <tr><td><i class="p"></i></td><td>TCP</td><td>LAN net</td><td>SRV-FICHIERS</td><td>445</td><td>Fichiers</td></tr>
+                  <tr><td><i class="b"></i></td><td>*</td><td>INVITES net</td><td>LAN net</td><td>*</td><td>Isoler invités</td></tr>
+                  <tr><td><i class="b"></i></td><td>*</td><td>*</td><td>*</td><td>*</td><td>Tout bloquer</td></tr>
+                </table>
+                <div class="on-foot"><span class="btn-s">Appliquer les changements</span></div>
+              </div>
+            </div>
           </div>
         </div>
-        <figcaption>Exemple de règles de filtrage (données fictives).</figcaption>
+        <figcaption>Exemple de règles de filtrage dans OPNsense (données fictives).</figcaption>
       </figure>
       <div class="pr-t">
         <div class="pr-k">Alternance · 2026</div>

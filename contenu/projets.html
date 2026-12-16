@@ -168,20 +168,28 @@
 
     <article class="pr-p" id="pare-feu">
       <figure class="pr-fig">
-        <div class="pr-v pr-fw" aria-hidden="true">
-          <div class="fw">
-            <div class="fw-top"><span>Pare-feu · règles de filtrage</span><em>actif</em></div>
-            <table>
-              <tr><th>Source</th><th>Destination</th><th>Service</th><th></th></tr>
-              <tr><td>LAN</td><td>Internet</td><td>HTTPS</td><td class="ok">autorisé</td></tr>
-              <tr><td>LAN</td><td>Serveur fichiers</td><td>SMB</td><td class="ok">autorisé</td></tr>
-              <tr><td>Invités</td><td>LAN</td><td>tout</td><td class="no">bloqué</td></tr>
-              <tr><td>Internet</td><td>LAN</td><td>tout</td><td class="no">bloqué</td></tr>
-            </table>
-            <div class="fw-net"><span>Internet</span><i></i><b>Pare-feu</b><i></i><span>LAN</span><span>Invités</span></div>
+        <div class="pr-v pr-opn" aria-hidden="true">
+          <div class="opn">
+            <div class="on-top"><b>OPN<span>sense</span></b><small>pare-feu.local</small><em>admin</em></div>
+            <div class="on-in">
+              <nav class="on-nav"><span>Tableau de bord</span><span>Rapports</span><span>Système</span><span>Interfaces</span><span class="op">Pare-feu</span><span class="sub on">Règles</span><span class="sub">NAT</span><span class="sub">Alias</span><span>VPN</span><span>Services</span></nav>
+              <div class="on-main">
+                <div class="on-h">Pare-feu : Règles : LAN</div>
+                <div class="on-tabs"><span>Flottantes</span><span class="on">LAN</span><span>WAN</span><span>INVITES</span></div>
+                <table>
+                  <tr><th></th><th>Proto</th><th>Source</th><th>Destination</th><th>Port</th><th>Description</th></tr>
+                  <tr><td><i class="p"></i></td><td>TCP</td><td>LAN net</td><td>*</td><td>443</td><td>Web</td></tr>
+                  <tr><td><i class="p"></i></td><td>TCP/UDP</td><td>LAN net</td><td>Serveur DNS</td><td>53</td><td>DNS</td></tr>
+                  <tr><td><i class="p"></i></td><td>TCP</td><td>LAN net</td><td>SRV-FICHIERS</td><td>445</td><td>Fichiers</td></tr>
+                  <tr><td><i class="b"></i></td><td>*</td><td>INVITES net</td><td>LAN net</td><td>*</td><td>Isoler invités</td></tr>
+                  <tr><td><i class="b"></i></td><td>*</td><td>*</td><td>*</td><td>*</td><td>Tout bloquer</td></tr>
+                </table>
+                <div class="on-foot"><span class="btn-s">Appliquer les changements</span></div>
+              </div>
+            </div>
           </div>
         </div>
-        <figcaption>Exemple de règles de filtrage (données fictives).</figcaption>
+        <figcaption>Exemple de règles de filtrage dans OPNsense (données fictives).</figcaption>
       </figure>
       <div class="pr-t">
         <div class="pr-k">Alternance · 2026</div>
