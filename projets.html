@@ -297,6 +297,8 @@ body.sub header .logo{display:inline-block}
 .fc ul{list-style:none;margin:0;padding:0}
 .fc li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--ln)}
 .fc li b{display:block;font-weight:600}.fc li small{color:var(--m);font-size:.68rem}
+.fc-badge{display:inline-flex;align-items:center;gap:7px;background:var(--soft);border:1px solid color-mix(in srgb,var(--d) 40%,transparent);color:var(--d);border-radius:30px;padding:5px 13px 5px 10px;font:600 .62rem 'Source Sans 3',sans-serif;letter-spacing:.12em;text-transform:uppercase;box-shadow:0 8px 18px -12px rgba(60,30,30,.4)}
+.fc-badge svg{width:15px;height:15px}
 .fc-steps{list-style:none;margin:0;padding:0;display:flex;gap:8px;font:600 .6rem 'Source Sans 3',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--d)}
 .fc-steps li{display:flex;align-items:center;gap:8px}.fc-steps li+li::before{content:'→';color:var(--m)}
 .pr-fig{margin:0}
@@ -428,6 +430,7 @@ body.sub header .logo{display:inline-block}
 
     <article class="pr-p" id="facturation">
       <div class="pr-v pr-fac" aria-hidden="true">
+        <span class="fc-badge"><svg viewBox="0 0 16 16"><path d="M4 1.5h5.5L13 5v9.5H4z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="M6.3 9.4l1.6 1.6 3-3.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Réforme facture électronique 2026</span>
         <ol class="fc-steps"><li>Devis</li><li>Facture</li><li>Paiement</li></ol>
         <div class="fc">
           <div class="fc-top"><span>Échéances à venir</span><em>Exemple</em></div>
@@ -443,7 +446,7 @@ body.sub header .logo{display:inline-block}
         <h2>Facturation électronique</h2>
         <p class="sub">Devis, factures et suivi des paiements.</p>
         <p>Un outil de gestion commerciale pour l’entreprise : on prépare un devis, on le transforme en facture, puis on suit le paiement. Il gère aussi ce qui revient régulièrement : les échéances de paiement, les licences et les abonnements des clients.</p>
-        <p><b>Pourquoi.</b> La facture électronique devient obligatoire pour les entreprises en France : l’outil prépare ce passage.</p>
+        <p><b>Pourquoi.</b> L’outil prépare le passage à la facturation électronique obligatoire, prévue par la réforme de l’État à partir de 2026.</p>
         <ul class="pr-facts"><li>du devis au paiement</li><li>échéances, licences et abonnements</li></ul>
         <div class="pr-detail"><span>Le détail</span><p>Les licences et abonnements des clients sont suivis avec leurs échéances, pour renouveler et facturer à temps, sans rien oublier.</p></div>
       </div>
