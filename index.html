@@ -131,6 +131,18 @@ footer{padding:30px 5vw 40px;border-top:1px solid var(--ln);display:flex;justify
 .books5 img{height:min(26vh,230px);width:auto;border-radius:2px 5px 5px 2px;box-shadow:3px 10px 22px rgba(0,0,0,.28)}
 .books5 img:last-child{height:min(33vh,290px);outline:2px solid var(--d);outline-offset:4px}
 @media(max-width:900px){.lb{height:auto;min-height:0;display:block}.lb>img{width:100%;height:auto}.lb .cap{position:relative;left:auto;bottom:auto;padding:22px 20px 34px;color:var(--t)}.lb .cap h2,.lb .cap .lab{color:var(--t)}.lb .cap p{color:var(--m)}.lb::after,.lb .num{display:none}.lb .btn{background:var(--d);color:var(--bt);border-color:var(--d)}.books5{position:static;transform:none;padding:24px 20px 0;flex-wrap:wrap}.books5 img,.books5 img:last-child{height:130px}}
+
+/* ouverture : texte à gauche, portrait à droite */
+#moi.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,min(38vw,520px));align-items:center;column-gap:6vw;padding:96px 8vw 48px;background:var(--bg)}
+#moi.hero::after{display:none}
+#moi.hero>img{grid-column:2;grid-row:1;width:100%;height:auto;max-height:calc(100svh - 170px);aspect-ratio:4/5;object-fit:cover;object-position:50% 20%;border-radius:18px;box-shadow:0 34px 70px -36px rgba(60,25,35,.6)}
+#moi.hero .cap{position:static;grid-column:1;grid-row:1;max-width:520px;color:var(--t)}
+#moi.hero .cap .lab{color:var(--d)}
+#moi.hero .cap h2{color:var(--t);font-size:clamp(2.4rem,5vw,4.2rem)}
+#moi.hero .cap p{color:var(--m);font-size:1.08rem}
+#moi.hero .btn{background:var(--d);color:var(--bt);border-color:var(--d)}
+#moi.hero .num{display:none}
+@media(max-width:900px){#moi.hero{display:flex;flex-direction:column;align-items:stretch;padding:88px 0 0;height:auto}#moi.hero>img{width:min(78vw,360px);max-height:none;margin:0 auto 8px;align-self:center}#moi.hero .cap{padding:22px 20px 34px}}
 /* fonds unis (plus de dégradés flous) */
 .chap .bgb{display:none}
 .chap::after{display:none}
@@ -174,9 +186,9 @@ footer{padding:30px 5vw 40px;border-top:1px solid var(--ln);display:flex;justify
 
 
 <!-- 01 MOI -->
-<section class="lb" id="moi">
+<section class="lb hero" id="moi">
   <h1 style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Ayat Merimi, portfolio</h1>
-<img src="img/galerie/route.jpg" width="1672" height="941" alt="Ayat sourit en voiture, devant une colline en automne" fetchpriority="high">
+<img src="img/portrait-accueil.jpg" width="1200" height="1500" alt="Portrait d’Ayat Merimi, souriante" fetchpriority="high">
   <span class="num">01</span>
   <div class="cap rv">
     <span class="lab">01 · Moi</span>
