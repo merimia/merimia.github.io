@@ -97,7 +97,7 @@ body[data-pal="3"] #pet .cl{fill:#f3e6d6;stroke:#e9cdb4}
 body[data-pal="3"] #pet .ch{fill:#e9b8b8}
 #pet .sp{fill:var(--d);animation:tw 2.8s ease-in-out infinite;transform-origin:52px 8px}
 #pet .ch{fill:var(--panel);opacity:.75}
-#pet small{position:absolute;left:54px;top:8px;white-space:nowrap;font-size:.6rem;letter-spacing:.22em;text-transform:uppercase;color:var(--t);background:var(--soft);border:1px solid var(--ln);border-radius:20px;padding:3px 10px;opacity:0;transition:opacity .5s}
+#pet small{position:absolute;right:54px;top:8px;white-space:nowrap;font-size:.6rem;letter-spacing:.22em;text-transform:uppercase;color:var(--t);background:var(--soft);border:1px solid var(--ln);border-radius:20px;padding:3px 10px;opacity:0;transition:opacity .5s}
 #pet small.on{opacity:1}
 @keyframes breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
 @keyframes tw{0%,100%{transform:scale(.6) rotate(0);opacity:.5}50%{transform:scale(1.1) rotate(45deg);opacity:1}}
@@ -436,11 +436,9 @@ const q=new URLSearchParams(location.search);if(q.get('p'))setP(q.get('p'));
 const bar=$('#bar');addEventListener('scroll',()=>{const h=document.documentElement.scrollHeight-innerHeight;bar.style.width=(h>0?scrollY/h*100:0)+'%'},{passive:true});
 /* petit nuage compagnon */
 (()=>{const pet=document.getElementById('pet'),lab=document.getElementById('petl');if(!pet)return;
-const rm=matchMedia('(prefers-reduced-motion:reduce)').matches;let tx=innerWidth*.82,ty=innerHeight*.72,x=tx,y=ty,moved=0,last='';
-addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;tx=e.clientX+28;ty=e.clientY+24;moved=performance.now()});
+const rm=matchMedia('(prefers-reduced-motion:reduce)').matches;let x=innerWidth-64,y=innerHeight-52,moved=0,last='';
 const nm={moi:'Moi',projets:'Projets',parcours:'Parcours',dehors:'Dehors',livres:'Livres',contact:'Contact'};
-function frame(t){let ax=tx,ay=ty;
-  if(!moved||t-moved>3500){ax=innerWidth*(.84+.05*Math.sin(t/2700));ay=innerHeight*(.74+.07*Math.sin(t/2100+1))}
+function frame(t){let ax=innerWidth-64,ay=innerHeight-52;
   const k=rm?1:.075;x+=(ax-x)*k;y+=(ay-y)*k;
   pet.style.transform='translate('+(x-24)+'px,'+(y-18+(rm?0:Math.sin(t/650)*4))+'px)';
   let cur='';Object.keys(nm).forEach(id=>{const e=document.getElementById(id);if(e&&e.getBoundingClientRect().top<innerHeight*.45)cur=id});
