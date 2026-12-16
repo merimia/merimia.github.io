@@ -225,6 +225,14 @@ body.sub header .logo{display:inline-block}
 .mo-amb .n{display:block;font:400 .72rem 'Source Sans 3',sans-serif;letter-spacing:.2em;color:var(--m);margin-bottom:18px}
 .mo-amb h3{font-size:1.18rem;line-height:1.3;margin-bottom:8px}
 .mo-amb p{color:var(--m);font-size:.93rem;line-height:1.6}
+.mo-amb li.cr{position:relative}
+.mo-bow{position:absolute;top:-19px;right:20px;width:52px;height:auto;shape-rendering:crispEdges;transform-origin:50% 40%;animation:mo-bow 3.4s ease-in-out infinite;filter:drop-shadow(0 4px 6px rgba(80,40,40,.18))}
+.mo-bow .o{fill:#b0396b}.mo-bow .f{fill:#f48bb5}.mo-bow .s{fill:#dc5e95}.mo-bow .w{fill:#fff;opacity:.9}
+.mo-px{position:absolute;width:5px;height:5px;background:var(--d);animation:mo-px 2.6s ease-in-out infinite;opacity:0}
+.mo-px.a{top:-6px;right:84px}.mo-px.b{top:22px;right:12px;width:4px;height:4px;animation-delay:.9s}.mo-px.c{top:-20px;right:6px;width:3px;height:3px;animation-delay:1.7s}
+@keyframes mo-bow{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(6deg) translateY(-2px)}}
+@keyframes mo-px{0%,100%{opacity:0;transform:scale(.4)}50%{opacity:.9;transform:scale(1)}}
+@media(prefers-reduced-motion:reduce){.mo-bow{animation:none}.mo-px{animation:none;opacity:.7}}
 .mo-be{list-style:none;border-top:1px solid var(--ln)}
 .mo-be li{display:grid;grid-template-columns:220px 1fr;gap:24px;align-items:baseline;padding:22px 0;border-bottom:1px solid var(--ln)}
 .mo-be h3{font-size:1.35rem;line-height:1.2}
@@ -268,7 +276,7 @@ body.sub header .logo{display:inline-block}
     <h2>Ce que je vise.</h2>
     <ol class="mo-amb">
       <li><span class="n">01</span><h3>Ingénieure en cybersécurité</h3><p>Protéger des systèmes, comprendre comment on les attaque, et construire pour qu’ils tiennent.</p></li>
-      <li><span class="n">02</span><h3>Rester créative</h3><p>Garder le sens du détail et du beau dans tout ce que je fais, même dans le code.</p></li>
+      <li class="cr"><svg class="mo-bow" viewBox="0 0 17 12" aria-hidden="true"><path class="f" d="M1 1h3v1h-3zM13 1h3v1h-3zM1 2h4v1h-4zM12 2h4v1h-4zM1 3h5v1h-5zM11 3h5v1h-5zM1 4h4v2h-4zM12 4h4v2h-4zM7 4h3v2h-3zM6 7h2v1h-2zM9 7h2v1h-2zM5 8h2v1h-2zM10 8h2v1h-2zM4 9h2v1h-2zM11 9h2v1h-2zM3 10h2v1h-2zM12 10h2v1h-2z"/><path class="s" d="M5 4h1v2h-1zM11 4h1v2h-1zM1 6h5v1h-5zM11 6h5v1h-5zM7 5h3v1h-3zM6 8h1v1h-1zM10 8h1v1h-1zM5 9h1v1h-1zM11 9h1v1h-1zM4 10h1v1h-1zM12 10h1v1h-1z"/><path class="w" d="M2 2h1v1h-1zM13 2h1v1h-1zM7 4h1v1h-1z"/><path class="o" d="M1 0h3v1h-3zM13 0h3v1h-3zM0 1h1v6h-1zM16 1h1v6h-1zM4 1h1v1h-1zM12 1h1v1h-1zM5 2h1v1h-1zM11 2h1v1h-1zM6 3h5v1h-5zM6 4h1v2h-1zM10 4h1v2h-1zM6 6h5v1h-5zM1 7h5v1h-5zM8 7h1v1h-1zM11 7h5v1h-5zM4 8h1v1h-1zM7 8h1v1h-1zM9 8h1v1h-1zM12 8h1v1h-1zM3 9h1v1h-1zM6 9h1v1h-1zM10 9h1v1h-1zM13 9h1v1h-1zM2 10h1v1h-1zM5 10h1v1h-1zM11 10h1v1h-1zM14 10h1v1h-1zM1 11h4v1h-4zM12 11h4v1h-4z"/></svg><i class="mo-px a" aria-hidden="true"></i><i class="mo-px b" aria-hidden="true"></i><i class="mo-px c" aria-hidden="true"></i><span class="n">02</span><h3>Rester créative</h3><p>Garder le sens du détail et du beau dans tout ce que je fais, même dans le code.</p></li>
       <li><span class="n">03</span><h3>Thèse, puis chercheuse</h3><p>Aller plus loin : une thèse, puis un laboratoire de recherche en Europe.</p></li>
     </ol>
   </div>
