@@ -83,7 +83,7 @@ body[data-pal="3"] #pet .cl{fill:#f3e6d6;stroke:#e9cdb4}
 body[data-pal="3"] #pet .ch{fill:#e9b8b8}
 #pet .sp{fill:var(--d);animation:tw 2.8s ease-in-out infinite;transform-origin:52px 8px}
 #pet .ch{fill:var(--panel);opacity:.75}
-#pet small{position:absolute;left:54px;top:8px;white-space:nowrap;font-size:.6rem;letter-spacing:.22em;text-transform:uppercase;color:var(--t);background:var(--soft);border:1px solid var(--ln);border-radius:20px;padding:3px 10px;opacity:0;transition:opacity .5s}
+#pet small{position:absolute;right:54px;top:8px;white-space:nowrap;font-size:.6rem;letter-spacing:.22em;text-transform:uppercase;color:var(--t);background:var(--soft);border:1px solid var(--ln);border-radius:20px;padding:3px 10px;opacity:0;transition:opacity .5s}
 #pet small.on{opacity:1}
 @keyframes breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
 @keyframes tw{0%,100%{transform:scale(.6) rotate(0);opacity:.5}50%{transform:scale(1.1) rotate(45deg);opacity:1}}
@@ -191,7 +191,6 @@ footer{padding:30px 5vw 40px;border-top:1px solid var(--ln);display:flex;justify
 <body data-pal="1">
 <div id="bar"></div>
 <div id="pet" aria-hidden="true"><svg viewBox="0 0 64 42"><path class="cl" d="M17 36a10.5 10.5 0 0 1-1.2-20.9A14.5 14.5 0 0 1 43 13a11.5 11.5 0 0 1 8.5 23z"/><circle class="ch" cx="22" cy="28" r="3.2"/><circle class="ch" cx="40" cy="28" r="3.2"/><path class="sp" d="M52 2l1.6 4.4L58 8l-4.4 1.6L52 14l-1.6-4.4L46 8l4.4-1.6z"/></svg><small id="petl"></small></div>
-<div id="pet" aria-hidden="true"><svg viewBox="0 0 64 42"><path class="cl" d="M17 36a10.5 10.5 0 0 1-1.2-20.9A14.5 14.5 0 0 1 43 13a11.5 11.5 0 0 1 8.5 23z"/><circle class="ch" cx="22" cy="28" r="3.2"/><circle class="ch" cx="40" cy="28" r="3.2"/><path class="sp" d="M52 2l1.6 4.4L58 8l-4.4 1.6L52 14l-1.6-4.4L46 8l4.4-1.6z"/></svg><small id="petl"></small></div>
 <header id="hd" class="on">
   <a class="logo" href="#moi">Ayat Merimi</a>
   <nav id="menu"><a href="#moi" data-s="top">Accueil</a><a href="moi.html" data-s="moi">Moi</a><a href="projets.html" data-s="projets">Projets</a><a href="parcours.html" data-s="parcours">Parcours</a><a href="#livres" data-s="livres">Livres</a><a href="#contact" data-s="contact">Contact</a></nav>
@@ -235,7 +234,7 @@ footer{padding:30px 5vw 40px;border-top:1px solid var(--ln);display:flex;justify
   <div class="cap rv">
     <span class="lab">03 · Parcours</span>
     <h2>Études<br>&amp; travail.</h2>
-    <p>BUT, alternance, stages, et une équipe devenue famille.</p>
+    <p>BUT, alternance et stages.</p>
     <a class="btn" href="parcours.html">Voir mon parcours <i>→</i></a>
   </div>
 </section>
@@ -253,7 +252,7 @@ footer{padding:30px 5vw 40px;border-top:1px solid var(--ln);display:flex;justify
 
 <!-- 05 LIVRES -->
 <section class="lb flat" id="livres">
-  <div class="books5"><img src="img/livres/48-laws.jpg" alt="48 Laws of Power"><img src="img/livres/atomic-habits.jpg" alt="Atomic Habits"><img src="img/livres/the-secret.jpg" alt="The Secret"><img src="img/livres/neuro-habits.jpg" alt="Neuro Habits"><img src="img/livres/mountain-is-you.jpg" alt="The Mountain Is You"></div>
+  <div class="books5"><img src="img/livres/atomic-habits.jpg" alt="Atomic Habits"><img src="img/livres/neuro-habits.jpg" alt="Neuro Habits"><img src="img/livres/mountain-is-you.jpg" alt="The Mountain Is You"></div>
   <span class="num">05</span>
   <div class="cap rv">
     <span class="lab">05 · Bibliothèque</span>
@@ -282,16 +281,14 @@ const q=new URLSearchParams(location.search);if(q.get('p'))setP(q.get('p'));
 /* défilement : barre, en-tête, section active */
 const hd=$('#hd'),bar=$('#bar');
 function onS(){const h=document.documentElement.scrollHeight-innerHeight;bar.style.width=(scrollY/h*100)+'%';hd.classList.add('on');
-  let cur='top';['moi','dehors','projets','livres','parcours','contact'].forEach(id=>{if($('#'+id).getBoundingClientRect().top<innerHeight*.45)cur=id});
+  let cur='top';['projets','parcours','dehors','livres','contact'].forEach(id=>{if($('#'+id).getBoundingClientRect().top<innerHeight*.45)cur=id});
   $$('header nav a').forEach(a=>a.classList.toggle('act',a.dataset.s===cur))}
 addEventListener('scroll',onS,{passive:true});onS();
 /* petit nuage compagnon */
 (()=>{const pet=document.getElementById('pet'),lab=document.getElementById('petl');if(!pet)return;
-const rm=matchMedia('(prefers-reduced-motion:reduce)').matches;let tx=innerWidth*.82,ty=innerHeight*.72,x=tx,y=ty,moved=0,last='';
-addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;tx=e.clientX+28;ty=e.clientY+24;moved=performance.now()});
-const nm={moi:'Moi',dehors:'Dehors',projets:'Projets',livres:'Livres',parcours:'Parcours',contact:'Contact'};
-function frame(t){let ax=tx,ay=ty;
-  if(!moved||t-moved>3500){ax=innerWidth*(.84+.05*Math.sin(t/2700));ay=innerHeight*(.74+.07*Math.sin(t/2100+1))}
+const rm=matchMedia('(prefers-reduced-motion:reduce)').matches;let x=innerWidth-64,y=innerHeight-52,moved=0,last='';
+const nm={moi:'Accueil',projets:'Projets',parcours:'Parcours',dehors:'Dehors',livres:'Livres',contact:'Contact'};
+function frame(t){let ax=innerWidth-64,ay=innerHeight-52;
   const k=rm?1:.075;x+=(ax-x)*k;y+=(ay-y)*k;
   pet.style.transform='translate('+(x-24)+'px,'+(y-18+(rm?0:Math.sin(t/650)*4))+'px)';
   let cur='';Object.keys(nm).forEach(id=>{const e=document.getElementById(id);if(e&&e.getBoundingClientRect().top<innerHeight*.45)cur=id});
