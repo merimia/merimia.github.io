@@ -232,16 +232,23 @@ body.sub header .logo{display:inline-block}
 .pr-links a.main{background:var(--d);border-color:var(--d);color:#fff}
 .pr-links small{font-size:.82rem;color:var(--m)}
 /* visuels construits en HTML */
-.pr-quiz{aspect-ratio:4/3;display:flex;align-items:center;justify-content:center;padding:7%;background:var(--panel)}
-.qz{width:100%;max-width:420px;background:var(--soft);border-radius:14px;padding:20px 20px 18px;box-shadow:0 18px 40px -24px rgba(60,30,30,.5);font-family:'Source Sans 3',sans-serif;color:var(--t)}
-.qz-top{display:flex;justify-content:space-between;font-size:.6rem;letter-spacing:.18em;text-transform:uppercase;color:var(--d);margin-bottom:10px}
-.qz-q{font:400 1rem/1.45 'Libre Baskerville',serif;margin:0 0 14px}
-.qz-a{list-style:none;margin:0 0 14px;padding:0;display:flex;flex-direction:column;gap:7px}
-.qz-a li{font-size:.8rem;border:1px solid var(--ln);border-radius:9px;padding:8px 11px;color:var(--m)}
-.qz-a li.ok{border-color:#3f8f63;background:rgba(63,143,99,.1);color:#2f7a52;font-weight:600;display:flex;justify-content:space-between}
-.qz-a li.ok::after{content:'✓'}
-.qz-themes{display:flex;flex-wrap:wrap;gap:5px}
-.qz-themes span{font-size:.58rem;letter-spacing:.1em;text-transform:uppercase;color:var(--m);background:var(--bg);border-radius:20px;padding:3px 8px}
+.pr-mail{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:6% 6%;background:var(--panel)}
+.ml{width:100%;max-width:440px;background:var(--soft);border-radius:12px;box-shadow:0 18px 40px -24px rgba(60,30,30,.5);font:400 .78rem/1.5 'Source Sans 3',sans-serif;color:var(--t);overflow:hidden}
+.ml-bar{display:flex;align-items:center;gap:5px;padding:8px 12px;border-bottom:1px solid var(--ln);background:var(--bg)}
+.ml-bar i{width:7px;height:7px;border-radius:50%;background:var(--ln)}
+.ml-bar span{margin-left:8px;font-size:.58rem;letter-spacing:.16em;text-transform:uppercase;color:var(--m)}
+.ml-h{padding:10px 14px;border-bottom:1px solid var(--ln)}
+.ml-h p,.ml-b p{margin:0 0 4px}
+.ml-h small{display:inline-block;width:38px;font-size:.6rem;letter-spacing:.12em;text-transform:uppercase;color:var(--m)}
+.ml-b{padding:12px 14px 14px}
+.ml-x{font-weight:600;background:rgba(232,90,140,.16);box-shadow:inset 0 -2px 0 #e05a8c;padding:0 2px;border-radius:2px}
+.ml-btn{display:inline-block;margin:6px 0 4px;background:#2f5da8;color:#fff;font-size:.72rem;font-weight:600;border-radius:5px;padding:6px 12px}
+.ml-url{display:block;font:400 .66rem monospace;color:var(--m)}
+.pin{display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;border-radius:50%;background:#e05a8c;color:#fff;font:700 .58rem 'Source Sans 3',sans-serif;font-style:normal;vertical-align:1px;margin-left:3px;box-shadow:0 2px 6px -1px rgba(224,90,140,.6)}
+.ml-leg{width:100%;max-width:440px;margin:0;padding:0;list-style:none;counter-reset:l;display:grid;grid-template-columns:1fr 1fr;gap:6px 14px}
+.ml-leg li{counter-increment:l;display:flex;gap:7px;align-items:flex-start;font:400 .74rem/1.35 'Source Sans 3',sans-serif;color:var(--t)}
+.ml-leg li::before{content:counter(l);flex:none;width:16px;height:16px;border-radius:50%;background:#e05a8c;color:#fff;font-size:.58rem;font-weight:700;display:flex;align-items:center;justify-content:center;margin-top:1px}
+@media(max-width:560px){.ml-leg{grid-template-columns:1fr}}
 
 .pr-ticket{flex-direction:column;gap:22px}
 .tk-steps{list-style:none;display:flex;gap:8px;margin:0;padding:0;font:500 .62rem 'Source Sans 3',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--t)}
@@ -338,19 +345,27 @@ body.sub header .logo{display:inline-block}
 
     <article class="pr-p" id="sensibilisation">
       <figure class="pr-fig">
-        <div class="pr-v pr-quiz" aria-hidden="true">
-          <div class="qz">
-            <div class="qz-top"><span>Quiz · Hameçonnage</span><span>Exemple</span></div>
-            <p class="qz-q">Un mail vous demande de « confirmer votre mot de passe » dans les 24 heures. Que faites-vous ?</p>
-            <ul class="qz-a">
-              <li>Je clique sur le lien pour vérifier</li>
-              <li>Je réponds en donnant mon mot de passe</li>
-              <li class="ok">Je ne clique pas et je le signale</li>
-            </ul>
-            <div class="qz-themes"><span>Mots de passe</span><span>Hameçonnage</span><span>Mises à jour</span><span>Sauvegardes</span><span>RGPD</span></div>
+        <div class="pr-v pr-mail" aria-hidden="true">
+          <div class="ml">
+            <div class="ml-bar"><i></i><i></i><i></i><span>Boîte de réception</span></div>
+            <div class="ml-h">
+              <p><small>De</small> Service informatique &lt;support@<b class="ml-x">mairle</b>-services.net&gt; <em class="pin">1</em></p>
+              <p><small>Objet</small> <b class="ml-x">URGENT</b> : votre compte sera suspendu <em class="pin">2</em></p>
+            </div>
+            <div class="ml-b">
+              <p>Bonjour,</p>
+              <p>Suite à une mise à jour, merci de <b class="ml-x">confirmer votre mot de passe</b> <em class="pin">3</em> sous 24&nbsp;heures, sinon votre accès sera bloqué.</p>
+              <span class="ml-btn">Confirmer mon compte</span><span class="ml-url">mairie-connexion.xyz/login <em class="pin">4</em></span>
+            </div>
           </div>
+          <ol class="ml-leg">
+            <li>L’adresse imite celle de la mairie</li>
+            <li>L’urgence pousse à agir sans réfléchir</li>
+            <li>Personne ne demande un mot de passe par mail</li>
+            <li>Le lien mène vers un autre site</li>
+          </ol>
         </div>
-        <figcaption>Exemple de question de quiz.</figcaption>
+        <figcaption>Exemple d’exercice : repérer les indices d’un mail piégé.</figcaption>
       </figure>
       <div class="pr-t">
         <div class="pr-k">Alternance · 2026 · collectivités</div>
