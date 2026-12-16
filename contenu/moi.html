@@ -33,6 +33,19 @@
 .mo-sk p{display:flex;flex-wrap:wrap;gap:7px}
 .mo-sk span{font-size:.8rem;color:var(--t);background:var(--soft);border:1px solid var(--ln);border-radius:30px;padding:4px 12px}
 @media(max-width:700px){.mo-sk li{grid-template-columns:1fr;gap:10px}}
+.mo-bk{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 34px}
+.mo-bk li{display:grid;grid-template-columns:74px 1fr;gap:16px;align-items:start}
+.mo-bk img,.mo-bk .bk-cv{display:block;width:74px;aspect-ratio:2/3;height:auto;object-fit:cover;border-radius:2px 4px 4px 2px;box-shadow:2px 8px 16px rgba(0,0,0,.22)}
+.mo-bk .bk-tx{background:#2a1a20;color:#f4e6df;display:flex;flex-direction:column;justify-content:center;gap:3px;padding:7px;box-sizing:border-box;border-left:4px solid var(--d)}
+.mo-bk .bk-tx small{font:600 .42rem 'Source Sans 3',sans-serif;letter-spacing:.16em;color:#d9a7b0}
+.mo-bk .bk-tx b{font:400 .58rem/1.2 'Libre Baskerville',serif}
+.mo-bk .bk-tx i{font:italic .46rem 'Libre Baskerville',serif;color:#d9c3bd}
+.mo-bk li>div:last-child b{display:block;font:400 1rem/1.3 'Libre Baskerville',serif;color:var(--t)}
+.mo-bk li>div:last-child small{display:block;font-size:.75rem;color:var(--m);margin:2px 0 6px}
+.mo-bk p{color:var(--m);font-size:.9rem;line-height:1.55}
+.mo-bk em{display:inline-block;font-style:normal;font-size:.56rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--d);border:1px solid color-mix(in srgb,var(--d) 45%,transparent);border-radius:20px;padding:1px 8px;margin-bottom:5px}
+.mo-bk li.now img{outline:2px solid var(--d);outline-offset:3px}
+@media(max-width:700px){.mo-bk{grid-template-columns:1fr}}
 .mo-be{list-style:none;border-top:1px solid var(--ln)}
 .mo-be li{display:grid;grid-template-columns:220px 1fr;gap:24px;align-items:baseline;padding:22px 0;border-bottom:1px solid var(--ln)}
 .mo-be h3{font-size:1.35rem;line-height:1.2}
@@ -90,6 +103,17 @@
       <li class="cr"><svg class="mo-bow" viewBox="0 0 17 12" aria-hidden="true"><path class="f" d="M1 1h3v1h-3zM13 1h3v1h-3zM1 2h4v1h-4zM12 2h4v1h-4zM1 3h5v1h-5zM11 3h5v1h-5zM1 4h4v2h-4zM12 4h4v2h-4zM7 4h3v2h-3zM6 7h2v1h-2zM9 7h2v1h-2zM5 8h2v1h-2zM10 8h2v1h-2zM4 9h2v1h-2zM11 9h2v1h-2zM3 10h2v1h-2zM12 10h2v1h-2z"/><path class="s" d="M5 4h1v2h-1zM11 4h1v2h-1zM1 6h5v1h-5zM11 6h5v1h-5zM7 5h3v1h-3zM6 8h1v1h-1zM10 8h1v1h-1zM5 9h1v1h-1zM11 9h1v1h-1zM4 10h1v1h-1zM12 10h1v1h-1z"/><path class="w" d="M2 2h1v1h-1zM13 2h1v1h-1zM7 4h1v1h-1z"/><path class="o" d="M1 0h3v1h-3zM13 0h3v1h-3zM0 1h1v6h-1zM16 1h1v6h-1zM4 1h1v1h-1zM12 1h1v1h-1zM5 2h1v1h-1zM11 2h1v1h-1zM6 3h5v1h-5zM6 4h1v2h-1zM10 4h1v2h-1zM6 6h5v1h-5zM1 7h5v1h-5zM8 7h1v1h-1zM11 7h5v1h-5zM4 8h1v1h-1zM7 8h1v1h-1zM9 8h1v1h-1zM12 8h1v1h-1zM3 9h1v1h-1zM6 9h1v1h-1zM10 9h1v1h-1zM13 9h1v1h-1zM2 10h1v1h-1zM5 10h1v1h-1zM11 10h1v1h-1zM14 10h1v1h-1zM1 11h4v1h-4zM12 11h4v1h-4z"/></svg><i class="mo-px a" aria-hidden="true"></i><i class="mo-px b" aria-hidden="true"></i><i class="mo-px c" aria-hidden="true"></i><span class="n">02</span><h3>Rester créative</h3><p>Garder le sens du détail et du beau dans tout ce que je fais, même dans le code.</p></li>
       <li><span class="n">03</span><h3>Thèse, puis chercheuse</h3><p>Aller plus loin : une thèse, puis un laboratoire de recherche en Europe.</p></li>
     </ol>
+  </div>
+
+  <div class="mo-sec">
+    <span class="script">lectures</span>
+    <h2>Ce que je lis.</h2>
+    <ul class="mo-bk">
+      <li><div class="bk-cv bk-tx"><small>ACISSI</small><b>Sécurité informatique</b><i>Ethical Hacking</i></div><div><b>Sécurité informatique – Ethical Hacking</b><small>Collectif ACISSI</small><p>Comprendre comment on attaque un système, pour savoir comment le défendre.</p></div></li>
+      <li><img src="img/livres/atomic-habits.jpg" alt="Couverture d’Atomic Habits" loading="lazy"><div><b>Atomic Habits</b><small>James Clear</small><p>Avancer par petites habitudes régulières : un peu chaque jour plutôt que tout d’un coup.</p></div></li>
+      <li><img src="img/livres/neuro-habits.jpg" alt="Couverture de Neuro Habits" loading="lazy"><div><b>Neuro Habits</b><small>Peter Hollins</small><p>Comprendre comment le cerveau crée ses habitudes, pour tenir mes objectifs sur la durée.</p></div></li>
+      <li class="now"><img src="img/livres/mountain-is-you.jpg" alt="Couverture de The Mountain Is You" loading="lazy"><div><em>En cours</em><b>The Mountain Is You</b><small>Brianna Wiest</small><p>Repérer ce qui me freine moi-même, et apprendre à le dépasser.</p></div></li>
+    </ul>
   </div>
 
   <div class="mo-go">
