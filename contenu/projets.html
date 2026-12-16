@@ -166,6 +166,57 @@
       </div>
     </article>
 
+    <article class="pr-p" id="pare-feu">
+      <figure class="pr-fig">
+        <div class="pr-v pr-fw" aria-hidden="true">
+          <div class="fw">
+            <div class="fw-top"><span>Pare-feu · règles de filtrage</span><em>actif</em></div>
+            <table>
+              <tr><th>Source</th><th>Destination</th><th>Service</th><th></th></tr>
+              <tr><td>LAN</td><td>Internet</td><td>HTTPS</td><td class="ok">autorisé</td></tr>
+              <tr><td>LAN</td><td>Serveur fichiers</td><td>SMB</td><td class="ok">autorisé</td></tr>
+              <tr><td>Invités</td><td>LAN</td><td>tout</td><td class="no">bloqué</td></tr>
+              <tr><td>Internet</td><td>LAN</td><td>tout</td><td class="no">bloqué</td></tr>
+            </table>
+            <div class="fw-net"><span>Internet</span><i></i><b>Pare-feu</b><i></i><span>LAN</span><span>Invités</span></div>
+          </div>
+        </div>
+        <figcaption>Exemple de règles de filtrage (données fictives).</figcaption>
+      </figure>
+      <div class="pr-t">
+        <div class="pr-k">Alternance · 2026</div>
+        <h2>Pare-feu basé sur OPNsense</h2>
+        <p class="sub">Un pare-feu pour l’entreprise, pensé pour être revendu aux clients.</p>
+        <p>La mise en place d’un pare-feu à partir d’OPNsense, une solution libre : d’abord pour protéger le réseau de l’entreprise, puis pour le proposer aux clients sous forme d’offre prête à installer.</p>
+        <ul class="pr-facts"><li>solution libre (open source)</li><li>usage interne, puis revente</li></ul>
+        <div class="pr-detail"><span>Le détail</span><p>Le même pare-feu sert deux fois : éprouvé d’abord sur notre propre réseau, il devient ensuite un produit à installer chez les clients.</p></div>
+        <div class="pr-tools"><span><i class="ic" style="--ic:url(img/outils/opnsense.svg)" aria-hidden="true"></i>OPNsense</span></div>
+      </div>
+    </article>
+
+    <article class="pr-p" id="facturation">
+      <div class="pr-v pr-fac" aria-hidden="true">
+        <ol class="fc-steps"><li>Devis</li><li>Facture</li><li>Paiement</li></ol>
+        <div class="fc">
+          <div class="fc-top"><span>Échéances à venir</span><em>Exemple</em></div>
+          <ul>
+            <li><div><b>Licence antivirus · 12 postes</b><small>Client A · renouvellement annuel</small></div><span class="w">dans 15 jours</span></li>
+            <li><div><b>Abonnement sauvegarde</b><small>Client B · mensuel · 49,00 €</small></div><span class="ok">payé</span></li>
+            <li><div><b>Facture F-2026-0142</b><small>Client C · 480,00 €</small></div><span class="no">en retard</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="pr-t">
+        <div class="pr-k">Alternance · 2026 · en cours</div>
+        <h2>Facturation électronique</h2>
+        <p class="sub">Devis, factures et suivi des paiements.</p>
+        <p>Un outil de gestion commerciale pour l’entreprise : on prépare un devis, on le transforme en facture, puis on suit le paiement. Il gère aussi ce qui revient régulièrement : les échéances de paiement, les licences et les abonnements des clients.</p>
+        <p><b>Pourquoi.</b> La facture électronique devient obligatoire pour les entreprises en France : l’outil prépare ce passage.</p>
+        <ul class="pr-facts"><li>du devis au paiement</li><li>échéances, licences et abonnements</li></ul>
+        <div class="pr-detail"><span>Le détail</span><p>Les licences et abonnements des clients sont suivis avec leurs échéances, pour renouveler et facturer à temps, sans rien oublier.</p></div>
+      </div>
+    </article>
+
     <article class="pr-p" id="eventflow">
       <div class="pr-v pr-ticket" aria-hidden="true">
         <ol class="tk-steps"><li>Inscription</li><li>Paiement</li><li>Billet envoyé</li></ol>
